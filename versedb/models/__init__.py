@@ -342,6 +342,15 @@ from .get_character_details_response_200_data_real_name_i18n import GetCharacter
 from .get_character_details_response_200_data_real_name_i18n_additional_property import (
     GetCharacterDetailsResponse200DataRealNameI18NAdditionalProperty,
 )
+from .get_character_details_response_200_data_rights_status_type_1 import (
+    GetCharacterDetailsResponse200DataRightsStatusType1,
+)
+from .get_character_details_response_200_data_rights_status_type_2_type_1 import (
+    GetCharacterDetailsResponse200DataRightsStatusType2Type1,
+)
+from .get_character_details_response_200_data_rights_status_type_3_type_1 import (
+    GetCharacterDetailsResponse200DataRightsStatusType3Type1,
+)
 from .get_character_details_response_403 import GetCharacterDetailsResponse403
 from .get_character_details_response_404 import GetCharacterDetailsResponse404
 from .get_character_issues_response_200 import GetCharacterIssuesResponse200
@@ -407,6 +416,15 @@ from .get_characters_for_a_specific_teammembers_response_200_data_item_real_name
 )
 from .get_characters_for_a_specific_teammembers_response_200_data_item_real_name_i18n_additional_property import (
     GetCharactersForASpecificTeammembersResponse200DataItemRealNameI18NAdditionalProperty,
+)
+from .get_characters_for_a_specific_teammembers_response_200_data_item_rights_status_type_1 import (
+    GetCharactersForASpecificTeammembersResponse200DataItemRightsStatusType1,
+)
+from .get_characters_for_a_specific_teammembers_response_200_data_item_rights_status_type_2_type_1 import (
+    GetCharactersForASpecificTeammembersResponse200DataItemRightsStatusType2Type1,
+)
+from .get_characters_for_a_specific_teammembers_response_200_data_item_rights_status_type_3_type_1 import (
+    GetCharactersForASpecificTeammembersResponse200DataItemRightsStatusType3Type1,
 )
 from .get_characters_for_a_specific_teammembers_response_200_links import (
     GetCharactersForASpecificTeammembersResponse200Links,
@@ -1058,6 +1076,15 @@ from .list_characters_response_200_data_item_name_i18n_additional_property impor
 from .list_characters_response_200_data_item_real_name_i18n import ListCharactersResponse200DataItemRealNameI18N
 from .list_characters_response_200_data_item_real_name_i18n_additional_property import (
     ListCharactersResponse200DataItemRealNameI18NAdditionalProperty,
+)
+from .list_characters_response_200_data_item_rights_status_type_1 import (
+    ListCharactersResponse200DataItemRightsStatusType1,
+)
+from .list_characters_response_200_data_item_rights_status_type_2_type_1 import (
+    ListCharactersResponse200DataItemRightsStatusType2Type1,
+)
+from .list_characters_response_200_data_item_rights_status_type_3_type_1 import (
+    ListCharactersResponse200DataItemRightsStatusType3Type1,
 )
 from .list_characters_response_200_links import ListCharactersResponse200Links
 from .list_characters_response_200_meta import ListCharactersResponse200Meta
@@ -2123,6 +2150,9 @@ __all__ = (
     "GetCharacterDetailsResponse200DataPublisher",
     "GetCharacterDetailsResponse200DataRealNameI18N",
     "GetCharacterDetailsResponse200DataRealNameI18NAdditionalProperty",
+    "GetCharacterDetailsResponse200DataRightsStatusType1",
+    "GetCharacterDetailsResponse200DataRightsStatusType2Type1",
+    "GetCharacterDetailsResponse200DataRightsStatusType3Type1",
     "GetCharacterDetailsResponse403",
     "GetCharacterDetailsResponse404",
     "GetCharacterIssuesResponse200",
@@ -2156,6 +2186,9 @@ __all__ = (
     "GetCharactersForASpecificTeammembersResponse200DataItemNameI18NAdditionalProperty",
     "GetCharactersForASpecificTeammembersResponse200DataItemRealNameI18N",
     "GetCharactersForASpecificTeammembersResponse200DataItemRealNameI18NAdditionalProperty",
+    "GetCharactersForASpecificTeammembersResponse200DataItemRightsStatusType1",
+    "GetCharactersForASpecificTeammembersResponse200DataItemRightsStatusType2Type1",
+    "GetCharactersForASpecificTeammembersResponse200DataItemRightsStatusType3Type1",
     "GetCharactersForASpecificTeammembersResponse200Links",
     "GetCharactersForASpecificTeammembersResponse200Meta",
     "GetCharactersForASpecificTeammembersResponse200MetaLinksItem",
@@ -2554,6 +2587,9 @@ __all__ = (
     "ListCharactersResponse200DataItemNameI18NAdditionalProperty",
     "ListCharactersResponse200DataItemRealNameI18N",
     "ListCharactersResponse200DataItemRealNameI18NAdditionalProperty",
+    "ListCharactersResponse200DataItemRightsStatusType1",
+    "ListCharactersResponse200DataItemRightsStatusType2Type1",
+    "ListCharactersResponse200DataItemRightsStatusType3Type1",
     "ListCharactersResponse200Links",
     "ListCharactersResponse200Meta",
     "ListCharactersResponse200MetaLinksItem",
