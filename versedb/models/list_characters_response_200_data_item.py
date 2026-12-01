@@ -6,6 +6,18 @@ from typing import TYPE_CHECKING, Any, TypeVar, cast
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
+from ..models.list_characters_response_200_data_item_rights_status_type_1 import (
+    ListCharactersResponse200DataItemRightsStatusType1,
+    check_list_characters_response_200_data_item_rights_status_type_1,
+)
+from ..models.list_characters_response_200_data_item_rights_status_type_2_type_1 import (
+    ListCharactersResponse200DataItemRightsStatusType2Type1,
+    check_list_characters_response_200_data_item_rights_status_type_2_type_1,
+)
+from ..models.list_characters_response_200_data_item_rights_status_type_3_type_1 import (
+    ListCharactersResponse200DataItemRightsStatusType3Type1,
+    check_list_characters_response_200_data_item_rights_status_type_3_type_1,
+)
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
@@ -37,6 +49,11 @@ class ListCharactersResponse200DataItem:
         image_url (None | str):
         images (ListCharactersResponse200DataItemImagesType0 | None):
         appearances_count (int):
+        is_real_person (bool): True for a real person who appears in comics, not a fictional character.
+        rights_status (ListCharactersResponse200DataItemRightsStatusType1 |
+            ListCharactersResponse200DataItemRightsStatusType2Type1 |
+            ListCharactersResponse200DataItemRightsStatusType3Type1 | None): Who holds the character's rights when its
+            publisher doesn't: the creator, a licensor, or no one (the public domain). Null when the publisher owns it.
         name_i18n (ListCharactersResponse200DataItemNameI18N): One name per language, keyed by BCP 47 tag.
         aliases_i18n (ListCharactersResponse200DataItemAliasesI18N): Alternative names per language.
         original_locale (None | str): The language the entity is from, a BCP 47 tag.
@@ -53,6 +70,13 @@ class ListCharactersResponse200DataItem:
     image_url: None | str
     images: ListCharactersResponse200DataItemImagesType0 | None
     appearances_count: int
+    is_real_person: bool
+    rights_status: (
+        ListCharactersResponse200DataItemRightsStatusType1
+        | ListCharactersResponse200DataItemRightsStatusType2Type1
+        | ListCharactersResponse200DataItemRightsStatusType3Type1
+        | None
+    )
     name_i18n: ListCharactersResponse200DataItemNameI18N
     aliases_i18n: ListCharactersResponse200DataItemAliasesI18N
     original_locale: None | str
@@ -92,6 +116,18 @@ class ListCharactersResponse200DataItem:
 
         appearances_count = self.appearances_count
 
+        is_real_person = self.is_real_person
+
+        rights_status: None | str
+        if isinstance(self.rights_status, str):
+            rights_status = self.rights_status
+        elif isinstance(self.rights_status, str):
+            rights_status = self.rights_status
+        elif isinstance(self.rights_status, str):
+            rights_status = self.rights_status
+        else:
+            rights_status = self.rights_status
+
         name_i18n = self.name_i18n.to_dict()
 
         aliases_i18n = self.aliases_i18n.to_dict()
@@ -120,6 +156,8 @@ class ListCharactersResponse200DataItem:
                 "image_url": image_url,
                 "images": images,
                 "appearances_count": appearances_count,
+                "is_real_person": is_real_person,
+                "rights_status": rights_status,
                 "name_i18n": name_i18n,
                 "aliases_i18n": aliases_i18n,
                 "original_locale": original_locale,
@@ -201,6 +239,56 @@ class ListCharactersResponse200DataItem:
 
         appearances_count = d.pop("appearances_count")
 
+        is_real_person = d.pop("is_real_person")
+
+        def _parse_rights_status(
+            data: object,
+        ) -> (
+            ListCharactersResponse200DataItemRightsStatusType1
+            | ListCharactersResponse200DataItemRightsStatusType2Type1
+            | ListCharactersResponse200DataItemRightsStatusType3Type1
+            | None
+        ):
+            if data is None:
+                return data
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                rights_status_type_1 = check_list_characters_response_200_data_item_rights_status_type_1(data)
+
+                return rights_status_type_1
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                rights_status_type_2_type_1 = check_list_characters_response_200_data_item_rights_status_type_2_type_1(
+                    data
+                )
+
+                return rights_status_type_2_type_1
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                rights_status_type_3_type_1 = check_list_characters_response_200_data_item_rights_status_type_3_type_1(
+                    data
+                )
+
+                return rights_status_type_3_type_1
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(
+                ListCharactersResponse200DataItemRightsStatusType1
+                | ListCharactersResponse200DataItemRightsStatusType2Type1
+                | ListCharactersResponse200DataItemRightsStatusType3Type1
+                | None,
+                data,
+            )
+
+        rights_status = _parse_rights_status(d.pop("rights_status"))
+
         name_i18n = ListCharactersResponse200DataItemNameI18N.from_dict(d.pop("name_i18n"))
 
         aliases_i18n = ListCharactersResponse200DataItemAliasesI18N.from_dict(d.pop("aliases_i18n"))
@@ -233,6 +321,8 @@ class ListCharactersResponse200DataItem:
             image_url=image_url,
             images=images,
             appearances_count=appearances_count,
+            is_real_person=is_real_person,
+            rights_status=rights_status,
             name_i18n=name_i18n,
             aliases_i18n=aliases_i18n,
             original_locale=original_locale,

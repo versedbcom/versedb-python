@@ -6,6 +6,18 @@ from typing import TYPE_CHECKING, Any, TypeVar, cast
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
+from ..models.get_character_details_response_200_data_rights_status_type_1 import (
+    GetCharacterDetailsResponse200DataRightsStatusType1,
+    check_get_character_details_response_200_data_rights_status_type_1,
+)
+from ..models.get_character_details_response_200_data_rights_status_type_2_type_1 import (
+    GetCharacterDetailsResponse200DataRightsStatusType2Type1,
+    check_get_character_details_response_200_data_rights_status_type_2_type_1,
+)
+from ..models.get_character_details_response_200_data_rights_status_type_3_type_1 import (
+    GetCharacterDetailsResponse200DataRightsStatusType3Type1,
+    check_get_character_details_response_200_data_rights_status_type_3_type_1,
+)
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
@@ -42,6 +54,11 @@ class GetCharacterDetailsResponse200Data:
         alter_ego (bool | float | GetCharacterDetailsResponse200DataAlterEgoType4 | list[Any] | None | str): Other
             identities, as stored: a list of strings in production.
         gender (None | str):
+        is_real_person (bool): True for a real person who appears in comics, not a fictional character.
+        rights_status (GetCharacterDetailsResponse200DataRightsStatusType1 |
+            GetCharacterDetailsResponse200DataRightsStatusType2Type1 |
+            GetCharacterDetailsResponse200DataRightsStatusType3Type1 | None): Who holds the character's rights when its
+            publisher doesn't: the creator, a licensor, or no one (the public domain). Null when the publisher owns it.
         birthday (None | str):
         race (None | str):
         birth_place (None | str):
@@ -77,6 +94,13 @@ class GetCharacterDetailsResponse200Data:
     images: GetCharacterDetailsResponse200DataImagesType0 | None
     alter_ego: bool | float | GetCharacterDetailsResponse200DataAlterEgoType4 | list[Any] | None | str
     gender: None | str
+    is_real_person: bool
+    rights_status: (
+        GetCharacterDetailsResponse200DataRightsStatusType1
+        | GetCharacterDetailsResponse200DataRightsStatusType2Type1
+        | GetCharacterDetailsResponse200DataRightsStatusType3Type1
+        | None
+    )
     birthday: None | str
     race: None | str
     birth_place: None | str
@@ -149,6 +173,18 @@ class GetCharacterDetailsResponse200Data:
 
         gender: None | str
         gender = self.gender
+
+        is_real_person = self.is_real_person
+
+        rights_status: None | str
+        if isinstance(self.rights_status, str):
+            rights_status = self.rights_status
+        elif isinstance(self.rights_status, str):
+            rights_status = self.rights_status
+        elif isinstance(self.rights_status, str):
+            rights_status = self.rights_status
+        else:
+            rights_status = self.rights_status
 
         birthday: None | str
         birthday = self.birthday
@@ -232,6 +268,8 @@ class GetCharacterDetailsResponse200Data:
                 "images": images,
                 "alter_ego": alter_ego,
                 "gender": gender,
+                "is_real_person": is_real_person,
+                "rights_status": rights_status,
                 "birthday": birthday,
                 "race": race,
                 "birth_place": birth_place,
@@ -383,6 +421,56 @@ class GetCharacterDetailsResponse200Data:
 
         gender = _parse_gender(d.pop("gender"))
 
+        is_real_person = d.pop("is_real_person")
+
+        def _parse_rights_status(
+            data: object,
+        ) -> (
+            GetCharacterDetailsResponse200DataRightsStatusType1
+            | GetCharacterDetailsResponse200DataRightsStatusType2Type1
+            | GetCharacterDetailsResponse200DataRightsStatusType3Type1
+            | None
+        ):
+            if data is None:
+                return data
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                rights_status_type_1 = check_get_character_details_response_200_data_rights_status_type_1(data)
+
+                return rights_status_type_1
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                rights_status_type_2_type_1 = check_get_character_details_response_200_data_rights_status_type_2_type_1(
+                    data
+                )
+
+                return rights_status_type_2_type_1
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                rights_status_type_3_type_1 = check_get_character_details_response_200_data_rights_status_type_3_type_1(
+                    data
+                )
+
+                return rights_status_type_3_type_1
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(
+                GetCharacterDetailsResponse200DataRightsStatusType1
+                | GetCharacterDetailsResponse200DataRightsStatusType2Type1
+                | GetCharacterDetailsResponse200DataRightsStatusType3Type1
+                | None,
+                data,
+            )
+
+        rights_status = _parse_rights_status(d.pop("rights_status"))
+
         def _parse_birthday(data: object) -> None | str:
             if data is None:
                 return data
@@ -491,6 +579,8 @@ class GetCharacterDetailsResponse200Data:
             images=images,
             alter_ego=alter_ego,
             gender=gender,
+            is_real_person=is_real_person,
+            rights_status=rights_status,
             birthday=birthday,
             race=race,
             birth_place=birth_place,
