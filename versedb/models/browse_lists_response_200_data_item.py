@@ -32,6 +32,7 @@ class BrowseListsResponse200DataItem:
         is_smart (bool): A rule keeps the list up to date.
         is_ranked (bool):
         is_private (bool):
+        status (str): published or draft; only the owner sees a draft.
         items_count (int):
         saves_count (int):
         likes_count (int):
@@ -53,6 +54,7 @@ class BrowseListsResponse200DataItem:
     is_smart: bool
     is_ranked: bool
     is_private: bool
+    status: str
     items_count: int
     saves_count: int
     likes_count: int
@@ -85,6 +87,8 @@ class BrowseListsResponse200DataItem:
         is_ranked = self.is_ranked
 
         is_private = self.is_private
+
+        status = self.status
 
         items_count = self.items_count
 
@@ -125,6 +129,7 @@ class BrowseListsResponse200DataItem:
                 "is_smart": is_smart,
                 "is_ranked": is_ranked,
                 "is_private": is_private,
+                "status": status,
                 "items_count": items_count,
                 "saves_count": saves_count,
                 "likes_count": likes_count,
@@ -167,6 +172,8 @@ class BrowseListsResponse200DataItem:
         is_ranked = d.pop("is_ranked")
 
         is_private = d.pop("is_private")
+
+        status = d.pop("status")
 
         items_count = d.pop("items_count")
 
@@ -215,6 +222,7 @@ class BrowseListsResponse200DataItem:
             is_smart=is_smart,
             is_ranked=is_ranked,
             is_private=is_private,
+            status=status,
             items_count=items_count,
             saves_count=saves_count,
             likes_count=likes_count,

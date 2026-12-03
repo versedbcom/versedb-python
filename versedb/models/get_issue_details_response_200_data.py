@@ -16,6 +16,10 @@ if TYPE_CHECKING:
     from ..models.get_issue_details_response_200_data_characters_item import (
         GetIssueDetailsResponse200DataCharactersItem,
     )
+    from ..models.get_issue_details_response_200_data_collected_in_item import (
+        GetIssueDetailsResponse200DataCollectedInItem,
+    )
+    from ..models.get_issue_details_response_200_data_collects_item import GetIssueDetailsResponse200DataCollectsItem
     from ..models.get_issue_details_response_200_data_comic_events_item import (
         GetIssueDetailsResponse200DataComicEventsItem,
     )
@@ -88,6 +92,11 @@ class GetIssueDetailsResponse200Data:
         comic_events (list[GetIssueDetailsResponse200DataComicEventsItem]):
         key_issue_reasons (list[GetIssueDetailsResponse200DataKeyIssueReasonsItem]):
         availabilities (list[GetIssueDetailsResponse200DataAvailabilitiesItem]):
+        collects (list[GetIssueDetailsResponse200DataCollectsItem]): The issues this one collects, for a trade
+            paperback, hardcover or omnibus: in the order the edition prints them, each with its series. At most 500. Empty
+            for an issue that collects none.
+        collected_in (list[GetIssueDetailsResponse200DataCollectedInItem]): The collected editions that reprint this
+            issue, oldest release first, each with its series. At most 500.
         name_i18n (GetIssueDetailsResponse200DataNameI18N): One name per language, keyed by BCP 47 tag.
         average_rating (float | Unset):
         review_count (int | Unset):
@@ -141,6 +150,8 @@ class GetIssueDetailsResponse200Data:
     comic_events: list[GetIssueDetailsResponse200DataComicEventsItem]
     key_issue_reasons: list[GetIssueDetailsResponse200DataKeyIssueReasonsItem]
     availabilities: list[GetIssueDetailsResponse200DataAvailabilitiesItem]
+    collects: list[GetIssueDetailsResponse200DataCollectsItem]
+    collected_in: list[GetIssueDetailsResponse200DataCollectedInItem]
     name_i18n: GetIssueDetailsResponse200DataNameI18N
     average_rating: float | Unset = UNSET
     review_count: int | Unset = UNSET
@@ -310,6 +321,16 @@ class GetIssueDetailsResponse200Data:
             availabilities_item = availabilities_item_data.to_dict()
             availabilities.append(availabilities_item)
 
+        collects = []
+        for collects_item_data in self.collects:
+            collects_item = collects_item_data.to_dict()
+            collects.append(collects_item)
+
+        collected_in = []
+        for collected_in_item_data in self.collected_in:
+            collected_in_item = collected_in_item_data.to_dict()
+            collected_in.append(collected_in_item)
+
         name_i18n = self.name_i18n.to_dict()
 
         average_rating = self.average_rating
@@ -381,6 +402,8 @@ class GetIssueDetailsResponse200Data:
                 "comic_events": comic_events,
                 "key_issue_reasons": key_issue_reasons,
                 "availabilities": availabilities,
+                "collects": collects,
+                "collected_in": collected_in,
                 "name_i18n": name_i18n,
             }
         )
@@ -405,6 +428,12 @@ class GetIssueDetailsResponse200Data:
         from ..models.get_issue_details_response_200_data_awards_item import GetIssueDetailsResponse200DataAwardsItem  # noqa: PLC0415
         from ..models.get_issue_details_response_200_data_characters_item import (
             GetIssueDetailsResponse200DataCharactersItem,  # noqa: PLC0415
+        )
+        from ..models.get_issue_details_response_200_data_collected_in_item import (
+            GetIssueDetailsResponse200DataCollectedInItem,  # noqa: PLC0415
+        )
+        from ..models.get_issue_details_response_200_data_collects_item import (
+            GetIssueDetailsResponse200DataCollectsItem,  # noqa: PLC0415
         )
         from ..models.get_issue_details_response_200_data_comic_events_item import (
             GetIssueDetailsResponse200DataComicEventsItem,  # noqa: PLC0415
@@ -740,6 +769,20 @@ class GetIssueDetailsResponse200Data:
 
             availabilities.append(availabilities_item)
 
+        collects = []
+        _collects = d.pop("collects")
+        for collects_item_data in _collects:
+            collects_item = GetIssueDetailsResponse200DataCollectsItem.from_dict(collects_item_data)
+
+            collects.append(collects_item)
+
+        collected_in = []
+        _collected_in = d.pop("collected_in")
+        for collected_in_item_data in _collected_in:
+            collected_in_item = GetIssueDetailsResponse200DataCollectedInItem.from_dict(collected_in_item_data)
+
+            collected_in.append(collected_in_item)
+
         name_i18n = GetIssueDetailsResponse200DataNameI18N.from_dict(d.pop("name_i18n"))
 
         average_rating = d.pop("average_rating", UNSET)
@@ -823,6 +866,8 @@ class GetIssueDetailsResponse200Data:
             comic_events=comic_events,
             key_issue_reasons=key_issue_reasons,
             availabilities=availabilities,
+            collects=collects,
+            collected_in=collected_in,
             name_i18n=name_i18n,
             average_rating=average_rating,
             review_count=review_count,

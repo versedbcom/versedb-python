@@ -16,6 +16,8 @@ class LookupByUpcResponse409MatchesItemVariantsItem:
         variant_id (int | None):
         variant_name (str):
         cover_url (None | str):
+        is_nsfw (bool): The cover shown is flagged NSFW: a variant's own image by its own flag, one showing the issue's
+            image by the issue's.
         upc (None | str):
         lunar_code (None | str):
         universal_code (None | str):
@@ -25,6 +27,7 @@ class LookupByUpcResponse409MatchesItemVariantsItem:
     variant_id: int | None
     variant_name: str
     cover_url: None | str
+    is_nsfw: bool
     upc: None | str
     lunar_code: None | str
     universal_code: None | str
@@ -39,6 +42,8 @@ class LookupByUpcResponse409MatchesItemVariantsItem:
 
         cover_url: None | str
         cover_url = self.cover_url
+
+        is_nsfw = self.is_nsfw
 
         upc: None | str
         upc = self.upc
@@ -59,6 +64,7 @@ class LookupByUpcResponse409MatchesItemVariantsItem:
                 "variant_id": variant_id,
                 "variant_name": variant_name,
                 "cover_url": cover_url,
+                "is_nsfw": is_nsfw,
                 "upc": upc,
                 "lunar_code": lunar_code,
                 "universal_code": universal_code,
@@ -87,6 +93,8 @@ class LookupByUpcResponse409MatchesItemVariantsItem:
             return cast(None | str, data)
 
         cover_url = _parse_cover_url(d.pop("cover_url"))
+
+        is_nsfw = d.pop("is_nsfw")
 
         def _parse_upc(data: object) -> None | str:
             if data is None:
@@ -120,6 +128,7 @@ class LookupByUpcResponse409MatchesItemVariantsItem:
             variant_id=variant_id,
             variant_name=variant_name,
             cover_url=cover_url,
+            is_nsfw=is_nsfw,
             upc=upc,
             lunar_code=lunar_code,
             universal_code=universal_code,

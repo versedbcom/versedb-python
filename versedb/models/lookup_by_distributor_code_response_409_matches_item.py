@@ -24,6 +24,7 @@ class LookupByDistributorCodeResponse409MatchesItem:
         series_id (int | None):
         issue_number (None | str):
         cover_url (None | str):
+        is_nsfw (bool): The issue's own cover is flagged NSFW.
         variant_name (None):
         suggested_variant_id (int | None):
         variants (list[LookupByDistributorCodeResponse409MatchesItemVariantsItem]):
@@ -37,6 +38,7 @@ class LookupByDistributorCodeResponse409MatchesItem:
     series_id: int | None
     issue_number: None | str
     cover_url: None | str
+    is_nsfw: bool
     variant_name: None
     suggested_variant_id: int | None
     variants: list[LookupByDistributorCodeResponse409MatchesItemVariantsItem]
@@ -59,6 +61,8 @@ class LookupByDistributorCodeResponse409MatchesItem:
 
         cover_url: None | str
         cover_url = self.cover_url
+
+        is_nsfw = self.is_nsfw
 
         variant_name = self.variant_name
 
@@ -88,6 +92,7 @@ class LookupByDistributorCodeResponse409MatchesItem:
                 "series_id": series_id,
                 "issue_number": issue_number,
                 "cover_url": cover_url,
+                "is_nsfw": is_nsfw,
                 "variant_name": variant_name,
                 "suggested_variant_id": suggested_variant_id,
                 "variants": variants,
@@ -136,6 +141,8 @@ class LookupByDistributorCodeResponse409MatchesItem:
 
         cover_url = _parse_cover_url(d.pop("cover_url"))
 
+        is_nsfw = d.pop("is_nsfw")
+
         variant_name = d.pop("variant_name")
 
         def _parse_suggested_variant_id(data: object) -> int | None:
@@ -179,6 +186,7 @@ class LookupByDistributorCodeResponse409MatchesItem:
             series_id=series_id,
             issue_number=issue_number,
             cover_url=cover_url,
+            is_nsfw=is_nsfw,
             variant_name=variant_name,
             suggested_variant_id=suggested_variant_id,
             variants=variants,

@@ -84,6 +84,10 @@
       "description": "\nEndpoints for looking up comics and manga by barcode (UPC or ISBN) or by a distributor's\norder code (Lunar or Universal). Used by the mobile app's barcode scanning feature\nand exposed to User API tokens via the `lookup:barcode` ability.\n\nOn the Mobile API the GET lookups sit on the App Clip mode of the first-party\ndoor: a signed-in session gets the full payload, and the App Clip, which has no\naccount, gets the preview payload with its attested clip token (#3044). On the\npublic User API they require the `lookup:barcode` token ability, and carry no\nmarket quote."
     },
     {
+      "name": "Market Data",
+      "description": "\nAvailable only to VerseDB Developers plans ([see plans](https://versedb.com/developers)).\n\nThe aggregate market figures of an issue or a variant, as the issue page's Market tab shows them: estimated values, prices by grade, sale figures by variant, census counts and price history. Amounts are in USD. No individual sale or marketplace listing is returned."
+    },
+    {
       "name": "Cover Lookup",
       "description": "\nIdentify a comic from a photo of its cover. The photo is matched by image against every cover\nin the catalog (issues and variants), and the answer is catalog ids. No cover image is stored,\nand none comes back beyond the cover URLs the issue resource already carries."
     },
@@ -4590,7 +4594,7 @@
       "get": {
         "operationId": "listCollection",
         "summary": "List collection.",
-        "description": "Returns the issues in the user's collection, newest added first, each with its issue, series and publisher.\n\nNeeds `read:user` or `read:showcase`. A `read:showcase` token gets each copy without\n`price_paid`, `estimated_value`, `value_last_updated`, `price_sold`, `sold_at`,\n`purchased_at`, `purchase_source`, `purchase_store`, `acquisition_method`,\n`comic_shop_id`, `comic_shop`, `notes`, `grader_notes`, `storage_location`,\n`custom_label`, `bagged_at`, `personal_rating`, `tags` or `loan`, leaves out copies\nmarked not public, and the `estimated_value` and `price_paid` sorts fall back to `date_added`.",
+        "description": "Returns the issues in the user's collection, newest added first, each with its issue, series and publisher.\n\nNeeds `read:user` or `read:showcase`. A `read:showcase` token gets each copy without\n`price_paid`, `estimated_value`, `value_last_updated`, `price_sold`, `sold_at`,\n`purchased_at`, `purchase_source`, `purchase_store`, `acquisition_method`,\n`comic_shop_id`, `comic_shop`, `notes`, `grader_notes`, `storage_location`,\n`custom_label`, `bagged_at`, `personal_rating`, `tags` or `loan`, and the `estimated_value`\nand `price_paid` sorts fall back to `date_added`.",
         "tags": [
           "User"
         ],
@@ -5436,9 +5440,11 @@
                             "description": "Left out for a `read:showcase` token."
                           },
                           "is_public": {
-                            "type": [
-                              "boolean",
-                              "null"
+                            "type": "boolean",
+                            "description": "Always true.",
+                            "deprecated": true,
+                            "examples": [
+                              true
                             ]
                           },
                           "cover_scan_url": {
@@ -6912,9 +6918,11 @@
                           "description": "Left out for a `read:showcase` token."
                         },
                         "is_public": {
-                          "type": [
-                            "boolean",
-                            "null"
+                          "type": "boolean",
+                          "description": "Always true.",
+                          "deprecated": true,
+                          "examples": [
+                            true
                           ]
                         },
                         "cover_scan_url": {
@@ -10027,6 +10035,13 @@
                               false
                             ]
                           },
+                          "status": {
+                            "type": "string",
+                            "description": "published or draft; only the owner sees a draft.",
+                            "examples": [
+                              "published"
+                            ]
+                          },
                           "items_count": {
                             "type": "integer",
                             "examples": [
@@ -10142,6 +10157,7 @@
                           "is_smart",
                           "is_ranked",
                           "is_private",
+                          "status",
                           "items_count",
                           "saves_count",
                           "likes_count",
@@ -11155,6 +11171,13 @@
                               false
                             ]
                           },
+                          "status": {
+                            "type": "string",
+                            "description": "published or draft; only the owner sees a draft.",
+                            "examples": [
+                              "published"
+                            ]
+                          },
                           "items_count": {
                             "type": "integer",
                             "examples": [
@@ -11270,6 +11293,7 @@
                           "is_smart",
                           "is_ranked",
                           "is_private",
+                          "status",
                           "items_count",
                           "saves_count",
                           "likes_count",
@@ -11661,6 +11685,13 @@
                               false
                             ]
                           },
+                          "status": {
+                            "type": "string",
+                            "description": "published or draft; only the owner sees a draft.",
+                            "examples": [
+                              "published"
+                            ]
+                          },
                           "items_count": {
                             "type": "integer",
                             "examples": [
@@ -11776,6 +11807,7 @@
                           "is_smart",
                           "is_ranked",
                           "is_private",
+                          "status",
                           "items_count",
                           "saves_count",
                           "likes_count",
@@ -25695,6 +25727,151 @@
                                 }
                               }
                             ]
+                          },
+                          "upc": {
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "examples": [
+                              "75960620863700211"
+                            ],
+                            "description": "This cover's UPC barcode, with its add-on digits."
+                          },
+                          "isbn": {
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "examples": [
+                              "9781534399921"
+                            ],
+                            "description": "This edition's ISBN-13."
+                          },
+                          "sku": {
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "examples": [
+                              "SAGA-1-B"
+                            ],
+                            "description": "The publisher's or distributor's SKU for this cover."
+                          },
+                          "lunar_code": {
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "examples": [
+                              "0525IM0001"
+                            ],
+                            "description": "Lunar Distribution's order code."
+                          },
+                          "universal_code": {
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "examples": [
+                              "UC12345"
+                            ],
+                            "description": "Universal Distribution's order code."
+                          },
+                          "diamond_code": {
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "examples": [
+                              "MAY250001"
+                            ],
+                            "description": "Diamond Comic Distributors' order code."
+                          },
+                          "printing": {
+                            "type": [
+                              "integer",
+                              "null"
+                            ],
+                            "description": "Which printing this edition is (2 for a second printing). Null when no source states it.",
+                            "examples": [
+                              2
+                            ]
+                          },
+                          "comic_events": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "id": {
+                                  "type": "integer",
+                                  "examples": [
+                                    7
+                                  ]
+                                },
+                                "name": {
+                                  "type": "string",
+                                  "examples": [
+                                    "San Diego Comic-Con"
+                                  ]
+                                },
+                                "slug": {
+                                  "type": [
+                                    "string",
+                                    "null"
+                                  ],
+                                  "examples": [
+                                    "sdcc"
+                                  ]
+                                },
+                                "type": {
+                                  "type": [
+                                    "string",
+                                    "null"
+                                  ],
+                                  "description": "exclusive, featured, debut, signing_edition, limited_edition, promotion or other.",
+                                  "examples": [
+                                    "exclusive"
+                                  ]
+                                },
+                                "label": {
+                                  "type": "string",
+                                  "description": "The convention and the type in English.",
+                                  "examples": [
+                                    "San Diego Comic-Con exclusive"
+                                  ]
+                                },
+                                "print_run": {
+                                  "type": [
+                                    "integer",
+                                    "null"
+                                  ],
+                                  "description": "This cover's print run.",
+                                  "examples": [
+                                    500
+                                  ]
+                                },
+                                "notes": {
+                                  "type": [
+                                    "string",
+                                    "null"
+                                  ],
+                                  "examples": [
+                                    "Limited to 500 copies"
+                                  ]
+                                }
+                              },
+                              "required": [
+                                "id",
+                                "name",
+                                "slug",
+                                "type",
+                                "label",
+                                "print_run",
+                                "notes"
+                              ]
+                            },
+                            "description": "The conventions this cover was made for, such as a convention exclusive."
                           }
                         },
                         "required": [
@@ -25714,7 +25891,15 @@
                           "cover_letter",
                           "is_nsfw",
                           "creators",
-                          "variant_name_i18n"
+                          "variant_name_i18n",
+                          "upc",
+                          "isbn",
+                          "sku",
+                          "lunar_code",
+                          "universal_code",
+                          "diamond_code",
+                          "printing",
+                          "comic_events"
                         ]
                       }
                     }
@@ -27283,6 +27468,710 @@
                             ]
                           }
                         },
+                        "collects": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "id": {
+                                "type": "integer",
+                                "examples": [
+                                  5432
+                                ]
+                              },
+                              "slug": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ],
+                                "examples": [
+                                  "amazing-spider-man-1"
+                                ]
+                              },
+                              "series_id": {
+                                "type": [
+                                  "integer",
+                                  "null"
+                                ],
+                                "examples": [
+                                  123
+                                ]
+                              },
+                              "issue_number": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ],
+                                "examples": [
+                                  "1"
+                                ]
+                              },
+                              "name": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ],
+                                "examples": [
+                                  "The Chameleon Strikes!"
+                                ]
+                              },
+                              "cover_date": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ],
+                                "examples": [
+                                  "2018-09-01"
+                                ]
+                              },
+                              "release_date": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ],
+                                "examples": [
+                                  "2018-07-11"
+                                ]
+                              },
+                              "foc_date": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ],
+                                "examples": [
+                                  "2018-06-18"
+                                ]
+                              },
+                              "is_unreleased": {
+                                "type": "boolean"
+                              },
+                              "cover_url": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ],
+                                "examples": [
+                                  "https://...-cover_lg.webp"
+                                ]
+                              },
+                              "images": {
+                                "type": [
+                                  "object",
+                                  "null"
+                                ],
+                                "properties": {
+                                  "thumb": {
+                                    "type": "string",
+                                    "examples": [
+                                      "https://...-thumb.webp"
+                                    ]
+                                  },
+                                  "cover_sm": {
+                                    "type": "string",
+                                    "examples": [
+                                      "https://...-cover_sm.webp"
+                                    ]
+                                  },
+                                  "cover_md": {
+                                    "type": "string",
+                                    "examples": [
+                                      "https://...-cover_md.webp"
+                                    ]
+                                  },
+                                  "cover_lg": {
+                                    "type": "string",
+                                    "examples": [
+                                      "https://...-cover_lg.webp"
+                                    ]
+                                  }
+                                }
+                              },
+                              "is_reprint": {
+                                "type": "boolean"
+                              },
+                              "content_rating_label": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ],
+                                "examples": [
+                                  "Teen"
+                                ]
+                              },
+                              "min_age": {
+                                "type": [
+                                  "integer",
+                                  "null"
+                                ],
+                                "examples": [
+                                  13
+                                ]
+                              },
+                              "is_nsfw": {
+                                "type": "boolean"
+                              },
+                              "average_rating": {
+                                "type": [
+                                  "number",
+                                  "null"
+                                ],
+                                "examples": [
+                                  4.5
+                                ]
+                              },
+                              "name_i18n": {
+                                "type": "object",
+                                "additionalProperties": {
+                                  "type": "object",
+                                  "properties": {
+                                    "value": {
+                                      "type": "string"
+                                    },
+                                    "source": {
+                                      "type": "string"
+                                    },
+                                    "reading": {
+                                      "type": "string"
+                                    },
+                                    "sort": {
+                                      "type": "string"
+                                    }
+                                  },
+                                  "required": [
+                                    "value",
+                                    "source"
+                                  ]
+                                },
+                                "description": "One name per language, keyed by BCP 47 tag.",
+                                "examples": [
+                                  {
+                                    "ja": {
+                                      "value": "講談社",
+                                      "reading": "こうだんしゃ",
+                                      "source": "madb"
+                                    }
+                                  }
+                                ]
+                              },
+                              "series": {
+                                "type": [
+                                  "object",
+                                  "null"
+                                ],
+                                "properties": {
+                                  "id": {
+                                    "type": "integer",
+                                    "examples": [
+                                      123
+                                    ]
+                                  },
+                                  "name": {
+                                    "type": [
+                                      "string",
+                                      "null"
+                                    ],
+                                    "examples": [
+                                      "The Amazing Spider-Man"
+                                    ]
+                                  },
+                                  "slug": {
+                                    "type": [
+                                      "string",
+                                      "null"
+                                    ],
+                                    "examples": [
+                                      "the-amazing-spider-man-2018"
+                                    ]
+                                  },
+                                  "start_year": {
+                                    "type": [
+                                      "integer",
+                                      "null"
+                                    ],
+                                    "examples": [
+                                      2018
+                                    ]
+                                  },
+                                  "end_year": {
+                                    "type": [
+                                      "integer",
+                                      "null"
+                                    ],
+                                    "examples": [
+                                      2022
+                                    ]
+                                  },
+                                  "volume_number": {
+                                    "type": [
+                                      "integer",
+                                      "null"
+                                    ],
+                                    "examples": [
+                                      5
+                                    ]
+                                  },
+                                  "publication_type": {
+                                    "type": [
+                                      "string",
+                                      "null"
+                                    ],
+                                    "examples": [
+                                      "regular_series"
+                                    ]
+                                  },
+                                  "format": {
+                                    "type": [
+                                      "string",
+                                      "null"
+                                    ],
+                                    "examples": [
+                                      "Standard"
+                                    ]
+                                  },
+                                  "cached_issues_count": {
+                                    "type": [
+                                      "integer",
+                                      "null"
+                                    ],
+                                    "examples": [
+                                      93
+                                    ]
+                                  },
+                                  "cover_url": {
+                                    "type": [
+                                      "string",
+                                      "null"
+                                    ],
+                                    "examples": [
+                                      "https://...-cover_lg.webp"
+                                    ]
+                                  },
+                                  "images": {
+                                    "type": [
+                                      "object",
+                                      "null"
+                                    ],
+                                    "properties": {
+                                      "cover_sm": {
+                                        "type": "string",
+                                        "examples": [
+                                          "https://...-cover_sm.webp"
+                                        ]
+                                      },
+                                      "cover_md": {
+                                        "type": "string",
+                                        "examples": [
+                                          "https://...-cover_md.webp"
+                                        ]
+                                      },
+                                      "cover_lg": {
+                                        "type": "string",
+                                        "examples": [
+                                          "https://...-cover_lg.webp"
+                                        ]
+                                      }
+                                    }
+                                  },
+                                  "publisher_name": {
+                                    "type": [
+                                      "string",
+                                      "null"
+                                    ],
+                                    "examples": [
+                                      "Marvel"
+                                    ]
+                                  }
+                                },
+                                "required": [
+                                  "id",
+                                  "name",
+                                  "slug",
+                                  "start_year",
+                                  "end_year",
+                                  "volume_number",
+                                  "publication_type",
+                                  "format",
+                                  "cached_issues_count",
+                                  "cover_url",
+                                  "images",
+                                  "publisher_name"
+                                ]
+                              }
+                            },
+                            "required": [
+                              "id",
+                              "slug",
+                              "series_id",
+                              "issue_number",
+                              "name",
+                              "cover_date",
+                              "release_date",
+                              "foc_date",
+                              "is_unreleased",
+                              "cover_url",
+                              "images",
+                              "is_reprint",
+                              "content_rating_label",
+                              "min_age",
+                              "is_nsfw",
+                              "average_rating",
+                              "name_i18n"
+                            ]
+                          },
+                          "description": "The issues this one collects, for a trade paperback, hardcover or omnibus: in the order the edition prints them, each with its series. At most 500. Empty for an issue that collects none."
+                        },
+                        "collected_in": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "id": {
+                                "type": "integer",
+                                "examples": [
+                                  5432
+                                ]
+                              },
+                              "slug": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ],
+                                "examples": [
+                                  "amazing-spider-man-1"
+                                ]
+                              },
+                              "series_id": {
+                                "type": [
+                                  "integer",
+                                  "null"
+                                ],
+                                "examples": [
+                                  123
+                                ]
+                              },
+                              "issue_number": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ],
+                                "examples": [
+                                  "1"
+                                ]
+                              },
+                              "name": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ],
+                                "examples": [
+                                  "The Chameleon Strikes!"
+                                ]
+                              },
+                              "cover_date": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ],
+                                "examples": [
+                                  "2018-09-01"
+                                ]
+                              },
+                              "release_date": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ],
+                                "examples": [
+                                  "2018-07-11"
+                                ]
+                              },
+                              "foc_date": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ],
+                                "examples": [
+                                  "2018-06-18"
+                                ]
+                              },
+                              "is_unreleased": {
+                                "type": "boolean"
+                              },
+                              "cover_url": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ],
+                                "examples": [
+                                  "https://...-cover_lg.webp"
+                                ]
+                              },
+                              "images": {
+                                "type": [
+                                  "object",
+                                  "null"
+                                ],
+                                "properties": {
+                                  "thumb": {
+                                    "type": "string",
+                                    "examples": [
+                                      "https://...-thumb.webp"
+                                    ]
+                                  },
+                                  "cover_sm": {
+                                    "type": "string",
+                                    "examples": [
+                                      "https://...-cover_sm.webp"
+                                    ]
+                                  },
+                                  "cover_md": {
+                                    "type": "string",
+                                    "examples": [
+                                      "https://...-cover_md.webp"
+                                    ]
+                                  },
+                                  "cover_lg": {
+                                    "type": "string",
+                                    "examples": [
+                                      "https://...-cover_lg.webp"
+                                    ]
+                                  }
+                                }
+                              },
+                              "is_reprint": {
+                                "type": "boolean"
+                              },
+                              "content_rating_label": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ],
+                                "examples": [
+                                  "Teen"
+                                ]
+                              },
+                              "min_age": {
+                                "type": [
+                                  "integer",
+                                  "null"
+                                ],
+                                "examples": [
+                                  13
+                                ]
+                              },
+                              "is_nsfw": {
+                                "type": "boolean"
+                              },
+                              "average_rating": {
+                                "type": [
+                                  "number",
+                                  "null"
+                                ],
+                                "examples": [
+                                  4.5
+                                ]
+                              },
+                              "name_i18n": {
+                                "type": "object",
+                                "additionalProperties": {
+                                  "type": "object",
+                                  "properties": {
+                                    "value": {
+                                      "type": "string"
+                                    },
+                                    "source": {
+                                      "type": "string"
+                                    },
+                                    "reading": {
+                                      "type": "string"
+                                    },
+                                    "sort": {
+                                      "type": "string"
+                                    }
+                                  },
+                                  "required": [
+                                    "value",
+                                    "source"
+                                  ]
+                                },
+                                "description": "One name per language, keyed by BCP 47 tag.",
+                                "examples": [
+                                  {
+                                    "ja": {
+                                      "value": "講談社",
+                                      "reading": "こうだんしゃ",
+                                      "source": "madb"
+                                    }
+                                  }
+                                ]
+                              },
+                              "series": {
+                                "type": [
+                                  "object",
+                                  "null"
+                                ],
+                                "properties": {
+                                  "id": {
+                                    "type": "integer",
+                                    "examples": [
+                                      123
+                                    ]
+                                  },
+                                  "name": {
+                                    "type": [
+                                      "string",
+                                      "null"
+                                    ],
+                                    "examples": [
+                                      "The Amazing Spider-Man"
+                                    ]
+                                  },
+                                  "slug": {
+                                    "type": [
+                                      "string",
+                                      "null"
+                                    ],
+                                    "examples": [
+                                      "the-amazing-spider-man-2018"
+                                    ]
+                                  },
+                                  "start_year": {
+                                    "type": [
+                                      "integer",
+                                      "null"
+                                    ],
+                                    "examples": [
+                                      2018
+                                    ]
+                                  },
+                                  "end_year": {
+                                    "type": [
+                                      "integer",
+                                      "null"
+                                    ],
+                                    "examples": [
+                                      2022
+                                    ]
+                                  },
+                                  "volume_number": {
+                                    "type": [
+                                      "integer",
+                                      "null"
+                                    ],
+                                    "examples": [
+                                      5
+                                    ]
+                                  },
+                                  "publication_type": {
+                                    "type": [
+                                      "string",
+                                      "null"
+                                    ],
+                                    "examples": [
+                                      "regular_series"
+                                    ]
+                                  },
+                                  "format": {
+                                    "type": [
+                                      "string",
+                                      "null"
+                                    ],
+                                    "examples": [
+                                      "Standard"
+                                    ]
+                                  },
+                                  "cached_issues_count": {
+                                    "type": [
+                                      "integer",
+                                      "null"
+                                    ],
+                                    "examples": [
+                                      93
+                                    ]
+                                  },
+                                  "cover_url": {
+                                    "type": [
+                                      "string",
+                                      "null"
+                                    ],
+                                    "examples": [
+                                      "https://...-cover_lg.webp"
+                                    ]
+                                  },
+                                  "images": {
+                                    "type": [
+                                      "object",
+                                      "null"
+                                    ],
+                                    "properties": {
+                                      "cover_sm": {
+                                        "type": "string",
+                                        "examples": [
+                                          "https://...-cover_sm.webp"
+                                        ]
+                                      },
+                                      "cover_md": {
+                                        "type": "string",
+                                        "examples": [
+                                          "https://...-cover_md.webp"
+                                        ]
+                                      },
+                                      "cover_lg": {
+                                        "type": "string",
+                                        "examples": [
+                                          "https://...-cover_lg.webp"
+                                        ]
+                                      }
+                                    }
+                                  },
+                                  "publisher_name": {
+                                    "type": [
+                                      "string",
+                                      "null"
+                                    ],
+                                    "examples": [
+                                      "Marvel"
+                                    ]
+                                  }
+                                },
+                                "required": [
+                                  "id",
+                                  "name",
+                                  "slug",
+                                  "start_year",
+                                  "end_year",
+                                  "volume_number",
+                                  "publication_type",
+                                  "format",
+                                  "cached_issues_count",
+                                  "cover_url",
+                                  "images",
+                                  "publisher_name"
+                                ]
+                              }
+                            },
+                            "required": [
+                              "id",
+                              "slug",
+                              "series_id",
+                              "issue_number",
+                              "name",
+                              "cover_date",
+                              "release_date",
+                              "foc_date",
+                              "is_unreleased",
+                              "cover_url",
+                              "images",
+                              "is_reprint",
+                              "content_rating_label",
+                              "min_age",
+                              "is_nsfw",
+                              "average_rating",
+                              "name_i18n"
+                            ]
+                          },
+                          "description": "The collected editions that reprint this issue, oldest release first, each with its series. At most 500."
+                        },
                         "name_i18n": {
                           "type": "object",
                           "additionalProperties": {
@@ -27364,6 +28253,8 @@
                         "comic_events",
                         "key_issue_reasons",
                         "availabilities",
+                        "collects",
+                        "collected_in",
                         "name_i18n"
                       ]
                     }
@@ -29067,6 +29958,13 @@
                               "https://..."
                             ]
                           },
+                          "is_nsfw": {
+                            "type": "boolean",
+                            "description": "The cover shown is flagged NSFW: a variant's own image by its own flag, one showing the issue's image by the issue's.",
+                            "examples": [
+                              false
+                            ]
+                          },
                           "upc": {
                             "type": [
                               "string",
@@ -29108,6 +30006,7 @@
                           "variant_id",
                           "variant_name",
                           "cover_url",
+                          "is_nsfw",
                           "upc",
                           "lunar_code",
                           "universal_code",
@@ -29249,6 +30148,13 @@
                               "https://..."
                             ]
                           },
+                          "is_nsfw": {
+                            "type": "boolean",
+                            "description": "The issue's own cover is flagged NSFW.",
+                            "examples": [
+                              false
+                            ]
+                          },
                           "variant_name": {
                             "type": "null"
                           },
@@ -29288,6 +30194,13 @@
                                   ],
                                   "examples": [
                                     "https://..."
+                                  ]
+                                },
+                                "is_nsfw": {
+                                  "type": "boolean",
+                                  "description": "The cover shown is flagged NSFW: a variant's own image by its own flag, one showing the issue's image by the issue's.",
+                                  "examples": [
+                                    false
                                   ]
                                 },
                                 "upc": {
@@ -29331,6 +30244,7 @@
                                 "variant_id",
                                 "variant_name",
                                 "cover_url",
+                                "is_nsfw",
                                 "upc",
                                 "lunar_code",
                                 "universal_code",
@@ -29372,6 +30286,7 @@
                           "series_id",
                           "issue_number",
                           "cover_url",
+                          "is_nsfw",
                           "variant_name",
                           "suggested_variant_id",
                           "variants",
@@ -32736,6 +33651,13 @@
                               "https://..."
                             ]
                           },
+                          "is_nsfw": {
+                            "type": "boolean",
+                            "description": "The cover shown is flagged NSFW: a variant's own image by its own flag, one showing the issue's image by the issue's.",
+                            "examples": [
+                              false
+                            ]
+                          },
                           "upc": {
                             "type": [
                               "string",
@@ -32777,6 +33699,7 @@
                           "variant_id",
                           "variant_name",
                           "cover_url",
+                          "is_nsfw",
                           "upc",
                           "lunar_code",
                           "universal_code",
@@ -32918,6 +33841,13 @@
                               "https://..."
                             ]
                           },
+                          "is_nsfw": {
+                            "type": "boolean",
+                            "description": "The issue's own cover is flagged NSFW.",
+                            "examples": [
+                              false
+                            ]
+                          },
                           "variant_name": {
                             "type": "null"
                           },
@@ -32957,6 +33887,13 @@
                                   ],
                                   "examples": [
                                     "https://..."
+                                  ]
+                                },
+                                "is_nsfw": {
+                                  "type": "boolean",
+                                  "description": "The cover shown is flagged NSFW: a variant's own image by its own flag, one showing the issue's image by the issue's.",
+                                  "examples": [
+                                    false
                                   ]
                                 },
                                 "upc": {
@@ -33000,6 +33937,7 @@
                                 "variant_id",
                                 "variant_name",
                                 "cover_url",
+                                "is_nsfw",
                                 "upc",
                                 "lunar_code",
                                 "universal_code",
@@ -33041,6 +33979,7 @@
                           "series_id",
                           "issue_number",
                           "cover_url",
+                          "is_nsfw",
                           "variant_name",
                           "suggested_variant_id",
                           "variants",
@@ -42966,6 +43905,151 @@
                           },
                           "description": "The comic shops a retailer exclusive was made for, in display order. On the variants list and the variant page."
                         },
+                        "upc": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "examples": [
+                            "75960620863700211"
+                          ],
+                          "description": "This cover's UPC barcode, with its add-on digits."
+                        },
+                        "isbn": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "examples": [
+                            "9781534399921"
+                          ],
+                          "description": "This edition's ISBN-13."
+                        },
+                        "sku": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "examples": [
+                            "SAGA-1-B"
+                          ],
+                          "description": "The publisher's or distributor's SKU for this cover."
+                        },
+                        "lunar_code": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "examples": [
+                            "0525IM0001"
+                          ],
+                          "description": "Lunar Distribution's order code."
+                        },
+                        "universal_code": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "examples": [
+                            "UC12345"
+                          ],
+                          "description": "Universal Distribution's order code."
+                        },
+                        "diamond_code": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "examples": [
+                            "MAY250001"
+                          ],
+                          "description": "Diamond Comic Distributors' order code."
+                        },
+                        "printing": {
+                          "type": [
+                            "integer",
+                            "null"
+                          ],
+                          "description": "Which printing this edition is (2 for a second printing). Null when no source states it.",
+                          "examples": [
+                            2
+                          ]
+                        },
+                        "comic_events": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "id": {
+                                "type": "integer",
+                                "examples": [
+                                  7
+                                ]
+                              },
+                              "name": {
+                                "type": "string",
+                                "examples": [
+                                  "San Diego Comic-Con"
+                                ]
+                              },
+                              "slug": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ],
+                                "examples": [
+                                  "sdcc"
+                                ]
+                              },
+                              "type": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ],
+                                "description": "exclusive, featured, debut, signing_edition, limited_edition, promotion or other.",
+                                "examples": [
+                                  "exclusive"
+                                ]
+                              },
+                              "label": {
+                                "type": "string",
+                                "description": "The convention and the type in English.",
+                                "examples": [
+                                  "San Diego Comic-Con exclusive"
+                                ]
+                              },
+                              "print_run": {
+                                "type": [
+                                  "integer",
+                                  "null"
+                                ],
+                                "description": "This cover's print run.",
+                                "examples": [
+                                  500
+                                ]
+                              },
+                              "notes": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ],
+                                "examples": [
+                                  "Limited to 500 copies"
+                                ]
+                              }
+                            },
+                            "required": [
+                              "id",
+                              "name",
+                              "slug",
+                              "type",
+                              "label",
+                              "print_run",
+                              "notes"
+                            ]
+                          },
+                          "description": "The conventions this cover was made for, such as a convention exclusive."
+                        },
                         "creators": {
                           "type": "array",
                           "items": {
@@ -43074,6 +44158,14 @@
                         "release_date",
                         "print_run",
                         "cover_letter",
+                        "upc",
+                        "isbn",
+                        "sku",
+                        "lunar_code",
+                        "universal_code",
+                        "diamond_code",
+                        "printing",
+                        "comic_events",
                         "creators",
                         "variant_name_i18n"
                       ]
@@ -51112,6 +52204,1182 @@
         }
       }
     },
+    "/api/v1/issues/{issue_id}/market": {
+      "get": {
+        "operationId": "getIssueMarketData",
+        "summary": "Get an issue's market data.",
+        "description": "Available only to VerseDB Developers plans ([see plans](https://versedb.com/developers)).\n\nReturns the aggregate market figures the issue page's Market tab shows: the estimated value range with its trend and the sales behind it, prices by grade for the standard edition, the sale figures of each variant, the grading companies' census and the last year of price snapshots. Only aggregates: no individual sale or marketplace listing is returned. Amounts are in USD, rounded to the cent. A figure nothing prices is null, and a part with nothing in it is an empty list. An issue without market data returns `market_enabled: false` with `estimate` null and every list empty.",
+        "tags": [
+          "Market Data"
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "integer",
+              "examples": [
+                5432
+              ],
+              "description": "The issue ID."
+            },
+            "required": true,
+            "description": "The issue ID.",
+            "name": "issue_id",
+            "in": "path"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "headers": {
+              "X-RateLimit-Limit": {
+                "description": "Request quota per hour for your tier.",
+                "schema": {
+                  "type": "integer",
+                  "examples": [
+                    300
+                  ]
+                }
+              },
+              "X-RateLimit-Remaining": {
+                "description": "Requests remaining in the current window.",
+                "schema": {
+                  "type": "integer",
+                  "examples": [
+                    299
+                  ]
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "issue_id": {
+                          "type": "integer",
+                          "examples": [
+                            5432
+                          ]
+                        },
+                        "market_enabled": {
+                          "type": "boolean",
+                          "description": "Whether the issue has market data. When false, `estimate` is null and every list is empty.",
+                          "examples": [
+                            true
+                          ]
+                        },
+                        "currency": {
+                          "type": "string",
+                          "enum": [
+                            "USD"
+                          ],
+                          "description": "The currency every computed amount is in.",
+                          "examples": [
+                            "USD"
+                          ]
+                        },
+                        "estimate": {
+                          "type": [
+                            "object",
+                            "null"
+                          ],
+                          "properties": {
+                            "low": {
+                              "type": [
+                                "number",
+                                "null"
+                              ],
+                              "description": "The low estimate.",
+                              "examples": [
+                                30
+                              ]
+                            },
+                            "mid": {
+                              "type": [
+                                "number",
+                                "null"
+                              ],
+                              "description": "The middle estimate.",
+                              "examples": [
+                                42.1
+                              ]
+                            },
+                            "high": {
+                              "type": [
+                                "number",
+                                "null"
+                              ],
+                              "description": "The high estimate.",
+                              "examples": [
+                                55.5
+                              ]
+                            },
+                            "trend_percent": {
+                              "type": [
+                                "number",
+                                "null"
+                              ],
+                              "description": "The newest price snapshot's trend, in percent.",
+                              "examples": [
+                                4.25
+                              ]
+                            },
+                            "trust": {
+                              "type": [
+                                "object",
+                                "null"
+                              ],
+                              "properties": {
+                                "sales_count": {
+                                  "type": "integer",
+                                  "description": "The sales behind the estimate.",
+                                  "examples": [
+                                    1234
+                                  ]
+                                },
+                                "window_days": {
+                                  "type": "integer",
+                                  "description": "The days of sales the estimate covers.",
+                                  "examples": [
+                                    90
+                                  ]
+                                },
+                                "most_recent_sale_date": {
+                                  "type": [
+                                    "string",
+                                    "null"
+                                  ],
+                                  "description": "The day of the most recent sale.",
+                                  "examples": [
+                                    "2026-10-30"
+                                  ]
+                                }
+                              },
+                              "required": [
+                                "sales_count",
+                                "window_days",
+                                "most_recent_sale_date"
+                              ],
+                              "description": "The sales behind the estimate; null until a sale backs it."
+                            }
+                          },
+                          "required": [
+                            "low",
+                            "mid",
+                            "high",
+                            "trend_percent",
+                            "trust"
+                          ],
+                          "description": "The estimated value range; null when the issue has no estimate."
+                        },
+                        "prices_by_grade": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "kind": {
+                                "type": "string",
+                                "enum": [
+                                  "raw",
+                                  "raw_band",
+                                  "slab"
+                                ],
+                                "description": "`raw`: every ungraded sale. `raw_band`: the ungraded sales in one condition band. `slab`: one grading company at one grade.",
+                                "examples": [
+                                  "raw"
+                                ]
+                              },
+                              "company": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ],
+                                "description": "The grading company's code (`cgc`, `cbcs`, `psa`, `pgx`) on a `slab` row; null on raw rows.",
+                                "examples": [
+                                  "cgc"
+                                ]
+                              },
+                              "grade": {
+                                "type": [
+                                  "number",
+                                  "null"
+                                ],
+                                "description": "The numeric grade on a `slab` row; null on raw rows.",
+                                "examples": [
+                                  9.8
+                                ]
+                              },
+                              "band": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ],
+                                "enum": [
+                                  "nm",
+                                  "vf",
+                                  "fn",
+                                  "vg",
+                                  "gd",
+                                  "pr",
+                                  null
+                                ],
+                                "description": "The condition band on a `raw_band` row, near mint (`nm`) to poor (`pr`); null on the other rows.",
+                                "examples": [
+                                  "nm"
+                                ]
+                              },
+                              "grade_min": {
+                                "type": [
+                                  "number",
+                                  "null"
+                                ],
+                                "description": "The band's lowest grade on a `raw_band` row; null on the other rows.",
+                                "examples": [
+                                  9
+                                ]
+                              },
+                              "grade_max": {
+                                "type": [
+                                  "number",
+                                  "null"
+                                ],
+                                "description": "The band's highest grade on a `raw_band` row; null on the other rows.",
+                                "examples": [
+                                  10
+                                ]
+                              },
+                              "census_population": {
+                                "type": [
+                                  "integer",
+                                  "null"
+                                ],
+                                "description": "The grading company's census count at this grade, when it publishes one.",
+                                "examples": [
+                                  400
+                                ]
+                              },
+                              "fmv": {
+                                "type": [
+                                  "number",
+                                  "null"
+                                ],
+                                "description": "Fair market value.",
+                                "examples": [
+                                  40
+                                ]
+                              },
+                              "fmv_30d": {
+                                "type": [
+                                  "number",
+                                  "null"
+                                ],
+                                "description": "Fair market value over the last 30 days.",
+                                "examples": [
+                                  41.5
+                                ]
+                              },
+                              "trend_percent": {
+                                "type": [
+                                  "number",
+                                  "null"
+                                ],
+                                "description": "The price trend, in percent.",
+                                "examples": [
+                                  2.5
+                                ]
+                              },
+                              "last_sale_price": {
+                                "type": [
+                                  "number",
+                                  "null"
+                                ],
+                                "description": "The most recent sale price.",
+                                "examples": [
+                                  38
+                                ]
+                              },
+                              "last_sale_currency": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ],
+                                "description": "The most recent sale's currency; null when there is no last sale price.",
+                                "examples": [
+                                  "USD"
+                                ]
+                              },
+                              "last_sale_date": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ],
+                                "description": "The day of the most recent sale.",
+                                "examples": [
+                                  "2026-10-30"
+                                ]
+                              },
+                              "avg_30d": {
+                                "type": [
+                                  "number",
+                                  "null"
+                                ],
+                                "description": "Average sale price over the last 30 days.",
+                                "examples": [
+                                  39.2
+                                ]
+                              },
+                              "avg_60d": {
+                                "type": [
+                                  "number",
+                                  "null"
+                                ],
+                                "description": "Average sale price over the last 60 days.",
+                                "examples": [
+                                  40.1
+                                ]
+                              },
+                              "avg_1y": {
+                                "type": [
+                                  "number",
+                                  "null"
+                                ],
+                                "description": "Average sale price over the last year.",
+                                "examples": [
+                                  37.8
+                                ]
+                              }
+                            },
+                            "required": [
+                              "kind",
+                              "company",
+                              "grade",
+                              "band",
+                              "grade_min",
+                              "grade_max",
+                              "census_population",
+                              "fmv",
+                              "fmv_30d",
+                              "trend_percent",
+                              "last_sale_price",
+                              "last_sale_currency",
+                              "last_sale_date",
+                              "avg_30d",
+                              "avg_60d",
+                              "avg_1y"
+                            ]
+                          },
+                          "description": "Prices by grade for the standard edition: raw, each raw condition band, then the slabs."
+                        },
+                        "values_by_variant": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "variant_id": {
+                                "type": [
+                                  "integer",
+                                  "null"
+                                ],
+                                "description": "The variant; null for the standard edition (the sales that name no variant).",
+                                "examples": [
+                                  991
+                                ]
+                              },
+                              "last_sale_price": {
+                                "type": [
+                                  "number",
+                                  "null"
+                                ],
+                                "description": "The most recent sale price.",
+                                "examples": [
+                                  20
+                                ]
+                              },
+                              "last_sale_currency": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ],
+                                "description": "The most recent sale's currency; null when there is no last sale price.",
+                                "examples": [
+                                  "USD"
+                                ]
+                              },
+                              "last_sale_date": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ],
+                                "description": "The day of the most recent sale.",
+                                "examples": [
+                                  "2026-10-01"
+                                ]
+                              },
+                              "avg_30d": {
+                                "type": [
+                                  "number",
+                                  "null"
+                                ],
+                                "description": "Average sale price over the last 30 days.",
+                                "examples": [
+                                  19.5
+                                ]
+                              },
+                              "avg_60d": {
+                                "type": [
+                                  "number",
+                                  "null"
+                                ],
+                                "description": "Average sale price over the last 60 days.",
+                                "examples": [
+                                  21
+                                ]
+                              },
+                              "avg_1y": {
+                                "type": [
+                                  "number",
+                                  "null"
+                                ],
+                                "description": "Average sale price over the last year.",
+                                "examples": [
+                                  22.4
+                                ]
+                              },
+                              "sales_count": {
+                                "type": "integer",
+                                "description": "The sales behind these figures.",
+                                "examples": [
+                                  12
+                                ]
+                              }
+                            },
+                            "required": [
+                              "variant_id",
+                              "last_sale_price",
+                              "last_sale_currency",
+                              "last_sale_date",
+                              "avg_30d",
+                              "avg_60d",
+                              "avg_1y",
+                              "sales_count"
+                            ]
+                          },
+                          "description": "The sale figures of each edition with sales; empty when the issue has one edition."
+                        },
+                        "census": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "company": {
+                                "type": "string",
+                                "description": "The grading company's code.",
+                                "examples": [
+                                  "cgc"
+                                ]
+                              },
+                              "total_graded": {
+                                "type": "integer",
+                                "examples": [
+                                  1500
+                                ]
+                              },
+                              "updated_at": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ],
+                                "description": "The day the census was read.",
+                                "examples": [
+                                  "2026-10-01"
+                                ]
+                              },
+                              "grades": {
+                                "type": "array",
+                                "items": {
+                                  "type": "object",
+                                  "properties": {
+                                    "grade": {
+                                      "type": "number",
+                                      "examples": [
+                                        9.8
+                                      ]
+                                    },
+                                    "population": {
+                                      "type": "integer",
+                                      "examples": [
+                                        400
+                                      ]
+                                    }
+                                  },
+                                  "required": [
+                                    "grade",
+                                    "population"
+                                  ]
+                                },
+                                "description": "The population at each grade, highest grade first."
+                              }
+                            },
+                            "required": [
+                              "company",
+                              "total_graded",
+                              "updated_at",
+                              "grades"
+                            ]
+                          },
+                          "description": "The grading companies' census counts."
+                        },
+                        "price_history": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "date": {
+                                "type": "string",
+                                "description": "The snapshot's day.",
+                                "examples": [
+                                  "2026-01-05"
+                                ]
+                              },
+                              "avg_price": {
+                                "type": "number",
+                                "description": "The average sale price, in USD.",
+                                "examples": [
+                                  40.5
+                                ]
+                              },
+                              "sales_count": {
+                                "type": "integer",
+                                "examples": [
+                                  3
+                                ]
+                              },
+                              "grade_type": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ],
+                                "description": "`raw`, or the grading company the snapshot prices.",
+                                "examples": [
+                                  "raw"
+                                ]
+                              },
+                              "grade_value": {
+                                "type": [
+                                  "number",
+                                  "null"
+                                ],
+                                "description": "The grade a graded snapshot prices; null for raw.",
+                                "examples": [
+                                  null
+                                ]
+                              }
+                            },
+                            "required": [
+                              "date",
+                              "avg_price",
+                              "sales_count",
+                              "grade_type",
+                              "grade_value"
+                            ]
+                          },
+                          "description": "The last year of price snapshots, oldest first; empty when the issue has no price history."
+                        }
+                      },
+                      "required": [
+                        "issue_id",
+                        "market_enabled",
+                        "currency",
+                        "estimate",
+                        "prices_by_grade",
+                        "values_by_variant",
+                        "census",
+                        "price_history"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "data"
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthenticated. The bearer token is missing, invalid, or revoked.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UnauthorizedError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Available only to VerseDB Developers plans ([see plans](https://versedb.com/developers)). The token is not a VerseDB Developers key.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "message": {
+                      "type": "string",
+                      "examples": [
+                        "Market data is available only to VerseDB Developers plans."
+                      ]
+                    }
+                  },
+                  "required": [
+                    "message"
+                  ]
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "message": {
+                      "type": "string",
+                      "examples": [
+                        "No query results for model [App\\Models\\Issue] 5432"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "message"
+                  ]
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limit exceeded. Market reads count against the organization's read allowance: 10,000/hour and 100,000/day on Developers Business, 100,000/hour and 1,000,000/day on Developers Scale. Wait for the number of seconds in the `Retry-After` header before retrying.",
+            "headers": {
+              "Retry-After": {
+                "description": "Seconds to wait before retrying.",
+                "schema": {
+                  "type": "integer",
+                  "examples": [
+                    3600
+                  ]
+                }
+              },
+              "X-RateLimit-Limit": {
+                "description": "Request quota per hour for your tier.",
+                "schema": {
+                  "type": "integer",
+                  "examples": [
+                    300
+                  ]
+                }
+              },
+              "X-RateLimit-Remaining": {
+                "description": "Requests remaining in the current window.",
+                "schema": {
+                  "type": "integer",
+                  "examples": [
+                    0
+                  ]
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TooManyRequestsError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/variants/{variant_id}/market": {
+      "get": {
+        "operationId": "getVariantMarketData",
+        "summary": "Get a variant's market data.",
+        "description": "Available only to VerseDB Developers plans ([see plans](https://versedb.com/developers)).\n\nReturns one variant's aggregate market figures: its sale figures and prices by grade for its own sales. Only aggregates: no individual sale or marketplace listing is returned. Amounts are in USD, rounded to the cent. `values` is null for a variant with no sales, and `prices_by_grade` is empty when nothing prices it. The estimated value, census and price history belong to the issue: read them from the issue's market data with `issue_id`. A variant whose issue has no market data returns `market_enabled: false`.",
+        "tags": [
+          "Market Data"
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "integer",
+              "examples": [
+                991
+              ],
+              "description": "The variant ID."
+            },
+            "required": true,
+            "description": "The variant ID.",
+            "name": "variant_id",
+            "in": "path"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "headers": {
+              "X-RateLimit-Limit": {
+                "description": "Request quota per hour for your tier.",
+                "schema": {
+                  "type": "integer",
+                  "examples": [
+                    300
+                  ]
+                }
+              },
+              "X-RateLimit-Remaining": {
+                "description": "Requests remaining in the current window.",
+                "schema": {
+                  "type": "integer",
+                  "examples": [
+                    299
+                  ]
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "issue_id": {
+                          "type": "integer",
+                          "examples": [
+                            5432
+                          ]
+                        },
+                        "variant_id": {
+                          "type": "integer",
+                          "examples": [
+                            991
+                          ]
+                        },
+                        "market_enabled": {
+                          "type": "boolean",
+                          "description": "Whether the variant's issue has market data. When false, `values` is null and `prices_by_grade` is empty.",
+                          "examples": [
+                            true
+                          ]
+                        },
+                        "currency": {
+                          "type": "string",
+                          "enum": [
+                            "USD"
+                          ],
+                          "description": "The currency every computed amount is in.",
+                          "examples": [
+                            "USD"
+                          ]
+                        },
+                        "values": {
+                          "type": [
+                            "object",
+                            "null"
+                          ],
+                          "properties": {
+                            "last_sale_price": {
+                              "type": [
+                                "number",
+                                "null"
+                              ],
+                              "description": "The most recent sale price.",
+                              "examples": [
+                                20
+                              ]
+                            },
+                            "last_sale_currency": {
+                              "type": [
+                                "string",
+                                "null"
+                              ],
+                              "description": "The most recent sale's currency; null when there is no last sale price.",
+                              "examples": [
+                                "USD"
+                              ]
+                            },
+                            "last_sale_date": {
+                              "type": [
+                                "string",
+                                "null"
+                              ],
+                              "description": "The day of the most recent sale.",
+                              "examples": [
+                                "2026-10-01"
+                              ]
+                            },
+                            "avg_30d": {
+                              "type": [
+                                "number",
+                                "null"
+                              ],
+                              "description": "Average sale price over the last 30 days.",
+                              "examples": [
+                                19.5
+                              ]
+                            },
+                            "avg_60d": {
+                              "type": [
+                                "number",
+                                "null"
+                              ],
+                              "description": "Average sale price over the last 60 days.",
+                              "examples": [
+                                21
+                              ]
+                            },
+                            "avg_1y": {
+                              "type": [
+                                "number",
+                                "null"
+                              ],
+                              "description": "Average sale price over the last year.",
+                              "examples": [
+                                22.4
+                              ]
+                            },
+                            "sales_count": {
+                              "type": "integer",
+                              "description": "The sales behind these figures.",
+                              "examples": [
+                                12
+                              ]
+                            }
+                          },
+                          "required": [
+                            "last_sale_price",
+                            "last_sale_currency",
+                            "last_sale_date",
+                            "avg_30d",
+                            "avg_60d",
+                            "avg_1y",
+                            "sales_count"
+                          ],
+                          "description": "The variant's sale figures; null when it has no sales."
+                        },
+                        "prices_by_grade": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "kind": {
+                                "type": "string",
+                                "enum": [
+                                  "raw",
+                                  "raw_band",
+                                  "slab"
+                                ],
+                                "description": "`raw`: every ungraded sale. `raw_band`: the ungraded sales in one condition band. `slab`: one grading company at one grade.",
+                                "examples": [
+                                  "raw"
+                                ]
+                              },
+                              "company": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ],
+                                "description": "The grading company's code (`cgc`, `cbcs`, `psa`, `pgx`) on a `slab` row; null on raw rows.",
+                                "examples": [
+                                  "cgc"
+                                ]
+                              },
+                              "grade": {
+                                "type": [
+                                  "number",
+                                  "null"
+                                ],
+                                "description": "The numeric grade on a `slab` row; null on raw rows.",
+                                "examples": [
+                                  9.8
+                                ]
+                              },
+                              "band": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ],
+                                "enum": [
+                                  "nm",
+                                  "vf",
+                                  "fn",
+                                  "vg",
+                                  "gd",
+                                  "pr",
+                                  null
+                                ],
+                                "description": "The condition band on a `raw_band` row, near mint (`nm`) to poor (`pr`); null on the other rows.",
+                                "examples": [
+                                  "nm"
+                                ]
+                              },
+                              "grade_min": {
+                                "type": [
+                                  "number",
+                                  "null"
+                                ],
+                                "description": "The band's lowest grade on a `raw_band` row; null on the other rows.",
+                                "examples": [
+                                  9
+                                ]
+                              },
+                              "grade_max": {
+                                "type": [
+                                  "number",
+                                  "null"
+                                ],
+                                "description": "The band's highest grade on a `raw_band` row; null on the other rows.",
+                                "examples": [
+                                  10
+                                ]
+                              },
+                              "census_population": {
+                                "type": [
+                                  "integer",
+                                  "null"
+                                ],
+                                "description": "The grading company's census count at this grade, when it publishes one.",
+                                "examples": [
+                                  400
+                                ]
+                              },
+                              "fmv": {
+                                "type": [
+                                  "number",
+                                  "null"
+                                ],
+                                "description": "Fair market value.",
+                                "examples": [
+                                  40
+                                ]
+                              },
+                              "fmv_30d": {
+                                "type": [
+                                  "number",
+                                  "null"
+                                ],
+                                "description": "Fair market value over the last 30 days.",
+                                "examples": [
+                                  41.5
+                                ]
+                              },
+                              "trend_percent": {
+                                "type": [
+                                  "number",
+                                  "null"
+                                ],
+                                "description": "The price trend, in percent.",
+                                "examples": [
+                                  2.5
+                                ]
+                              },
+                              "last_sale_price": {
+                                "type": [
+                                  "number",
+                                  "null"
+                                ],
+                                "description": "The most recent sale price.",
+                                "examples": [
+                                  38
+                                ]
+                              },
+                              "last_sale_currency": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ],
+                                "description": "The most recent sale's currency; null when there is no last sale price.",
+                                "examples": [
+                                  "USD"
+                                ]
+                              },
+                              "last_sale_date": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ],
+                                "description": "The day of the most recent sale.",
+                                "examples": [
+                                  "2026-10-30"
+                                ]
+                              },
+                              "avg_30d": {
+                                "type": [
+                                  "number",
+                                  "null"
+                                ],
+                                "description": "Average sale price over the last 30 days.",
+                                "examples": [
+                                  39.2
+                                ]
+                              },
+                              "avg_60d": {
+                                "type": [
+                                  "number",
+                                  "null"
+                                ],
+                                "description": "Average sale price over the last 60 days.",
+                                "examples": [
+                                  40.1
+                                ]
+                              },
+                              "avg_1y": {
+                                "type": [
+                                  "number",
+                                  "null"
+                                ],
+                                "description": "Average sale price over the last year.",
+                                "examples": [
+                                  37.8
+                                ]
+                              }
+                            },
+                            "required": [
+                              "kind",
+                              "company",
+                              "grade",
+                              "band",
+                              "grade_min",
+                              "grade_max",
+                              "census_population",
+                              "fmv",
+                              "fmv_30d",
+                              "trend_percent",
+                              "last_sale_price",
+                              "last_sale_currency",
+                              "last_sale_date",
+                              "avg_30d",
+                              "avg_60d",
+                              "avg_1y"
+                            ]
+                          },
+                          "description": "Prices by grade for the variant's own sales: raw, each raw condition band, then the slabs."
+                        }
+                      },
+                      "required": [
+                        "issue_id",
+                        "variant_id",
+                        "market_enabled",
+                        "currency",
+                        "values",
+                        "prices_by_grade"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "data"
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthenticated. The bearer token is missing, invalid, or revoked.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UnauthorizedError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Available only to VerseDB Developers plans ([see plans](https://versedb.com/developers)). The token is not a VerseDB Developers key.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "message": {
+                      "type": "string",
+                      "examples": [
+                        "Market data is available only to VerseDB Developers plans."
+                      ]
+                    }
+                  },
+                  "required": [
+                    "message"
+                  ]
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "message": {
+                      "type": "string",
+                      "examples": [
+                        "No query results for model [App\\Models\\IssueVariant] 991"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "message"
+                  ]
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limit exceeded. Market reads count against the organization's read allowance: 10,000/hour and 100,000/day on Developers Business, 100,000/hour and 1,000,000/day on Developers Scale. Wait for the number of seconds in the `Retry-After` header before retrying.",
+            "headers": {
+              "Retry-After": {
+                "description": "Seconds to wait before retrying.",
+                "schema": {
+                  "type": "integer",
+                  "examples": [
+                    3600
+                  ]
+                }
+              },
+              "X-RateLimit-Limit": {
+                "description": "Request quota per hour for your tier.",
+                "schema": {
+                  "type": "integer",
+                  "examples": [
+                    300
+                  ]
+                }
+              },
+              "X-RateLimit-Remaining": {
+                "description": "Requests remaining in the current window.",
+                "schema": {
+                  "type": "integer",
+                  "examples": [
+                    0
+                  ]
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TooManyRequestsError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/issues/{issue_id}/read-status": {
       "post": {
         "operationId": "markAsRead",
@@ -53565,7 +55833,8 @@
                   },
                   "is_public": {
                     "type": "boolean",
-                    "description": "Whether this collection item is publicly visible. Defaults to true.",
+                    "description": "Always true; ignored on input.",
+                    "deprecated": true,
                     "examples": [
                       true
                     ]
@@ -54201,9 +56470,11 @@
                           "description": "Left out for a `read:showcase` token."
                         },
                         "is_public": {
-                          "type": [
-                            "boolean",
-                            "null"
+                          "type": "boolean",
+                          "description": "Always true.",
+                          "deprecated": true,
+                          "examples": [
+                            true
                           ]
                         },
                         "cover_scan_url": {
@@ -55347,7 +57618,8 @@
                   },
                   "is_public": {
                     "type": "boolean",
-                    "description": "Whether this collection item is publicly visible.",
+                    "description": "Always true; ignored on input.",
+                    "deprecated": true,
                     "examples": [
                       true
                     ]
@@ -56007,9 +58279,11 @@
                           "description": "Left out for a `read:showcase` token."
                         },
                         "is_public": {
-                          "type": [
-                            "boolean",
-                            "null"
+                          "type": "boolean",
+                          "description": "Always true.",
+                          "deprecated": true,
+                          "examples": [
+                            true
                           ]
                         },
                         "cover_scan_url": {
@@ -57588,9 +59862,11 @@
                           "description": "Left out for a `read:showcase` token."
                         },
                         "is_public": {
-                          "type": [
-                            "boolean",
-                            "null"
+                          "type": "boolean",
+                          "description": "Always true.",
+                          "deprecated": true,
+                          "examples": [
+                            true
                           ]
                         },
                         "cover_scan_url": {
@@ -58878,9 +61154,11 @@
                           "description": "Left out for a `read:showcase` token."
                         },
                         "is_public": {
-                          "type": [
-                            "boolean",
-                            "null"
+                          "type": "boolean",
+                          "description": "Always true.",
+                          "deprecated": true,
+                          "examples": [
+                            true
                           ]
                         },
                         "cover_scan_url": {

@@ -66,7 +66,7 @@ class MarkTheCopysOpenLoanReturnedResponse200Data:
         status (None | str): `owned`, `for_sale` or `sold`.
         for_sale (bool | None):
         for_trade (bool | None):
-        is_public (bool | None):
+        is_public (bool): Always true.
         cover_scan_url (None | str):
         cover_scan_url_lg (None | str):
         cover_scan_uploaded_at (None | str):
@@ -123,7 +123,7 @@ class MarkTheCopysOpenLoanReturnedResponse200Data:
     status: None | str
     for_sale: bool | None
     for_trade: bool | None
-    is_public: bool | None
+    is_public: bool
     cover_scan_url: None | str
     cover_scan_url_lg: None | str
     cover_scan_uploaded_at: None | str
@@ -243,7 +243,6 @@ class MarkTheCopysOpenLoanReturnedResponse200Data:
         for_trade: bool | None
         for_trade = self.for_trade
 
-        is_public: bool | None
         is_public = self.is_public
 
         cover_scan_url: None | str
@@ -638,12 +637,7 @@ class MarkTheCopysOpenLoanReturnedResponse200Data:
 
         for_trade = _parse_for_trade(d.pop("for_trade"))
 
-        def _parse_is_public(data: object) -> bool | None:
-            if data is None:
-                return data
-            return cast(bool | None, data)
-
-        is_public = _parse_is_public(d.pop("is_public"))
+        is_public = d.pop("is_public")
 
         def _parse_cover_scan_url(data: object) -> None | str:
             if data is None:

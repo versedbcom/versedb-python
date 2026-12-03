@@ -85,7 +85,7 @@ class UpdateCollectionItemBody:
         price_sold (float | None | Unset): What the copy sold for, in dollars. Must be at least 0. Must not be greater
             than 99999999.99.
         for_trade (bool | Unset): Whether the item is available for trade.
-        is_public (bool | Unset): Whether this collection item is publicly visible.
+        is_public (bool | Unset): Always true; ignored on input.
         is_read (bool | Unset): Whether the issue has been read.
         read_at (None | str | Unset): When the issue was read (YYYY-MM-DD). Cannot be in the future. Must be a valid
             date. Must be a date before or equal to <code>today</code>.
