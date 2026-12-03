@@ -154,8 +154,8 @@ def sync_detailed(
     `price_paid`, `estimated_value`, `value_last_updated`, `price_sold`, `sold_at`,
     `purchased_at`, `purchase_source`, `purchase_store`, `acquisition_method`,
     `comic_shop_id`, `comic_shop`, `notes`, `grader_notes`, `storage_location`,
-    `custom_label`, `bagged_at`, `personal_rating`, `tags` or `loan`, leaves out copies
-    marked not public, and the `estimated_value` and `price_paid` sorts fall back to `date_added`.
+    `custom_label`, `bagged_at`, `personal_rating`, `tags` or `loan`, and the `estimated_value`
+    and `price_paid` sorts fall back to `date_added`.
 
     Args:
         per_page (int | Unset): Items per page (max 100).
@@ -250,8 +250,8 @@ def sync(
     `price_paid`, `estimated_value`, `value_last_updated`, `price_sold`, `sold_at`,
     `purchased_at`, `purchase_source`, `purchase_store`, `acquisition_method`,
     `comic_shop_id`, `comic_shop`, `notes`, `grader_notes`, `storage_location`,
-    `custom_label`, `bagged_at`, `personal_rating`, `tags` or `loan`, leaves out copies
-    marked not public, and the `estimated_value` and `price_paid` sorts fall back to `date_added`.
+    `custom_label`, `bagged_at`, `personal_rating`, `tags` or `loan`, and the `estimated_value`
+    and `price_paid` sorts fall back to `date_added`.
 
     Args:
         per_page (int | Unset): Items per page (max 100).
@@ -341,8 +341,8 @@ async def asyncio_detailed(
     `price_paid`, `estimated_value`, `value_last_updated`, `price_sold`, `sold_at`,
     `purchased_at`, `purchase_source`, `purchase_store`, `acquisition_method`,
     `comic_shop_id`, `comic_shop`, `notes`, `grader_notes`, `storage_location`,
-    `custom_label`, `bagged_at`, `personal_rating`, `tags` or `loan`, leaves out copies
-    marked not public, and the `estimated_value` and `price_paid` sorts fall back to `date_added`.
+    `custom_label`, `bagged_at`, `personal_rating`, `tags` or `loan`, and the `estimated_value`
+    and `price_paid` sorts fall back to `date_added`.
 
     Args:
         per_page (int | Unset): Items per page (max 100).
@@ -435,8 +435,8 @@ async def asyncio(
     `price_paid`, `estimated_value`, `value_last_updated`, `price_sold`, `sold_at`,
     `purchased_at`, `purchase_source`, `purchase_store`, `acquisition_method`,
     `comic_shop_id`, `comic_shop`, `notes`, `grader_notes`, `storage_location`,
-    `custom_label`, `bagged_at`, `personal_rating`, `tags` or `loan`, leaves out copies
-    marked not public, and the `estimated_value` and `price_paid` sorts fall back to `date_added`.
+    `custom_label`, `bagged_at`, `personal_rating`, `tags` or `loan`, and the `estimated_value`
+    and `price_paid` sorts fall back to `date_added`.
 
     Args:
         per_page (int | Unset): Items per page (max 100).

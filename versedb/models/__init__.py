@@ -556,6 +556,38 @@ from .get_issue_details_response_200_data_characters_item import GetIssueDetails
 from .get_issue_details_response_200_data_characters_item_images_type_0 import (
     GetIssueDetailsResponse200DataCharactersItemImagesType0,
 )
+from .get_issue_details_response_200_data_collected_in_item import GetIssueDetailsResponse200DataCollectedInItem
+from .get_issue_details_response_200_data_collected_in_item_images_type_0 import (
+    GetIssueDetailsResponse200DataCollectedInItemImagesType0,
+)
+from .get_issue_details_response_200_data_collected_in_item_name_i18n import (
+    GetIssueDetailsResponse200DataCollectedInItemNameI18N,
+)
+from .get_issue_details_response_200_data_collected_in_item_name_i18n_additional_property import (
+    GetIssueDetailsResponse200DataCollectedInItemNameI18NAdditionalProperty,
+)
+from .get_issue_details_response_200_data_collected_in_item_series_type_0 import (
+    GetIssueDetailsResponse200DataCollectedInItemSeriesType0,
+)
+from .get_issue_details_response_200_data_collected_in_item_series_type_0_images_type_0 import (
+    GetIssueDetailsResponse200DataCollectedInItemSeriesType0ImagesType0,
+)
+from .get_issue_details_response_200_data_collects_item import GetIssueDetailsResponse200DataCollectsItem
+from .get_issue_details_response_200_data_collects_item_images_type_0 import (
+    GetIssueDetailsResponse200DataCollectsItemImagesType0,
+)
+from .get_issue_details_response_200_data_collects_item_name_i18n import (
+    GetIssueDetailsResponse200DataCollectsItemNameI18N,
+)
+from .get_issue_details_response_200_data_collects_item_name_i18n_additional_property import (
+    GetIssueDetailsResponse200DataCollectsItemNameI18NAdditionalProperty,
+)
+from .get_issue_details_response_200_data_collects_item_series_type_0 import (
+    GetIssueDetailsResponse200DataCollectsItemSeriesType0,
+)
+from .get_issue_details_response_200_data_collects_item_series_type_0_images_type_0 import (
+    GetIssueDetailsResponse200DataCollectsItemSeriesType0ImagesType0,
+)
 from .get_issue_details_response_200_data_comic_events_item import GetIssueDetailsResponse200DataComicEventsItem
 from .get_issue_details_response_200_data_creators_item import GetIssueDetailsResponse200DataCreatorsItem
 from .get_issue_details_response_200_data_creators_item_images_type_0 import (
@@ -596,8 +628,45 @@ from .get_issue_details_response_200_data_title import GetIssueDetailsResponse20
 from .get_issue_details_response_200_data_universes_item import GetIssueDetailsResponse200DataUniversesItem
 from .get_issue_details_response_403 import GetIssueDetailsResponse403
 from .get_issue_details_response_404 import GetIssueDetailsResponse404
+from .get_issue_market_data_response_200 import GetIssueMarketDataResponse200
+from .get_issue_market_data_response_200_data import GetIssueMarketDataResponse200Data
+from .get_issue_market_data_response_200_data_census_item import GetIssueMarketDataResponse200DataCensusItem
+from .get_issue_market_data_response_200_data_census_item_grades_item import (
+    GetIssueMarketDataResponse200DataCensusItemGradesItem,
+)
+from .get_issue_market_data_response_200_data_currency import GetIssueMarketDataResponse200DataCurrency
+from .get_issue_market_data_response_200_data_estimate_type_0 import GetIssueMarketDataResponse200DataEstimateType0
+from .get_issue_market_data_response_200_data_estimate_type_0_trust_type_0 import (
+    GetIssueMarketDataResponse200DataEstimateType0TrustType0,
+)
+from .get_issue_market_data_response_200_data_price_history_item import (
+    GetIssueMarketDataResponse200DataPriceHistoryItem,
+)
+from .get_issue_market_data_response_200_data_prices_by_grade_item import (
+    GetIssueMarketDataResponse200DataPricesByGradeItem,
+)
+from .get_issue_market_data_response_200_data_prices_by_grade_item_band_type_1 import (
+    GetIssueMarketDataResponse200DataPricesByGradeItemBandType1,
+)
+from .get_issue_market_data_response_200_data_prices_by_grade_item_band_type_2_type_1 import (
+    GetIssueMarketDataResponse200DataPricesByGradeItemBandType2Type1,
+)
+from .get_issue_market_data_response_200_data_prices_by_grade_item_band_type_3_type_1 import (
+    GetIssueMarketDataResponse200DataPricesByGradeItemBandType3Type1,
+)
+from .get_issue_market_data_response_200_data_prices_by_grade_item_kind import (
+    GetIssueMarketDataResponse200DataPricesByGradeItemKind,
+)
+from .get_issue_market_data_response_200_data_values_by_variant_item import (
+    GetIssueMarketDataResponse200DataValuesByVariantItem,
+)
+from .get_issue_market_data_response_403 import GetIssueMarketDataResponse403
+from .get_issue_market_data_response_404 import GetIssueMarketDataResponse404
 from .get_issue_variants_response_200 import GetIssueVariantsResponse200
 from .get_issue_variants_response_200_data_item import GetIssueVariantsResponse200DataItem
+from .get_issue_variants_response_200_data_item_comic_events_item import (
+    GetIssueVariantsResponse200DataItemComicEventsItem,
+)
 from .get_issue_variants_response_200_data_item_creators_item import GetIssueVariantsResponse200DataItemCreatorsItem
 from .get_issue_variants_response_200_data_item_images_type_0 import GetIssueVariantsResponse200DataItemImagesType0
 from .get_issue_variants_response_200_data_item_shops_item import GetIssueVariantsResponse200DataItemShopsItem
@@ -929,6 +998,7 @@ from .get_users_lists_response_403 import GetUsersListsResponse403
 from .get_users_lists_response_404 import GetUsersListsResponse404
 from .get_variant_details_response_200 import GetVariantDetailsResponse200
 from .get_variant_details_response_200_data import GetVariantDetailsResponse200Data
+from .get_variant_details_response_200_data_comic_events_item import GetVariantDetailsResponse200DataComicEventsItem
 from .get_variant_details_response_200_data_creators_item import GetVariantDetailsResponse200DataCreatorsItem
 from .get_variant_details_response_200_data_images_type_0 import GetVariantDetailsResponse200DataImagesType0
 from .get_variant_details_response_200_data_shops_item import GetVariantDetailsResponse200DataShopsItem
@@ -938,6 +1008,27 @@ from .get_variant_details_response_200_data_variant_name_i18n_additional_propert
 )
 from .get_variant_details_response_403 import GetVariantDetailsResponse403
 from .get_variant_details_response_404 import GetVariantDetailsResponse404
+from .get_variant_market_data_response_200 import GetVariantMarketDataResponse200
+from .get_variant_market_data_response_200_data import GetVariantMarketDataResponse200Data
+from .get_variant_market_data_response_200_data_currency import GetVariantMarketDataResponse200DataCurrency
+from .get_variant_market_data_response_200_data_prices_by_grade_item import (
+    GetVariantMarketDataResponse200DataPricesByGradeItem,
+)
+from .get_variant_market_data_response_200_data_prices_by_grade_item_band_type_1 import (
+    GetVariantMarketDataResponse200DataPricesByGradeItemBandType1,
+)
+from .get_variant_market_data_response_200_data_prices_by_grade_item_band_type_2_type_1 import (
+    GetVariantMarketDataResponse200DataPricesByGradeItemBandType2Type1,
+)
+from .get_variant_market_data_response_200_data_prices_by_grade_item_band_type_3_type_1 import (
+    GetVariantMarketDataResponse200DataPricesByGradeItemBandType3Type1,
+)
+from .get_variant_market_data_response_200_data_prices_by_grade_item_kind import (
+    GetVariantMarketDataResponse200DataPricesByGradeItemKind,
+)
+from .get_variant_market_data_response_200_data_values_type_0 import GetVariantMarketDataResponse200DataValuesType0
+from .get_variant_market_data_response_403 import GetVariantMarketDataResponse403
+from .get_variant_market_data_response_404 import GetVariantMarketDataResponse404
 from .lend_a_copy_out_body import LendACopyOutBody
 from .lend_a_copy_out_response_200 import LendACopyOutResponse200
 from .lend_a_copy_out_response_200_data import LendACopyOutResponse200Data
@@ -2288,6 +2379,18 @@ __all__ = (
     "GetIssueDetailsResponse200DataAwardsItem",
     "GetIssueDetailsResponse200DataCharactersItem",
     "GetIssueDetailsResponse200DataCharactersItemImagesType0",
+    "GetIssueDetailsResponse200DataCollectedInItem",
+    "GetIssueDetailsResponse200DataCollectedInItemImagesType0",
+    "GetIssueDetailsResponse200DataCollectedInItemNameI18N",
+    "GetIssueDetailsResponse200DataCollectedInItemNameI18NAdditionalProperty",
+    "GetIssueDetailsResponse200DataCollectedInItemSeriesType0",
+    "GetIssueDetailsResponse200DataCollectedInItemSeriesType0ImagesType0",
+    "GetIssueDetailsResponse200DataCollectsItem",
+    "GetIssueDetailsResponse200DataCollectsItemImagesType0",
+    "GetIssueDetailsResponse200DataCollectsItemNameI18N",
+    "GetIssueDetailsResponse200DataCollectsItemNameI18NAdditionalProperty",
+    "GetIssueDetailsResponse200DataCollectsItemSeriesType0",
+    "GetIssueDetailsResponse200DataCollectsItemSeriesType0ImagesType0",
     "GetIssueDetailsResponse200DataComicEventsItem",
     "GetIssueDetailsResponse200DataCreatorsItem",
     "GetIssueDetailsResponse200DataCreatorsItemImagesType0",
@@ -2310,6 +2413,22 @@ __all__ = (
     "GetIssueDetailsResponse200DataUniversesItem",
     "GetIssueDetailsResponse403",
     "GetIssueDetailsResponse404",
+    "GetIssueMarketDataResponse200",
+    "GetIssueMarketDataResponse200Data",
+    "GetIssueMarketDataResponse200DataCensusItem",
+    "GetIssueMarketDataResponse200DataCensusItemGradesItem",
+    "GetIssueMarketDataResponse200DataCurrency",
+    "GetIssueMarketDataResponse200DataEstimateType0",
+    "GetIssueMarketDataResponse200DataEstimateType0TrustType0",
+    "GetIssueMarketDataResponse200DataPriceHistoryItem",
+    "GetIssueMarketDataResponse200DataPricesByGradeItem",
+    "GetIssueMarketDataResponse200DataPricesByGradeItemBandType1",
+    "GetIssueMarketDataResponse200DataPricesByGradeItemBandType2Type1",
+    "GetIssueMarketDataResponse200DataPricesByGradeItemBandType3Type1",
+    "GetIssueMarketDataResponse200DataPricesByGradeItemKind",
+    "GetIssueMarketDataResponse200DataValuesByVariantItem",
+    "GetIssueMarketDataResponse403",
+    "GetIssueMarketDataResponse404",
     "GetIssuesForASpecificTeamResponse200",
     "GetIssuesForASpecificTeamResponse200DataItem",
     "GetIssuesForASpecificTeamResponse200DataItemImagesType0",
@@ -2323,6 +2442,7 @@ __all__ = (
     "GetIssuesForASpecificTeamResponse403",
     "GetIssueVariantsResponse200",
     "GetIssueVariantsResponse200DataItem",
+    "GetIssueVariantsResponse200DataItemComicEventsItem",
     "GetIssueVariantsResponse200DataItemCreatorsItem",
     "GetIssueVariantsResponse200DataItemImagesType0",
     "GetIssueVariantsResponse200DataItemShopsItem",
@@ -2507,6 +2627,7 @@ __all__ = (
     "GetUsersListsResponse404",
     "GetVariantDetailsResponse200",
     "GetVariantDetailsResponse200Data",
+    "GetVariantDetailsResponse200DataComicEventsItem",
     "GetVariantDetailsResponse200DataCreatorsItem",
     "GetVariantDetailsResponse200DataImagesType0",
     "GetVariantDetailsResponse200DataShopsItem",
@@ -2514,6 +2635,17 @@ __all__ = (
     "GetVariantDetailsResponse200DataVariantNameI18NAdditionalProperty",
     "GetVariantDetailsResponse403",
     "GetVariantDetailsResponse404",
+    "GetVariantMarketDataResponse200",
+    "GetVariantMarketDataResponse200Data",
+    "GetVariantMarketDataResponse200DataCurrency",
+    "GetVariantMarketDataResponse200DataPricesByGradeItem",
+    "GetVariantMarketDataResponse200DataPricesByGradeItemBandType1",
+    "GetVariantMarketDataResponse200DataPricesByGradeItemBandType2Type1",
+    "GetVariantMarketDataResponse200DataPricesByGradeItemBandType3Type1",
+    "GetVariantMarketDataResponse200DataPricesByGradeItemKind",
+    "GetVariantMarketDataResponse200DataValuesType0",
+    "GetVariantMarketDataResponse403",
+    "GetVariantMarketDataResponse404",
     "LendACopyOutBody",
     "LendACopyOutResponse200",
     "LendACopyOutResponse200Data",

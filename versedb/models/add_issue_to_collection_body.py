@@ -85,7 +85,7 @@ class AddIssueToCollectionBody:
         price_sold (float | None | Unset): What the copy sold for, in dollars. Must be at least 0. Must not be greater
             than 99999999.99.
         for_trade (bool | Unset): Whether the item is available for trade.
-        is_public (bool | Unset): Whether this collection item is publicly visible. Defaults to true.
+        is_public (bool | Unset): Always true; ignored on input.
     """
 
     variant_id: int | None | Unset = UNSET

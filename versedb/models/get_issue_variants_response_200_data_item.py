@@ -9,6 +9,9 @@ from attrs import field as _attrs_field
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
+    from ..models.get_issue_variants_response_200_data_item_comic_events_item import (
+        GetIssueVariantsResponse200DataItemComicEventsItem,
+    )
     from ..models.get_issue_variants_response_200_data_item_creators_item import (
         GetIssueVariantsResponse200DataItemCreatorsItem,
     )
@@ -50,6 +53,15 @@ class GetIssueVariantsResponse200DataItem:
         creators (list[GetIssueVariantsResponse200DataItemCreatorsItem]):
         variant_name_i18n (GetIssueVariantsResponse200DataItemVariantNameI18N): One name per language, keyed by BCP 47
             tag.
+        upc (None | str): This cover's UPC barcode, with its add-on digits.
+        isbn (None | str): This edition's ISBN-13.
+        sku (None | str): The publisher's or distributor's SKU for this cover.
+        lunar_code (None | str): Lunar Distribution's order code.
+        universal_code (None | str): Universal Distribution's order code.
+        diamond_code (None | str): Diamond Comic Distributors' order code.
+        printing (int | None): Which printing this edition is (2 for a second printing). Null when no source states it.
+        comic_events (list[GetIssueVariantsResponse200DataItemComicEventsItem]): The conventions this cover was made
+            for, such as a convention exclusive.
         shops (list[GetIssueVariantsResponse200DataItemShopsItem] | Unset): The comic shops a retailer exclusive was
             made for, in display order. On the variants list and the variant page.
     """
@@ -71,6 +83,14 @@ class GetIssueVariantsResponse200DataItem:
     is_nsfw: bool
     creators: list[GetIssueVariantsResponse200DataItemCreatorsItem]
     variant_name_i18n: GetIssueVariantsResponse200DataItemVariantNameI18N
+    upc: None | str
+    isbn: None | str
+    sku: None | str
+    lunar_code: None | str
+    universal_code: None | str
+    diamond_code: None | str
+    printing: int | None
+    comic_events: list[GetIssueVariantsResponse200DataItemComicEventsItem]
     shops: list[GetIssueVariantsResponse200DataItemShopsItem] | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
@@ -132,6 +152,32 @@ class GetIssueVariantsResponse200DataItem:
 
         variant_name_i18n = self.variant_name_i18n.to_dict()
 
+        upc: None | str
+        upc = self.upc
+
+        isbn: None | str
+        isbn = self.isbn
+
+        sku: None | str
+        sku = self.sku
+
+        lunar_code: None | str
+        lunar_code = self.lunar_code
+
+        universal_code: None | str
+        universal_code = self.universal_code
+
+        diamond_code: None | str
+        diamond_code = self.diamond_code
+
+        printing: int | None
+        printing = self.printing
+
+        comic_events = []
+        for comic_events_item_data in self.comic_events:
+            comic_events_item = comic_events_item_data.to_dict()
+            comic_events.append(comic_events_item)
+
         shops: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.shops, Unset):
             shops = []
@@ -160,6 +206,14 @@ class GetIssueVariantsResponse200DataItem:
                 "is_nsfw": is_nsfw,
                 "creators": creators,
                 "variant_name_i18n": variant_name_i18n,
+                "upc": upc,
+                "isbn": isbn,
+                "sku": sku,
+                "lunar_code": lunar_code,
+                "universal_code": universal_code,
+                "diamond_code": diamond_code,
+                "printing": printing,
+                "comic_events": comic_events,
             }
         )
         if shops is not UNSET:
@@ -169,6 +223,9 @@ class GetIssueVariantsResponse200DataItem:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+        from ..models.get_issue_variants_response_200_data_item_comic_events_item import (
+            GetIssueVariantsResponse200DataItemComicEventsItem,  # noqa: PLC0415
+        )
         from ..models.get_issue_variants_response_200_data_item_creators_item import (
             GetIssueVariantsResponse200DataItemCreatorsItem,  # noqa: PLC0415
         )
@@ -295,6 +352,62 @@ class GetIssueVariantsResponse200DataItem:
 
         variant_name_i18n = GetIssueVariantsResponse200DataItemVariantNameI18N.from_dict(d.pop("variant_name_i18n"))
 
+        def _parse_upc(data: object) -> None | str:
+            if data is None:
+                return data
+            return cast(None | str, data)
+
+        upc = _parse_upc(d.pop("upc"))
+
+        def _parse_isbn(data: object) -> None | str:
+            if data is None:
+                return data
+            return cast(None | str, data)
+
+        isbn = _parse_isbn(d.pop("isbn"))
+
+        def _parse_sku(data: object) -> None | str:
+            if data is None:
+                return data
+            return cast(None | str, data)
+
+        sku = _parse_sku(d.pop("sku"))
+
+        def _parse_lunar_code(data: object) -> None | str:
+            if data is None:
+                return data
+            return cast(None | str, data)
+
+        lunar_code = _parse_lunar_code(d.pop("lunar_code"))
+
+        def _parse_universal_code(data: object) -> None | str:
+            if data is None:
+                return data
+            return cast(None | str, data)
+
+        universal_code = _parse_universal_code(d.pop("universal_code"))
+
+        def _parse_diamond_code(data: object) -> None | str:
+            if data is None:
+                return data
+            return cast(None | str, data)
+
+        diamond_code = _parse_diamond_code(d.pop("diamond_code"))
+
+        def _parse_printing(data: object) -> int | None:
+            if data is None:
+                return data
+            return cast(int | None, data)
+
+        printing = _parse_printing(d.pop("printing"))
+
+        comic_events = []
+        _comic_events = d.pop("comic_events")
+        for comic_events_item_data in _comic_events:
+            comic_events_item = GetIssueVariantsResponse200DataItemComicEventsItem.from_dict(comic_events_item_data)
+
+            comic_events.append(comic_events_item)
+
         _shops = d.pop("shops", UNSET)
         shops: list[GetIssueVariantsResponse200DataItemShopsItem] | Unset = UNSET
         if _shops is not UNSET:
@@ -322,6 +435,14 @@ class GetIssueVariantsResponse200DataItem:
             is_nsfw=is_nsfw,
             creators=creators,
             variant_name_i18n=variant_name_i18n,
+            upc=upc,
+            isbn=isbn,
+            sku=sku,
+            lunar_code=lunar_code,
+            universal_code=universal_code,
+            diamond_code=diamond_code,
+            printing=printing,
+            comic_events=comic_events,
             shops=shops,
         )
 
