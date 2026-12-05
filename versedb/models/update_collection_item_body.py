@@ -85,7 +85,6 @@ class UpdateCollectionItemBody:
         price_sold (float | None | Unset): What the copy sold for, in dollars. Must be at least 0. Must not be greater
             than 99999999.99.
         for_trade (bool | Unset): Whether the item is available for trade.
-        is_public (bool | Unset): Always true; ignored on input.
         is_read (bool | Unset): Whether the issue has been read.
         read_at (None | str | Unset): When the issue was read (YYYY-MM-DD). Cannot be in the future. Must be a valid
             date. Must be a date before or equal to <code>today</code>.
@@ -128,7 +127,6 @@ class UpdateCollectionItemBody:
     sold_at: None | str | Unset = UNSET
     price_sold: float | None | Unset = UNSET
     for_trade: bool | Unset = UNSET
-    is_public: bool | Unset = UNSET
     is_read: bool | Unset = UNSET
     read_at: None | str | Unset = UNSET
     read_undated: bool | Unset = UNSET
@@ -319,8 +317,6 @@ class UpdateCollectionItemBody:
 
         for_trade = self.for_trade
 
-        is_public = self.is_public
-
         is_read = self.is_read
 
         read_at: None | str | Unset
@@ -404,8 +400,6 @@ class UpdateCollectionItemBody:
             field_dict["price_sold"] = price_sold
         if for_trade is not UNSET:
             field_dict["for_trade"] = for_trade
-        if is_public is not UNSET:
-            field_dict["is_public"] = is_public
         if is_read is not UNSET:
             field_dict["is_read"] = is_read
         if read_at is not UNSET:
@@ -685,8 +679,6 @@ class UpdateCollectionItemBody:
 
         for_trade = d.pop("for_trade", UNSET)
 
-        is_public = d.pop("is_public", UNSET)
-
         is_read = d.pop("is_read", UNSET)
 
         def _parse_read_at(data: object) -> None | str | Unset:
@@ -736,7 +728,6 @@ class UpdateCollectionItemBody:
             sold_at=sold_at,
             price_sold=price_sold,
             for_trade=for_trade,
-            is_public=is_public,
             is_read=is_read,
             read_at=read_at,
             read_undated=read_undated,

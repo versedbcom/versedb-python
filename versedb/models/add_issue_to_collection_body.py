@@ -85,7 +85,6 @@ class AddIssueToCollectionBody:
         price_sold (float | None | Unset): What the copy sold for, in dollars. Must be at least 0. Must not be greater
             than 99999999.99.
         for_trade (bool | Unset): Whether the item is available for trade.
-        is_public (bool | Unset): Always true; ignored on input.
     """
 
     variant_id: int | None | Unset = UNSET
@@ -123,7 +122,6 @@ class AddIssueToCollectionBody:
     sold_at: None | str | Unset = UNSET
     price_sold: float | None | Unset = UNSET
     for_trade: bool | Unset = UNSET
-    is_public: bool | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -311,8 +309,6 @@ class AddIssueToCollectionBody:
 
         for_trade = self.for_trade
 
-        is_public = self.is_public
-
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
@@ -386,8 +382,6 @@ class AddIssueToCollectionBody:
             field_dict["price_sold"] = price_sold
         if for_trade is not UNSET:
             field_dict["for_trade"] = for_trade
-        if is_public is not UNSET:
-            field_dict["is_public"] = is_public
 
         return field_dict
 
@@ -661,8 +655,6 @@ class AddIssueToCollectionBody:
 
         for_trade = d.pop("for_trade", UNSET)
 
-        is_public = d.pop("is_public", UNSET)
-
         add_issue_to_collection_body = cls(
             variant_id=variant_id,
             condition=condition,
@@ -699,7 +691,6 @@ class AddIssueToCollectionBody:
             sold_at=sold_at,
             price_sold=price_sold,
             for_trade=for_trade,
-            is_public=is_public,
         )
 
         add_issue_to_collection_body.additional_properties = d

@@ -5439,14 +5439,6 @@
                             ],
                             "description": "Left out for a `read:showcase` token."
                           },
-                          "is_public": {
-                            "type": "boolean",
-                            "description": "Always true.",
-                            "deprecated": true,
-                            "examples": [
-                              true
-                            ]
-                          },
                           "cover_scan_url": {
                             "type": [
                               "string",
@@ -5928,7 +5920,6 @@
                           "status",
                           "for_sale",
                           "for_trade",
-                          "is_public",
                           "cover_scan_url",
                           "cover_scan_url_lg",
                           "cover_scan_uploaded_at",
@@ -6917,14 +6908,6 @@
                           ],
                           "description": "Left out for a `read:showcase` token."
                         },
-                        "is_public": {
-                          "type": "boolean",
-                          "description": "Always true.",
-                          "deprecated": true,
-                          "examples": [
-                            true
-                          ]
-                        },
                         "cover_scan_url": {
                           "type": [
                             "string",
@@ -7351,7 +7334,6 @@
                         "status",
                         "for_sale",
                         "for_trade",
-                        "is_public",
                         "cover_scan_url",
                         "cover_scan_url_lg",
                         "cover_scan_uploaded_at",
@@ -55830,14 +55812,6 @@
                     "examples": [
                       false
                     ]
-                  },
-                  "is_public": {
-                    "type": "boolean",
-                    "description": "Always true; ignored on input.",
-                    "deprecated": true,
-                    "examples": [
-                      true
-                    ]
                   }
                 }
               }
@@ -56469,14 +56443,6 @@
                           ],
                           "description": "Left out for a `read:showcase` token."
                         },
-                        "is_public": {
-                          "type": "boolean",
-                          "description": "Always true.",
-                          "deprecated": true,
-                          "examples": [
-                            true
-                          ]
-                        },
                         "cover_scan_url": {
                           "type": [
                             "string",
@@ -56883,7 +56849,6 @@
                         "status",
                         "for_sale",
                         "for_trade",
-                        "is_public",
                         "cover_scan_url",
                         "cover_scan_url_lg",
                         "cover_scan_uploaded_at",
@@ -57616,14 +57581,6 @@
                       false
                     ]
                   },
-                  "is_public": {
-                    "type": "boolean",
-                    "description": "Always true; ignored on input.",
-                    "deprecated": true,
-                    "examples": [
-                      true
-                    ]
-                  },
                   "is_read": {
                     "type": "boolean",
                     "description": "Whether the issue has been read.",
@@ -58278,14 +58235,6 @@
                           ],
                           "description": "Left out for a `read:showcase` token."
                         },
-                        "is_public": {
-                          "type": "boolean",
-                          "description": "Always true.",
-                          "deprecated": true,
-                          "examples": [
-                            true
-                          ]
-                        },
                         "cover_scan_url": {
                           "type": [
                             "string",
@@ -58692,7 +58641,6 @@
                         "status",
                         "for_sale",
                         "for_trade",
-                        "is_public",
                         "cover_scan_url",
                         "cover_scan_url_lg",
                         "cover_scan_uploaded_at",
@@ -59861,14 +59809,6 @@
                           ],
                           "description": "Left out for a `read:showcase` token."
                         },
-                        "is_public": {
-                          "type": "boolean",
-                          "description": "Always true.",
-                          "deprecated": true,
-                          "examples": [
-                            true
-                          ]
-                        },
                         "cover_scan_url": {
                           "type": [
                             "string",
@@ -60275,7 +60215,6 @@
                         "status",
                         "for_sale",
                         "for_trade",
-                        "is_public",
                         "cover_scan_url",
                         "cover_scan_url_lg",
                         "cover_scan_uploaded_at",
@@ -61153,14 +61092,6 @@
                           ],
                           "description": "Left out for a `read:showcase` token."
                         },
-                        "is_public": {
-                          "type": "boolean",
-                          "description": "Always true.",
-                          "deprecated": true,
-                          "examples": [
-                            true
-                          ]
-                        },
                         "cover_scan_url": {
                           "type": [
                             "string",
@@ -61567,7 +61498,6 @@
                         "status",
                         "for_sale",
                         "for_trade",
-                        "is_public",
                         "cover_scan_url",
                         "cover_scan_url_lg",
                         "cover_scan_uploaded_at",
