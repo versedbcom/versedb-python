@@ -21,7 +21,7 @@ class UpdateListBody:
     """
     Attributes:
         title (str | Unset): The name of the list (3 to 100 characters).
-        description (None | str | Unset): The description (up to 2000 characters).
+        description (None | str | Unset): The description (up to 1000 characters).
         is_ranked (bool | Unset): Whether items are ranked.
         is_private (bool | Unset): Whether the list is private. Non-wishlist private lists require a Pro subscription.
         status (UpdateListBodyStatus | Unset): The list status.

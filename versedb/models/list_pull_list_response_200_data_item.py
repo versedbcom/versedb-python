@@ -85,6 +85,7 @@ class ListPullListResponse200DataItem:
             token.
         next_issue_covers (list[ListPullListResponse200DataItemNextIssueCoversItem] | Unset): Left out for a
             `read:showcase` token.
+        next_issue_covers_pending (bool | Unset): Left out for a `read:showcase` token.
         next_issue_variant_count (int | Unset): Left out for a `read:showcase` token.
     """
 
@@ -124,6 +125,7 @@ class ListPullListResponse200DataItem:
     pull_source_id: int | None | Unset = UNSET
     pull_source: ListPullListResponse200DataItemPullSourceType0 | None | Unset = UNSET
     next_issue_covers: list[ListPullListResponse200DataItemNextIssueCoversItem] | Unset = UNSET
+    next_issue_covers_pending: bool | Unset = UNSET
     next_issue_variant_count: int | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
@@ -282,6 +284,8 @@ class ListPullListResponse200DataItem:
                 next_issue_covers_item = next_issue_covers_item_data.to_dict()
                 next_issue_covers.append(next_issue_covers_item)
 
+        next_issue_covers_pending = self.next_issue_covers_pending
+
         next_issue_variant_count = self.next_issue_variant_count
 
         field_dict: dict[str, Any] = {}
@@ -330,6 +334,8 @@ class ListPullListResponse200DataItem:
             field_dict["pull_source"] = pull_source
         if next_issue_covers is not UNSET:
             field_dict["next_issue_covers"] = next_issue_covers
+        if next_issue_covers_pending is not UNSET:
+            field_dict["next_issue_covers_pending"] = next_issue_covers_pending
         if next_issue_variant_count is not UNSET:
             field_dict["next_issue_variant_count"] = next_issue_variant_count
 
@@ -659,6 +665,8 @@ class ListPullListResponse200DataItem:
 
                 next_issue_covers.append(next_issue_covers_item)
 
+        next_issue_covers_pending = d.pop("next_issue_covers_pending", UNSET)
+
         next_issue_variant_count = d.pop("next_issue_variant_count", UNSET)
 
         list_pull_list_response_200_data_item = cls(
@@ -690,6 +698,7 @@ class ListPullListResponse200DataItem:
             pull_source_id=pull_source_id,
             pull_source=pull_source,
             next_issue_covers=next_issue_covers,
+            next_issue_covers_pending=next_issue_covers_pending,
             next_issue_variant_count=next_issue_variant_count,
         )
 

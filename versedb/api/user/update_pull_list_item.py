@@ -123,8 +123,9 @@ def sync_detailed(
     cover choice. The standing choice applies to every issue of the series the user hasn't chosen covers
     of (see `setPullListIssueCovers`), covers added to the catalog later included: `standard` the main
     cover; `standard_and_regular` the main cover and every regular cover; `regular` every regular cover
-    without the main one, or the main cover when an issue has none. Ratio and exclusive covers are only
-    ever chosen per issue. Send at least one field.
+    without the main one, or the main cover when an issue has none; `per_issue` nothing until the user
+    picks the issue's covers, or the main cover when an issue has no variants. Ratio and exclusive
+    covers are only ever chosen per issue. Send at least one field.
 
     Args:
         item_id (int): The series ID of the pull list entry.
@@ -170,8 +171,9 @@ def sync(
     cover choice. The standing choice applies to every issue of the series the user hasn't chosen covers
     of (see `setPullListIssueCovers`), covers added to the catalog later included: `standard` the main
     cover; `standard_and_regular` the main cover and every regular cover; `regular` every regular cover
-    without the main one, or the main cover when an issue has none. Ratio and exclusive covers are only
-    ever chosen per issue. Send at least one field.
+    without the main one, or the main cover when an issue has none; `per_issue` nothing until the user
+    picks the issue's covers, or the main cover when an issue has no variants. Ratio and exclusive
+    covers are only ever chosen per issue. Send at least one field.
 
     Args:
         item_id (int): The series ID of the pull list entry.
@@ -211,8 +213,9 @@ async def asyncio_detailed(
     cover choice. The standing choice applies to every issue of the series the user hasn't chosen covers
     of (see `setPullListIssueCovers`), covers added to the catalog later included: `standard` the main
     cover; `standard_and_regular` the main cover and every regular cover; `regular` every regular cover
-    without the main one, or the main cover when an issue has none. Ratio and exclusive covers are only
-    ever chosen per issue. Send at least one field.
+    without the main one, or the main cover when an issue has none; `per_issue` nothing until the user
+    picks the issue's covers, or the main cover when an issue has no variants. Ratio and exclusive
+    covers are only ever chosen per issue. Send at least one field.
 
     Args:
         item_id (int): The series ID of the pull list entry.
@@ -256,8 +259,9 @@ async def asyncio(
     cover choice. The standing choice applies to every issue of the series the user hasn't chosen covers
     of (see `setPullListIssueCovers`), covers added to the catalog later included: `standard` the main
     cover; `standard_and_regular` the main cover and every regular cover; `regular` every regular cover
-    without the main one, or the main cover when an issue has none. Ratio and exclusive covers are only
-    ever chosen per issue. Send at least one field.
+    without the main one, or the main cover when an issue has none; `per_issue` nothing until the user
+    picks the issue's covers, or the main cover when an issue has no variants. Ratio and exclusive
+    covers are only ever chosen per issue. Send at least one field.
 
     Args:
         item_id (int): The series ID of the pull list entry.
