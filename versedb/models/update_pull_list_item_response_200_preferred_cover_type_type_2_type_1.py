@@ -1,10 +1,11 @@
 from typing import Literal
 
-UpdatePullListItemResponse200PreferredCoverTypeType2Type1 = Literal["regular", "standard_and_regular"]
+UpdatePullListItemResponse200PreferredCoverTypeType2Type1 = Literal["per_issue", "regular", "standard_and_regular"]
 
 UPDATE_PULL_LIST_ITEM_RESPONSE_200_PREFERRED_COVER_TYPE_TYPE_2_TYPE_1_VALUES: set[
     UpdatePullListItemResponse200PreferredCoverTypeType2Type1
 ] = {
+    "per_issue",
     "regular",
     "standard_and_regular",
 }
