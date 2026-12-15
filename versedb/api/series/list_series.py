@@ -182,7 +182,8 @@ def sync_detailed(
         start_year (int | Unset): Filter by the year the series began.
         end_year (int | Unset): Filter by the year the series ended.
         decade (str | Unset): Filter by the decade the series began, written as a four-digit year
-            ending in s. Accepts 1900s through the current decade.
+            ending in s. Separate several with commas (1990s,2000s) to match any of them. Accepts
+            1900s through the current decade.
         hide_unreleased (bool | Unset): Return only series whose start year has already arrived.
         sort (str | Unset): Sort field (name, start_year, average_rating, latest_release_date,
             cached_issues_count).
@@ -281,7 +282,8 @@ def sync(
         start_year (int | Unset): Filter by the year the series began.
         end_year (int | Unset): Filter by the year the series ended.
         decade (str | Unset): Filter by the decade the series began, written as a four-digit year
-            ending in s. Accepts 1900s through the current decade.
+            ending in s. Separate several with commas (1990s,2000s) to match any of them. Accepts
+            1900s through the current decade.
         hide_unreleased (bool | Unset): Return only series whose start year has already arrived.
         sort (str | Unset): Sort field (name, start_year, average_rating, latest_release_date,
             cached_issues_count).
@@ -375,7 +377,8 @@ async def asyncio_detailed(
         start_year (int | Unset): Filter by the year the series began.
         end_year (int | Unset): Filter by the year the series ended.
         decade (str | Unset): Filter by the decade the series began, written as a four-digit year
-            ending in s. Accepts 1900s through the current decade.
+            ending in s. Separate several with commas (1990s,2000s) to match any of them. Accepts
+            1900s through the current decade.
         hide_unreleased (bool | Unset): Return only series whose start year has already arrived.
         sort (str | Unset): Sort field (name, start_year, average_rating, latest_release_date,
             cached_issues_count).
@@ -472,7 +475,8 @@ async def asyncio(
         start_year (int | Unset): Filter by the year the series began.
         end_year (int | Unset): Filter by the year the series ended.
         decade (str | Unset): Filter by the decade the series began, written as a four-digit year
-            ending in s. Accepts 1900s through the current decade.
+            ending in s. Separate several with commas (1990s,2000s) to match any of them. Accepts
+            1900s through the current decade.
         hide_unreleased (bool | Unset): Return only series whose start year has already arrived.
         sort (str | Unset): Sort field (name, start_year, average_rating, latest_release_date,
             cached_issues_count).

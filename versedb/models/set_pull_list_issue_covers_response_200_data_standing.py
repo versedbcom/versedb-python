@@ -1,8 +1,9 @@
 from typing import Literal
 
-SetPullListIssueCoversResponse200DataStanding = Literal["regular", "standard", "standard_and_regular"]
+SetPullListIssueCoversResponse200DataStanding = Literal["per_issue", "regular", "standard", "standard_and_regular"]
 
 SET_PULL_LIST_ISSUE_COVERS_RESPONSE_200_DATA_STANDING_VALUES: set[SetPullListIssueCoversResponse200DataStanding] = {
+    "per_issue",
     "regular",
     "standard",
     "standard_and_regular",
