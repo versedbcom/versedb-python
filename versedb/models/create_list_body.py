@@ -20,7 +20,7 @@ class CreateListBody:
     """
     Attributes:
         title (str): The name of the list (3 to 100 characters).
-        description (None | str | Unset): An optional description (up to 2000 characters).
+        description (None | str | Unset): An optional description (up to 1000 characters).
         entity_type (None | str | Unset): The kind of item a smart-list `rules` query matches; ignored without `rules`.
         is_ranked (bool | Unset): Whether items in the list are ordered. Defaults to `true`.
         is_private (bool | Unset): Whether the list is private. Requires a Pro subscription. Defaults to `false`.

@@ -129,8 +129,10 @@ def sync_detailed(
 
     Args:
         q (str | Unset): Search by podcast name.
-        type_ (str | Unset): Filter by type (podcast or youtube).
-        language (str | Unset): Filter by language code (e.g., en, ja, fr).
+        type_ (str | Unset): Filter by type (podcast or youtube). Separate several with commas
+            (podcast,youtube) to match any of them.
+        language (str | Unset): Filter by language code (e.g., en, ja, fr). Separate several with
+            commas (en,ja) to match any of them.
         category (list[str] | Unset): Filter by category name; a podcast matching any of them is
             returned.
         sort (str | Unset): Order: name (default), latest_episodes, newest, popular (most
@@ -188,8 +190,10 @@ def sync(
 
     Args:
         q (str | Unset): Search by podcast name.
-        type_ (str | Unset): Filter by type (podcast or youtube).
-        language (str | Unset): Filter by language code (e.g., en, ja, fr).
+        type_ (str | Unset): Filter by type (podcast or youtube). Separate several with commas
+            (podcast,youtube) to match any of them.
+        language (str | Unset): Filter by language code (e.g., en, ja, fr). Separate several with
+            commas (en,ja) to match any of them.
         category (list[str] | Unset): Filter by category name; a podcast matching any of them is
             returned.
         sort (str | Unset): Order: name (default), latest_episodes, newest, popular (most
@@ -241,8 +245,10 @@ async def asyncio_detailed(
 
     Args:
         q (str | Unset): Search by podcast name.
-        type_ (str | Unset): Filter by type (podcast or youtube).
-        language (str | Unset): Filter by language code (e.g., en, ja, fr).
+        type_ (str | Unset): Filter by type (podcast or youtube). Separate several with commas
+            (podcast,youtube) to match any of them.
+        language (str | Unset): Filter by language code (e.g., en, ja, fr). Separate several with
+            commas (en,ja) to match any of them.
         category (list[str] | Unset): Filter by category name; a podcast matching any of them is
             returned.
         sort (str | Unset): Order: name (default), latest_episodes, newest, popular (most
@@ -298,8 +304,10 @@ async def asyncio(
 
     Args:
         q (str | Unset): Search by podcast name.
-        type_ (str | Unset): Filter by type (podcast or youtube).
-        language (str | Unset): Filter by language code (e.g., en, ja, fr).
+        type_ (str | Unset): Filter by type (podcast or youtube). Separate several with commas
+            (podcast,youtube) to match any of them.
+        language (str | Unset): Filter by language code (e.g., en, ja, fr). Separate several with
+            commas (en,ja) to match any of them.
         category (list[str] | Unset): Filter by category name; a podcast matching any of them is
             returned.
         sort (str | Unset): Order: name (default), latest_episodes, newest, popular (most

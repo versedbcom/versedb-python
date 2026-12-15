@@ -129,7 +129,8 @@ def sync_detailed(
         q (str | Unset): Search by team name.
         character_ids (str | Unset): Comma-separated character IDs. Returns a team every one of
             them has been a member of.
-        status (str | Unset): Filter by status: active (never disbanded) or disbanded.
+        status (str | Unset): Filter by status: active (never disbanded) or disbanded. Separate
+            both with a comma (active,disbanded) to match either.
         sort (str | Unset): Sort field (name, formation_date, cached_characters_count,
             cached_issues_count). Passing sort replaces the relevance ordering applied to q results.
         direction (str | Unset): Sort direction (asc, desc).
@@ -190,7 +191,8 @@ def sync(
         q (str | Unset): Search by team name.
         character_ids (str | Unset): Comma-separated character IDs. Returns a team every one of
             them has been a member of.
-        status (str | Unset): Filter by status: active (never disbanded) or disbanded.
+        status (str | Unset): Filter by status: active (never disbanded) or disbanded. Separate
+            both with a comma (active,disbanded) to match either.
         sort (str | Unset): Sort field (name, formation_date, cached_characters_count,
             cached_issues_count). Passing sort replaces the relevance ordering applied to q results.
         direction (str | Unset): Sort direction (asc, desc).
@@ -245,7 +247,8 @@ async def asyncio_detailed(
         q (str | Unset): Search by team name.
         character_ids (str | Unset): Comma-separated character IDs. Returns a team every one of
             them has been a member of.
-        status (str | Unset): Filter by status: active (never disbanded) or disbanded.
+        status (str | Unset): Filter by status: active (never disbanded) or disbanded. Separate
+            both with a comma (active,disbanded) to match either.
         sort (str | Unset): Sort field (name, formation_date, cached_characters_count,
             cached_issues_count). Passing sort replaces the relevance ordering applied to q results.
         direction (str | Unset): Sort direction (asc, desc).
@@ -304,7 +307,8 @@ async def asyncio(
         q (str | Unset): Search by team name.
         character_ids (str | Unset): Comma-separated character IDs. Returns a team every one of
             them has been a member of.
-        status (str | Unset): Filter by status: active (never disbanded) or disbanded.
+        status (str | Unset): Filter by status: active (never disbanded) or disbanded. Separate
+            both with a comma (active,disbanded) to match either.
         sort (str | Unset): Sort field (name, formation_date, cached_characters_count,
             cached_issues_count). Passing sort replaces the relevance ordering applied to q results.
         direction (str | Unset): Sort direction (asc, desc).

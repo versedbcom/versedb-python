@@ -132,9 +132,11 @@ def sync_detailed(
 
     Args:
         q (str | Unset): Search by story arc name.
-        status (str | Unset): Filter by status (active, ended, upcoming, cancelled).
+        status (str | Unset): Filter by status (active, ended, upcoming, cancelled). Separate
+            several with commas (active,upcoming) to match any of them.
         type_ (str | Unset): Filter by type (main_story, side_story, tie_in_arc, mini_series_arc,
-            crossover_event, prelude, epilogue, other).
+            crossover_event, prelude, epilogue, other). Separate several with commas
+            (main_story,crossover_event) to match any of them.
         sort (str | Unset): Pass any value to replace the relevance ordering applied to q results
             with the name.
         direction (str | Unset): Sort direction (asc, desc).
@@ -194,9 +196,11 @@ def sync(
 
     Args:
         q (str | Unset): Search by story arc name.
-        status (str | Unset): Filter by status (active, ended, upcoming, cancelled).
+        status (str | Unset): Filter by status (active, ended, upcoming, cancelled). Separate
+            several with commas (active,upcoming) to match any of them.
         type_ (str | Unset): Filter by type (main_story, side_story, tie_in_arc, mini_series_arc,
-            crossover_event, prelude, epilogue, other).
+            crossover_event, prelude, epilogue, other). Separate several with commas
+            (main_story,crossover_event) to match any of them.
         sort (str | Unset): Pass any value to replace the relevance ordering applied to q results
             with the name.
         direction (str | Unset): Sort direction (asc, desc).
@@ -250,9 +254,11 @@ async def asyncio_detailed(
 
     Args:
         q (str | Unset): Search by story arc name.
-        status (str | Unset): Filter by status (active, ended, upcoming, cancelled).
+        status (str | Unset): Filter by status (active, ended, upcoming, cancelled). Separate
+            several with commas (active,upcoming) to match any of them.
         type_ (str | Unset): Filter by type (main_story, side_story, tie_in_arc, mini_series_arc,
-            crossover_event, prelude, epilogue, other).
+            crossover_event, prelude, epilogue, other). Separate several with commas
+            (main_story,crossover_event) to match any of them.
         sort (str | Unset): Pass any value to replace the relevance ordering applied to q results
             with the name.
         direction (str | Unset): Sort direction (asc, desc).
@@ -310,9 +316,11 @@ async def asyncio(
 
     Args:
         q (str | Unset): Search by story arc name.
-        status (str | Unset): Filter by status (active, ended, upcoming, cancelled).
+        status (str | Unset): Filter by status (active, ended, upcoming, cancelled). Separate
+            several with commas (active,upcoming) to match any of them.
         type_ (str | Unset): Filter by type (main_story, side_story, tie_in_arc, mini_series_arc,
-            crossover_event, prelude, epilogue, other).
+            crossover_event, prelude, epilogue, other). Separate several with commas
+            (main_story,crossover_event) to match any of them.
         sort (str | Unset): Pass any value to replace the relevance ordering applied to q results
             with the name.
         direction (str | Unset): Sort direction (asc, desc).
