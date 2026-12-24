@@ -143,7 +143,9 @@ def sync_detailed(
     """Remove issue from collection.
 
      Removes one of the user's copies of the issue: the copy `collection_item_id` names, else the oldest
-    copy (of `variant_id`'s cover when one is sent). Each may come in the query or the body.
+    print copy (of `variant_id`'s cover when one is sent). A digital copy is removed only by its
+    `collection_item_id`: with no print copy and no id the answer is the 404. Each may come in the query
+    or the body.
 
     Args:
         issue_id (int): The issue ID.
@@ -190,7 +192,9 @@ def sync(
     """Remove issue from collection.
 
      Removes one of the user's copies of the issue: the copy `collection_item_id` names, else the oldest
-    copy (of `variant_id`'s cover when one is sent). Each may come in the query or the body.
+    print copy (of `variant_id`'s cover when one is sent). A digital copy is removed only by its
+    `collection_item_id`: with no print copy and no id the answer is the 404. Each may come in the query
+    or the body.
 
     Args:
         issue_id (int): The issue ID.
@@ -231,7 +235,9 @@ async def asyncio_detailed(
     """Remove issue from collection.
 
      Removes one of the user's copies of the issue: the copy `collection_item_id` names, else the oldest
-    copy (of `variant_id`'s cover when one is sent). Each may come in the query or the body.
+    print copy (of `variant_id`'s cover when one is sent). A digital copy is removed only by its
+    `collection_item_id`: with no print copy and no id the answer is the 404. Each may come in the query
+    or the body.
 
     Args:
         issue_id (int): The issue ID.
@@ -276,7 +282,9 @@ async def asyncio(
     """Remove issue from collection.
 
      Removes one of the user's copies of the issue: the copy `collection_item_id` names, else the oldest
-    copy (of `variant_id`'s cover when one is sent). Each may come in the query or the body.
+    print copy (of `variant_id`'s cover when one is sent). A digital copy is removed only by its
+    `collection_item_id`: with no print copy and no id the answer is the 404. Each may come in the query
+    or the body.
 
     Args:
         issue_id (int): The issue ID.

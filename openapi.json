@@ -3636,6 +3636,10 @@
                               "is_reprint": {
                                 "type": "boolean"
                               },
+                              "is_digital": {
+                                "type": "boolean",
+                                "description": "Sold only digitally, with no print edition. The digital edition of a book that also has a print one is a variant with the `variant_type` `digital`."
+                              },
                               "content_rating_label": {
                                 "type": [
                                   "string",
@@ -3858,6 +3862,7 @@
                               "cover_url",
                               "images",
                               "is_reprint",
+                              "is_digital",
                               "content_rating_label",
                               "min_age",
                               "is_nsfw",
@@ -4305,6 +4310,13 @@
                                   "null"
                                 ]
                               },
+                              "is_digital": {
+                                "type": "boolean",
+                                "description": "Sold only digitally, with no print edition.",
+                                "examples": [
+                                  false
+                                ]
+                              },
                               "publisher": {
                                 "type": [
                                   "string",
@@ -4371,6 +4383,7 @@
                               "foc_date",
                               "image_url",
                               "is_nsfw",
+                              "is_digital",
                               "publisher",
                               "series"
                             ],
@@ -4649,6 +4662,19 @@
             "required": false,
             "description": "Filter by stored format.",
             "name": "format",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "examples": [
+                "print"
+              ],
+              "description": "Filter to print or digital copies. One of: print, digital. A copy with no stored format is print."
+            },
+            "required": false,
+            "description": "Filter to print or digital copies. One of: print, digital. A copy with no stored format is print.",
+            "name": "copy_type",
             "in": "query"
           },
           {
@@ -5606,6 +5632,10 @@
                               "is_reprint": {
                                 "type": "boolean"
                               },
+                              "is_digital": {
+                                "type": "boolean",
+                                "description": "Sold only digitally, with no print edition. The digital edition of a book that also has a print one is a variant with the `variant_type` `digital`."
+                              },
                               "content_rating_label": {
                                 "type": [
                                   "string",
@@ -5882,6 +5912,7 @@
                               "cover_url",
                               "images",
                               "is_reprint",
+                              "is_digital",
                               "content_rating_label",
                               "min_age",
                               "is_nsfw",
@@ -6136,7 +6167,7 @@
       "get": {
         "operationId": "checkIssueInCollection",
         "summary": "Check issue in collection.",
-        "description": "Checks if an issue (optionally a specific variant) is in the user's collection: the copies still held (sold ones\nleft out), oldest first, and the first of them in full.\n\nNeeds `read:user`.",
+        "description": "Checks if an issue (optionally a specific variant) is in the user's collection: the copies still held (sold ones\nleft out), print and digital, oldest first, and the first print copy in full (the first digital one with no print copy).\n\nNeeds `read:user`.",
         "tags": [
           "User"
         ],
@@ -6210,7 +6241,12 @@
                   "type": "object",
                   "properties": {
                     "in_collection": {
-                      "type": "boolean"
+                      "type": "boolean",
+                      "description": "Whether the user holds a print copy. A copy with no format is print."
+                    },
+                    "in_digital_collection": {
+                      "type": "boolean",
+                      "description": "Whether the user holds a digital copy."
                     },
                     "is_unreleased": {
                       "type": "boolean",
@@ -6220,7 +6256,15 @@
                       "type": "integer",
                       "examples": [
                         1
-                      ]
+                      ],
+                      "description": "The number of print copies."
+                    },
+                    "digital_copies_count": {
+                      "type": "integer",
+                      "examples": [
+                        0
+                      ],
+                      "description": "The number of digital copies."
                     },
                     "copies": {
                       "type": "array",
@@ -7075,6 +7119,10 @@
                             "is_reprint": {
                               "type": "boolean"
                             },
+                            "is_digital": {
+                              "type": "boolean",
+                              "description": "Sold only digitally, with no print edition. The digital edition of a book that also has a print one is a variant with the `variant_type` `digital`."
+                            },
                             "content_rating_label": {
                               "type": [
                                 "string",
@@ -7297,6 +7345,7 @@
                             "cover_url",
                             "images",
                             "is_reprint",
+                            "is_digital",
                             "content_rating_label",
                             "min_age",
                             "is_nsfw",
@@ -7346,8 +7395,10 @@
                   },
                   "required": [
                     "in_collection",
+                    "in_digital_collection",
                     "is_unreleased",
                     "copies_count",
+                    "digital_copies_count",
                     "copies",
                     "data"
                   ]
@@ -7625,6 +7676,7 @@
                             "enum": [
                               "standard_and_regular",
                               "regular",
+                              "per_issue",
                               null
                             ],
                             "description": "Left out for a `read:showcase` token."
@@ -8124,6 +8176,10 @@
                               "is_reprint": {
                                 "type": "boolean"
                               },
+                              "is_digital": {
+                                "type": "boolean",
+                                "description": "Sold only digitally, with no print edition. The digital edition of a book that also has a print one is a variant with the `variant_type` `digital`."
+                              },
                               "content_rating_label": {
                                 "type": [
                                   "string",
@@ -8202,6 +8258,7 @@
                               "cover_url",
                               "images",
                               "is_reprint",
+                              "is_digital",
                               "content_rating_label",
                               "min_age",
                               "is_nsfw",
@@ -8350,6 +8407,10 @@
                                 "cover_nsfw"
                               ]
                             },
+                            "description": "Left out for a `read:showcase` token."
+                          },
+                          "next_issue_covers_pending": {
+                            "type": "boolean",
                             "description": "Left out for a `read:showcase` token."
                           },
                           "next_issue_variant_count": {
@@ -8930,7 +8991,7 @@
       "get": {
         "operationId": "getPullListIssueCovers",
         "summary": "Get the covers of a pull list issue.",
-        "description": "Returns the covers of one issue of a series on the user's pull list: the main cover (the standard cover), then each variant, regular covers first, then ratio covers, then exclusives, each marked `selected` when the user is getting it. A user who has chosen nothing is getting the main cover.\n\nNeeds `read:user`.",
+        "description": "Returns the covers of one issue of a series on the user's pull list: the main cover (the standard cover), then each variant, regular covers first, then ratio covers, then exclusives, each marked `selected` when the user is getting it. A user who has chosen nothing is getting what the series' standing choice gives: the main cover by default, nothing under `per_issue` (`pending`).\n\nNeeds `read:user`.",
         "tags": [
           "User"
         ],
@@ -9208,12 +9269,17 @@
                           "enum": [
                             "standard",
                             "standard_and_regular",
-                            "regular"
+                            "regular",
+                            "per_issue"
                           ],
                           "description": "The series' standing cover choice (`updatePullListItem`'s `preferred_cover_type`).",
                           "examples": [
                             "standard"
                           ]
+                        },
+                        "pending": {
+                          "type": "boolean",
+                          "description": "The series is on `per_issue` and the user hasn't picked covers of this issue yet, so no option is `selected`."
                         }
                       },
                       "required": [
@@ -9225,7 +9291,8 @@
                         "shop_order",
                         "options",
                         "follows_series",
-                        "standing"
+                        "standing",
+                        "pending"
                       ]
                     }
                   },
@@ -9645,12 +9712,17 @@
                           "enum": [
                             "standard",
                             "standard_and_regular",
-                            "regular"
+                            "regular",
+                            "per_issue"
                           ],
                           "description": "The series' standing cover choice (`updatePullListItem`'s `preferred_cover_type`).",
                           "examples": [
                             "standard"
                           ]
+                        },
+                        "pending": {
+                          "type": "boolean",
+                          "description": "The series is on `per_issue` and the user hasn't picked covers of this issue yet, so no option is `selected`."
                         }
                       },
                       "required": [
@@ -9662,7 +9734,8 @@
                         "shop_order",
                         "options",
                         "follows_series",
-                        "standing"
+                        "standing",
+                        "pending"
                       ]
                     }
                   },
@@ -10377,7 +10450,7 @@
                       "string",
                       "null"
                     ],
-                    "description": "An optional description (up to 2000 characters).",
+                    "description": "An optional description (up to 1000 characters).",
                     "examples": [
                       "My favorite Batman story arcs ranked by quality."
                     ]
@@ -12547,6 +12620,13 @@
                                           "null"
                                         ]
                                       },
+                                      "is_digital": {
+                                        "type": "boolean",
+                                        "description": "Sold only digitally, with no print edition.",
+                                        "examples": [
+                                          false
+                                        ]
+                                      },
                                       "publisher": {
                                         "type": [
                                           "string",
@@ -12613,6 +12693,7 @@
                                       "foc_date",
                                       "image_url",
                                       "is_nsfw",
+                                      "is_digital",
                                       "publisher",
                                       "series"
                                     ],
@@ -13113,7 +13194,7 @@
                       "string",
                       "null"
                     ],
-                    "description": "The description (up to 2000 characters).",
+                    "description": "The description (up to 1000 characters).",
                     "examples": [
                       "Updated description"
                     ]
@@ -13663,6 +13744,13 @@
                                           "null"
                                         ]
                                       },
+                                      "is_digital": {
+                                        "type": "boolean",
+                                        "description": "Sold only digitally, with no print edition.",
+                                        "examples": [
+                                          false
+                                        ]
+                                      },
                                       "publisher": {
                                         "type": [
                                           "string",
@@ -13729,6 +13817,7 @@
                                       "foc_date",
                                       "image_url",
                                       "is_nsfw",
+                                      "is_digital",
                                       "publisher",
                                       "series"
                                     ],
@@ -14498,8 +14587,10 @@
                               "string",
                               "null"
                             ],
+                            "deprecated": true,
+                            "description": "Always null for compatibility with v1 clients.",
                             "examples": [
-                              "First appearance of a character."
+                              null
                             ]
                           }
                         },
@@ -16879,6 +16970,10 @@
                           "is_reprint": {
                             "type": "boolean"
                           },
+                          "is_digital": {
+                            "type": "boolean",
+                            "description": "Sold only digitally, with no print edition. The digital edition of a book that also has a print one is a variant with the `variant_type` `digital`."
+                          },
                           "content_rating_label": {
                             "type": [
                               "string",
@@ -17101,6 +17196,7 @@
                           "cover_url",
                           "images",
                           "is_reprint",
+                          "is_digital",
                           "content_rating_label",
                           "min_age",
                           "is_nsfw",
@@ -18432,10 +18528,10 @@
               "examples": [
                 "ended"
               ],
-              "description": "Filter by status (active, ended, upcoming, cancelled)."
+              "description": "Filter by status (active, ended, upcoming, cancelled). Separate several with commas (active,upcoming) to match any of them."
             },
             "required": false,
-            "description": "Filter by status (active, ended, upcoming, cancelled).",
+            "description": "Filter by status (active, ended, upcoming, cancelled). Separate several with commas (active,upcoming) to match any of them.",
             "name": "status",
             "in": "query"
           },
@@ -18445,10 +18541,10 @@
               "examples": [
                 "crossover_event"
               ],
-              "description": "Filter by type (main_story, side_story, tie_in_arc, mini_series_arc, crossover_event, prelude, epilogue, other)."
+              "description": "Filter by type (main_story, side_story, tie_in_arc, mini_series_arc, crossover_event, prelude, epilogue, other). Separate several with commas (main_story,crossover_event) to match any of them."
             },
             "required": false,
-            "description": "Filter by type (main_story, side_story, tie_in_arc, mini_series_arc, crossover_event, prelude, epilogue, other).",
+            "description": "Filter by type (main_story, side_story, tie_in_arc, mini_series_arc, crossover_event, prelude, epilogue, other). Separate several with commas (main_story,crossover_event) to match any of them.",
             "name": "type",
             "in": "query"
           },
@@ -18988,10 +19084,10 @@
               "examples": [
                 "active"
               ],
-              "description": "Filter by status: active (never disbanded) or disbanded."
+              "description": "Filter by status: active (never disbanded) or disbanded. Separate both with a comma (active,disbanded) to match either."
             },
             "required": false,
-            "description": "Filter by status: active (never disbanded) or disbanded.",
+            "description": "Filter by status: active (never disbanded) or disbanded. Separate both with a comma (active,disbanded) to match either.",
             "name": "status",
             "in": "query"
           },
@@ -19494,10 +19590,10 @@
               "examples": [
                 "convention"
               ],
-              "description": "Filter by type (convention or store_event)."
+              "description": "Filter by type (convention or store_event). Separate several with commas (convention,store_event) to match any."
             },
             "required": false,
-            "description": "Filter by type (convention or store_event).",
+            "description": "Filter by type (convention or store_event). Separate several with commas (convention,store_event) to match any.",
             "name": "type",
             "in": "query"
           },
@@ -19598,10 +19694,10 @@
               "examples": [
                 "2026-07"
               ],
-              "description": "Only events starting in this month, as YYYY-MM."
+              "description": "Only events starting in this month, as YYYY-MM. Separate several with commas (2026-07,2026-08) to match any."
             },
             "required": false,
-            "description": "Only events starting in this month, as YYYY-MM.",
+            "description": "Only events starting in this month, as YYYY-MM. Separate several with commas (2026-07,2026-08) to match any.",
             "name": "month",
             "in": "query"
           },
@@ -20828,6 +20924,10 @@
                               "is_reprint": {
                                 "type": "boolean"
                               },
+                              "is_digital": {
+                                "type": "boolean",
+                                "description": "Sold only digitally, with no print edition. The digital edition of a book that also has a print one is a variant with the `variant_type` `digital`."
+                              },
                               "content_rating_label": {
                                 "type": [
                                   "string",
@@ -21062,6 +21162,7 @@
                               "cover_url",
                               "images",
                               "is_reprint",
+                              "is_digital",
                               "content_rating_label",
                               "min_age",
                               "is_nsfw",
@@ -21797,10 +21898,10 @@
               "examples": [
                 "youtube"
               ],
-              "description": "Filter by type (podcast or youtube)."
+              "description": "Filter by type (podcast or youtube). Separate several with commas (podcast,youtube) to match any of them."
             },
             "required": false,
-            "description": "Filter by type (podcast or youtube).",
+            "description": "Filter by type (podcast or youtube). Separate several with commas (podcast,youtube) to match any of them.",
             "name": "type",
             "in": "query"
           },
@@ -21810,10 +21911,10 @@
               "examples": [
                 "en"
               ],
-              "description": "Filter by language code (e.g., en, ja, fr)."
+              "description": "Filter by language code (e.g., en, ja, fr). Separate several with commas (en,ja) to match any of them."
             },
             "required": false,
-            "description": "Filter by language code (e.g., en, ja, fr).",
+            "description": "Filter by language code (e.g., en, ja, fr). Separate several with commas (en,ja) to match any of them.",
             "name": "language",
             "in": "query"
           },
@@ -24198,10 +24299,10 @@
               "examples": [
                 "1990s"
               ],
-              "description": "Filter by the decade the series began, written as a four-digit year ending in s. Accepts 1900s through the current decade."
+              "description": "Filter by the decade the series began, written as a four-digit year ending in s. Separate several with commas (1990s,2000s) to match any of them. Accepts 1900s through the current decade."
             },
             "required": false,
-            "description": "Filter by the decade the series began, written as a four-digit year ending in s. Accepts 1900s through the current decade.",
+            "description": "Filter by the decade the series began, written as a four-digit year ending in s. Separate several with commas (1990s,2000s) to match any of them. Accepts 1900s through the current decade.",
             "name": "decade",
             "in": "query"
           },
@@ -25094,6 +25195,10 @@
                           "is_reprint": {
                             "type": "boolean"
                           },
+                          "is_digital": {
+                            "type": "boolean",
+                            "description": "Sold only digitally, with no print edition. The digital edition of a book that also has a print one is a variant with the `variant_type` `digital`."
+                          },
                           "content_rating_label": {
                             "type": [
                               "string",
@@ -25172,6 +25277,7 @@
                           "cover_url",
                           "images",
                           "is_reprint",
+                          "is_digital",
                           "content_rating_label",
                           "min_age",
                           "is_nsfw",
@@ -26161,6 +26267,10 @@
                             "null"
                           ]
                         },
+                        "is_digital": {
+                          "type": "boolean",
+                          "description": "Sold only digitally, with no print edition. The digital edition of a book that also has a print one is a variant with the `variant_type` `digital`."
+                        },
                         "content_rating_label": {
                           "type": [
                             "string",
@@ -26406,6 +26516,12 @@
                               ],
                               "examples": [
                                 "The Amazing Spider-Man"
+                              ]
+                            },
+                            "display_name": {
+                              "type": "string",
+                              "examples": [
+                                "The Amazing Spider-Man (2018)"
                               ]
                             },
                             "slug": {
@@ -26669,6 +26785,7 @@
                           "required": [
                             "id",
                             "name",
+                            "display_name",
                             "slug",
                             "start_year",
                             "end_year",
@@ -27571,6 +27688,10 @@
                               "is_reprint": {
                                 "type": "boolean"
                               },
+                              "is_digital": {
+                                "type": "boolean",
+                                "description": "Sold only digitally, with no print edition. The digital edition of a book that also has a print one is a variant with the `variant_type` `digital`."
+                              },
                               "content_rating_label": {
                                 "type": [
                                   "string",
@@ -27793,6 +27914,7 @@
                               "cover_url",
                               "images",
                               "is_reprint",
+                              "is_digital",
                               "content_rating_label",
                               "min_age",
                               "is_nsfw",
@@ -27923,6 +28045,10 @@
                               "is_reprint": {
                                 "type": "boolean"
                               },
+                              "is_digital": {
+                                "type": "boolean",
+                                "description": "Sold only digitally, with no print edition. The digital edition of a book that also has a print one is a variant with the `variant_type` `digital`."
+                              },
                               "content_rating_label": {
                                 "type": [
                                   "string",
@@ -28145,6 +28271,7 @@
                               "cover_url",
                               "images",
                               "is_reprint",
+                              "is_digital",
                               "content_rating_label",
                               "min_age",
                               "is_nsfw",
@@ -28203,6 +28330,7 @@
                         "cover_url",
                         "images",
                         "is_reprint",
+                        "is_digital",
                         "content_rating_label",
                         "min_age",
                         "is_nsfw",
@@ -28537,6 +28665,10 @@
                             "null"
                           ]
                         },
+                        "is_digital": {
+                          "type": "boolean",
+                          "description": "Sold only digitally, with no print edition. The digital edition of a book that also has a print one is a variant with the `variant_type` `digital`."
+                        },
                         "content_rating_label": {
                           "type": [
                             "string",
@@ -29875,6 +30007,7 @@
                         "cover_url",
                         "images",
                         "is_reprint",
+                        "is_digital",
                         "content_rating_label",
                         "min_age",
                         "is_nsfw",
@@ -30137,6 +30270,13 @@
                               false
                             ]
                           },
+                          "is_digital": {
+                            "type": "boolean",
+                            "description": "Sold only digitally, with no print edition.",
+                            "examples": [
+                              false
+                            ]
+                          },
                           "variant_name": {
                             "type": "null"
                           },
@@ -30269,6 +30409,7 @@
                           "issue_number",
                           "cover_url",
                           "is_nsfw",
+                          "is_digital",
                           "variant_name",
                           "suggested_variant_id",
                           "variants",
@@ -30547,6 +30688,10 @@
                             "null"
                           ]
                         },
+                        "is_digital": {
+                          "type": "boolean",
+                          "description": "Sold only digitally, with no print edition. The digital edition of a book that also has a print one is a variant with the `variant_type` `digital`."
+                        },
                         "content_rating_label": {
                           "type": [
                             "string",
@@ -31885,6 +32030,7 @@
                         "cover_url",
                         "images",
                         "is_reprint",
+                        "is_digital",
                         "content_rating_label",
                         "min_age",
                         "is_nsfw",
@@ -32230,6 +32376,10 @@
                             "null"
                           ]
                         },
+                        "is_digital": {
+                          "type": "boolean",
+                          "description": "Sold only digitally, with no print edition. The digital edition of a book that also has a print one is a variant with the `variant_type` `digital`."
+                        },
                         "content_rating_label": {
                           "type": [
                             "string",
@@ -33568,6 +33718,7 @@
                         "cover_url",
                         "images",
                         "is_reprint",
+                        "is_digital",
                         "content_rating_label",
                         "min_age",
                         "is_nsfw",
@@ -33830,6 +33981,13 @@
                               false
                             ]
                           },
+                          "is_digital": {
+                            "type": "boolean",
+                            "description": "Sold only digitally, with no print edition.",
+                            "examples": [
+                              false
+                            ]
+                          },
                           "variant_name": {
                             "type": "null"
                           },
@@ -33962,6 +34120,7 @@
                           "issue_number",
                           "cover_url",
                           "is_nsfw",
+                          "is_digital",
                           "variant_name",
                           "suggested_variant_id",
                           "variants",
@@ -34490,6 +34649,10 @@
                           "is_reprint": {
                             "type": "boolean"
                           },
+                          "is_digital": {
+                            "type": "boolean",
+                            "description": "Sold only digitally, with no print edition. The digital edition of a book that also has a print one is a variant with the `variant_type` `digital`."
+                          },
                           "content_rating_label": {
                             "type": [
                               "string",
@@ -34712,6 +34875,7 @@
                           "cover_url",
                           "images",
                           "is_reprint",
+                          "is_digital",
                           "content_rating_label",
                           "min_age",
                           "is_nsfw",
@@ -36087,6 +36251,10 @@
                               "is_reprint": {
                                 "type": "boolean"
                               },
+                              "is_digital": {
+                                "type": "boolean",
+                                "description": "Sold only digitally, with no print edition. The digital edition of a book that also has a print one is a variant with the `variant_type` `digital`."
+                              },
                               "content_rating_label": {
                                 "type": [
                                   "string",
@@ -36165,6 +36333,7 @@
                               "cover_url",
                               "images",
                               "is_reprint",
+                              "is_digital",
                               "content_rating_label",
                               "min_age",
                               "is_nsfw",
@@ -36294,6 +36463,10 @@
                               "is_reprint": {
                                 "type": "boolean"
                               },
+                              "is_digital": {
+                                "type": "boolean",
+                                "description": "Sold only digitally, with no print edition. The digital edition of a book that also has a print one is a variant with the `variant_type` `digital`."
+                              },
                               "content_rating_label": {
                                 "type": [
                                   "string",
@@ -36372,6 +36545,7 @@
                               "cover_url",
                               "images",
                               "is_reprint",
+                              "is_digital",
                               "content_rating_label",
                               "min_age",
                               "is_nsfw",
@@ -39314,6 +39488,10 @@
                           "is_reprint": {
                             "type": "boolean"
                           },
+                          "is_digital": {
+                            "type": "boolean",
+                            "description": "Sold only digitally, with no print edition. The digital edition of a book that also has a print one is a variant with the `variant_type` `digital`."
+                          },
                           "content_rating_label": {
                             "type": [
                               "string",
@@ -39536,6 +39714,7 @@
                           "cover_url",
                           "images",
                           "is_reprint",
+                          "is_digital",
                           "content_rating_label",
                           "min_age",
                           "is_nsfw",
@@ -42688,6 +42867,10 @@
                           "is_reprint": {
                             "type": "boolean"
                           },
+                          "is_digital": {
+                            "type": "boolean",
+                            "description": "Sold only digitally, with no print edition. The digital edition of a book that also has a print one is a variant with the `variant_type` `digital`."
+                          },
                           "content_rating_label": {
                             "type": [
                               "string",
@@ -42928,6 +43111,7 @@
                           "cover_url",
                           "images",
                           "is_reprint",
+                          "is_digital",
                           "content_rating_label",
                           "min_age",
                           "is_nsfw",
@@ -44340,8 +44524,10 @@
                               "string",
                               "null"
                             ],
+                            "deprecated": true,
+                            "description": "Always null for compatibility with v1 clients.",
                             "examples": [
-                              "First appearance of a character."
+                              null
                             ]
                           },
                           "notes": {
@@ -44472,10 +44658,10 @@
               "examples": [
                 "manga"
               ],
-              "description": "Filter by primary medium (comic, manga, manhwa, manhua, bande_dessinee, magazine)."
+              "description": "Filter by primary medium (comic, manga, manhwa, manhua, bande_dessinee, magazine). Separate several with commas (manga,manhwa) to match any of them."
             },
             "required": false,
-            "description": "Filter by primary medium (comic, manga, manhwa, manhua, bande_dessinee, magazine).",
+            "description": "Filter by primary medium (comic, manga, manhwa, manhua, bande_dessinee, magazine). Separate several with commas (manga,manhwa) to match any of them.",
             "name": "medium",
             "in": "query"
           },
@@ -46148,8 +46334,10 @@
                               "string",
                               "null"
                             ],
+                            "deprecated": true,
+                            "description": "Always null for compatibility with v1 clients.",
                             "examples": [
-                              "An American comic book writer."
+                              null
                             ]
                           },
                           "gender": {
@@ -46227,8 +46415,10 @@
                               "string",
                               "null"
                             ],
+                            "deprecated": true,
+                            "description": "Always null for compatibility with v1 clients.",
                             "examples": [
-                              "2024-01-15T10:30:00.000000Z"
+                              null
                             ]
                           },
                           "aliases": {
@@ -46263,8 +46453,10 @@
                               "integer",
                               "null"
                             ],
+                            "deprecated": true,
+                            "description": "Always null for compatibility with v1 clients.",
                             "examples": [
-                              12
+                              null
                             ]
                           },
                           "last_edited_at": {
@@ -46794,8 +46986,10 @@
                               "string",
                               "null"
                             ],
+                            "deprecated": true,
+                            "description": "Always null for compatibility with v1 clients.",
                             "examples": [
-                              "Bitten by a radioactive spider."
+                              null
                             ]
                           },
                           "alter_ego": {
@@ -46941,8 +47135,10 @@
                               "string",
                               "null"
                             ],
+                            "deprecated": true,
+                            "description": "Always null for compatibility with v1 clients.",
                             "examples": [
-                              "2024-01-15T10:30:00.000000Z"
+                              null
                             ]
                           },
                           "last_edited_by": {
@@ -46950,8 +47146,10 @@
                               "integer",
                               "null"
                             ],
+                            "deprecated": true,
+                            "description": "Always null for compatibility with v1 clients.",
                             "examples": [
-                              12
+                              null
                             ]
                           },
                           "last_edited_at": {
@@ -49053,6 +49251,10 @@
                           "is_reprint": {
                             "type": "boolean"
                           },
+                          "is_digital": {
+                            "type": "boolean",
+                            "description": "Sold only digitally, with no print edition. The digital edition of a book that also has a print one is a variant with the `variant_type` `digital`."
+                          },
                           "content_rating_label": {
                             "type": [
                               "string",
@@ -49275,6 +49477,7 @@
                           "cover_url",
                           "images",
                           "is_reprint",
+                          "is_digital",
                           "content_rating_label",
                           "min_age",
                           "is_nsfw",
@@ -49684,6 +49887,10 @@
                           "is_reprint": {
                             "type": "boolean"
                           },
+                          "is_digital": {
+                            "type": "boolean",
+                            "description": "Sold only digitally, with no print edition. The digital edition of a book that also has a print one is a variant with the `variant_type` `digital`."
+                          },
                           "content_rating_label": {
                             "type": [
                               "string",
@@ -49906,6 +50113,7 @@
                           "cover_url",
                           "images",
                           "is_reprint",
+                          "is_digital",
                           "content_rating_label",
                           "min_age",
                           "is_nsfw",
@@ -50340,6 +50548,10 @@
                           "is_reprint": {
                             "type": "boolean"
                           },
+                          "is_digital": {
+                            "type": "boolean",
+                            "description": "Sold only digitally, with no print edition. The digital edition of a book that also has a print one is a variant with the `variant_type` `digital`."
+                          },
                           "content_rating_label": {
                             "type": [
                               "string",
@@ -50562,6 +50774,7 @@
                           "cover_url",
                           "images",
                           "is_reprint",
+                          "is_digital",
                           "content_rating_label",
                           "min_age",
                           "is_nsfw",
@@ -50875,8 +51088,10 @@
                               "string",
                               "null"
                             ],
+                            "deprecated": true,
+                            "description": "Always null for compatibility with v1 clients.",
                             "examples": [
-                              "An American comic book writer."
+                              null
                             ]
                           },
                           "gender": {
@@ -50954,8 +51169,10 @@
                               "string",
                               "null"
                             ],
+                            "deprecated": true,
+                            "description": "Always null for compatibility with v1 clients.",
                             "examples": [
-                              "2024-01-15T10:30:00.000000Z"
+                              null
                             ]
                           },
                           "aliases": {
@@ -50990,8 +51207,10 @@
                               "integer",
                               "null"
                             ],
+                            "deprecated": true,
+                            "description": "Always null for compatibility with v1 clients.",
                             "examples": [
-                              12
+                              null
                             ]
                           },
                           "last_edited_at": {
@@ -51521,8 +51740,10 @@
                               "string",
                               "null"
                             ],
+                            "deprecated": true,
+                            "description": "Always null for compatibility with v1 clients.",
                             "examples": [
-                              "Bitten by a radioactive spider."
+                              null
                             ]
                           },
                           "alter_ego": {
@@ -51668,8 +51889,10 @@
                               "string",
                               "null"
                             ],
+                            "deprecated": true,
+                            "description": "Always null for compatibility with v1 clients.",
                             "examples": [
-                              "2024-01-15T10:30:00.000000Z"
+                              null
                             ]
                           },
                           "last_edited_by": {
@@ -51677,8 +51900,10 @@
                               "integer",
                               "null"
                             ],
+                            "deprecated": true,
+                            "description": "Always null for compatibility with v1 clients.",
                             "examples": [
-                              12
+                              null
                             ]
                           },
                           "last_edited_at": {
@@ -52952,7 +53177,7 @@
                         },
                         "market_enabled": {
                           "type": "boolean",
-                          "description": "Whether the variant's issue has market data. When false, `values` is null and `prices_by_grade` is empty.",
+                          "description": "Whether the variant's issue has market data. When false, its sale figures are null and its prices by grade are empty.",
                           "examples": [
                             true
                           ]
@@ -55104,7 +55329,7 @@
       "patch": {
         "operationId": "updatePullListItem",
         "summary": "Update a pull list entry.",
-        "description": "Changes one series on the authenticated user's pull list: its status, notes, places, or the standing cover choice. The standing choice applies to every issue of the series the user hasn't chosen covers of (see `setPullListIssueCovers`), covers added to the catalog later included: `standard` the main cover; `standard_and_regular` the main cover and every regular cover; `regular` every regular cover without the main one, or the main cover when an issue has none. Ratio and exclusive covers are only ever chosen per issue. Send at least one field.",
+        "description": "Changes one series on the authenticated user's pull list: its status, notes, places, or the standing cover choice. The standing choice applies to every issue of the series the user hasn't chosen covers of (see `setPullListIssueCovers`), covers added to the catalog later included: `standard` the main cover; `standard_and_regular` the main cover and every regular cover; `regular` every regular cover without the main one, or the main cover when an issue has none; `per_issue` nothing until the user picks the issue's covers, or the main cover when an issue has no variants. Ratio and exclusive covers are only ever chosen per issue. Send at least one field.",
         "tags": [
           "User"
         ],
@@ -55162,6 +55387,7 @@
                       "standard",
                       "standard_and_regular",
                       "regular",
+                      "per_issue",
                       null
                     ],
                     "description": "The standing cover choice; null is `standard`.",
@@ -55246,6 +55472,7 @@
                       "enum": [
                         "standard_and_regular",
                         "regular",
+                        "per_issue",
                         null
                       ],
                       "description": "The standing cover choice; null is `standard`."
@@ -55524,7 +55751,7 @@
                       "string",
                       "null"
                     ],
-                    "description": "Physical format of the copy. One of: `standard`, `trade_paperback`, `hardcover`, `omnibus`, `deluxe_edition`, `annual`, `graphic_novel`, `digital`, `treasury`, `magazine`, `prestige`, `digest`, `other`.",
+                    "description": "Physical format of the copy. One of: `standard`, `trade_paperback`, `hardcover`, `omnibus`, `deluxe_edition`, `annual`, `graphic_novel`, `digital`, `treasury`, `magazine`, `prestige`, `digest`, `other`. A copy added without one is saved as `digital` when its issue is sold only digitally or its cover is a digital edition.",
                     "examples": [
                       "standard"
                     ]
@@ -55670,7 +55897,7 @@
                       "string",
                       "null"
                     ],
-                    "description": "Variant classification (standard, cover_variant, retailer_exclusive, incentive_variant, ratio_variant, virgin_variant, etc.). One of: `standard`, `cover_variant`, `retailer_exclusive`, `convention_exclusive`, `incentive_variant`, `ratio_variant`, `foil_variant`, `sketch_variant`, `virgin_variant`, `blank_variant`, `artist_variant`, `hologram_variant`, `glow_in_dark_variant`, `facsimile`, `reprint`, `other`.",
+                    "description": "Variant classification (standard, cover_variant, retailer_exclusive, incentive_variant, ratio_variant, virgin_variant, etc.). One of: `standard`, `cover_variant`, `retailer_exclusive`, `convention_exclusive`, `incentive_variant`, `ratio_variant`, `foil_variant`, `sketch_variant`, `virgin_variant`, `blank_variant`, `artist_variant`, `hologram_variant`, `glow_in_dark_variant`, `facsimile`, `reprint`, `digital`, `other`.",
                     "examples": [
                       "cover_variant"
                     ]
@@ -56610,6 +56837,10 @@
                             "is_reprint": {
                               "type": "boolean"
                             },
+                            "is_digital": {
+                              "type": "boolean",
+                              "description": "Sold only digitally, with no print edition. The digital edition of a book that also has a print one is a variant with the `variant_type` `digital`."
+                            },
                             "content_rating_label": {
                               "type": [
                                 "string",
@@ -56810,6 +57041,7 @@
                             "cover_url",
                             "images",
                             "is_reprint",
+                            "is_digital",
                             "content_rating_label",
                             "min_age",
                             "is_nsfw",
@@ -57195,7 +57427,7 @@
       "patch": {
         "operationId": "updateCollectionItem",
         "summary": "Update collection item.",
-        "description": "Updates one of the user's copies of the issue: the copy `collection_item_id` names (query or body), else the oldest copy (of the query's `variant_id` cover when one is sent). Only the fields sent change; `tags` replaces the copy's tags. `is_read`, `read_at` and `read_undated` set the issue's read status too: `is_read` with no `read_at` marks it read with no date (an existing read keeps its date).",
+        "description": "Updates one of the user's copies of the issue: the copy `collection_item_id` names (query or body), else the oldest print copy (of the query's `variant_id` cover when one is sent), else the oldest digital one. Only the fields sent change; `tags` replaces the copy's tags. `is_read`, `read_at` and `read_undated` set the issue's read status too: `is_read` with no `read_at` marks it read with no date (an existing read keeps its date).",
         "tags": [
           "User"
         ],
@@ -57292,7 +57524,7 @@
                       "string",
                       "null"
                     ],
-                    "description": "Physical format of the copy. One of: `standard`, `trade_paperback`, `hardcover`, `omnibus`, `deluxe_edition`, `annual`, `graphic_novel`, `digital`, `treasury`, `magazine`, `prestige`, `digest`, `other`.",
+                    "description": "Physical format of the copy. One of: `standard`, `trade_paperback`, `hardcover`, `omnibus`, `deluxe_edition`, `annual`, `graphic_novel`, `digital`, `treasury`, `magazine`, `prestige`, `digest`, `other`. A copy added without one is saved as `digital` when its issue is sold only digitally or its cover is a digital edition.",
                     "examples": [
                       "standard"
                     ]
@@ -57438,7 +57670,7 @@
                       "string",
                       "null"
                     ],
-                    "description": "Variant classification (standard, cover_variant, retailer_exclusive, incentive_variant, ratio_variant, virgin_variant, etc.). One of: `standard`, `cover_variant`, `retailer_exclusive`, `convention_exclusive`, `incentive_variant`, `ratio_variant`, `foil_variant`, `sketch_variant`, `virgin_variant`, `blank_variant`, `artist_variant`, `hologram_variant`, `glow_in_dark_variant`, `facsimile`, `reprint`, `other`.",
+                    "description": "Variant classification (standard, cover_variant, retailer_exclusive, incentive_variant, ratio_variant, virgin_variant, etc.). One of: `standard`, `cover_variant`, `retailer_exclusive`, `convention_exclusive`, `incentive_variant`, `ratio_variant`, `foil_variant`, `sketch_variant`, `virgin_variant`, `blank_variant`, `artist_variant`, `hologram_variant`, `glow_in_dark_variant`, `facsimile`, `reprint`, `digital`, `other`.",
                     "examples": [
                       "cover_variant"
                     ]
@@ -58402,6 +58634,10 @@
                             "is_reprint": {
                               "type": "boolean"
                             },
+                            "is_digital": {
+                              "type": "boolean",
+                              "description": "Sold only digitally, with no print edition. The digital edition of a book that also has a print one is a variant with the `variant_type` `digital`."
+                            },
                             "content_rating_label": {
                               "type": [
                                 "string",
@@ -58602,6 +58838,7 @@
                             "cover_url",
                             "images",
                             "is_reprint",
+                            "is_digital",
                             "content_rating_label",
                             "min_age",
                             "is_nsfw",
@@ -58868,7 +59105,7 @@
       "delete": {
         "operationId": "removeIssueFromCollection",
         "summary": "Remove issue from collection.",
-        "description": "Removes one of the user's copies of the issue: the copy `collection_item_id` names, else the oldest copy (of `variant_id`'s cover when one is sent). Each may come in the query or the body.",
+        "description": "Removes one of the user's copies of the issue: the copy `collection_item_id` names, else the oldest print copy (of `variant_id`'s cover when one is sent). A digital copy is removed only by its `collection_item_id`: with no print copy and no id the answer is the 404. Each may come in the query or the body.",
         "tags": [
           "User"
         ],
@@ -59976,6 +60213,10 @@
                             "is_reprint": {
                               "type": "boolean"
                             },
+                            "is_digital": {
+                              "type": "boolean",
+                              "description": "Sold only digitally, with no print edition. The digital edition of a book that also has a print one is a variant with the `variant_type` `digital`."
+                            },
                             "content_rating_label": {
                               "type": [
                                 "string",
@@ -60176,6 +60417,7 @@
                             "cover_url",
                             "images",
                             "is_reprint",
+                            "is_digital",
                             "content_rating_label",
                             "min_age",
                             "is_nsfw",
@@ -61259,6 +61501,10 @@
                             "is_reprint": {
                               "type": "boolean"
                             },
+                            "is_digital": {
+                              "type": "boolean",
+                              "description": "Sold only digitally, with no print edition. The digital edition of a book that also has a print one is a variant with the `variant_type` `digital`."
+                            },
                             "content_rating_label": {
                               "type": [
                                 "string",
@@ -61459,6 +61705,7 @@
                             "cover_url",
                             "images",
                             "is_reprint",
+                            "is_digital",
                             "content_rating_label",
                             "min_age",
                             "is_nsfw",
@@ -63357,6 +63604,13 @@
                                           "null"
                                         ]
                                       },
+                                      "is_digital": {
+                                        "type": "boolean",
+                                        "description": "Sold only digitally, with no print edition.",
+                                        "examples": [
+                                          false
+                                        ]
+                                      },
                                       "publisher": {
                                         "type": [
                                           "string",
@@ -63423,6 +63677,7 @@
                                       "foc_date",
                                       "image_url",
                                       "is_nsfw",
+                                      "is_digital",
                                       "publisher",
                                       "series"
                                     ],
@@ -64435,6 +64690,13 @@
                                           "null"
                                         ]
                                       },
+                                      "is_digital": {
+                                        "type": "boolean",
+                                        "description": "Sold only digitally, with no print edition.",
+                                        "examples": [
+                                          false
+                                        ]
+                                      },
                                       "publisher": {
                                         "type": [
                                           "string",
@@ -64501,6 +64763,7 @@
                                       "foc_date",
                                       "image_url",
                                       "is_nsfw",
+                                      "is_digital",
                                       "publisher",
                                       "series"
                                     ],
@@ -65542,6 +65805,13 @@
                                           "null"
                                         ]
                                       },
+                                      "is_digital": {
+                                        "type": "boolean",
+                                        "description": "Sold only digitally, with no print edition.",
+                                        "examples": [
+                                          false
+                                        ]
+                                      },
                                       "publisher": {
                                         "type": [
                                           "string",
@@ -65608,6 +65878,7 @@
                                       "foc_date",
                                       "image_url",
                                       "is_nsfw",
+                                      "is_digital",
                                       "publisher",
                                       "series"
                                     ],
@@ -66430,6 +66701,13 @@
                                     "null"
                                   ]
                                 },
+                                "is_digital": {
+                                  "type": "boolean",
+                                  "description": "Sold only digitally, with no print edition.",
+                                  "examples": [
+                                    false
+                                  ]
+                                },
                                 "publisher": {
                                   "type": [
                                     "string",
@@ -66496,6 +66774,7 @@
                                 "foc_date",
                                 "image_url",
                                 "is_nsfw",
+                                "is_digital",
                                 "publisher",
                                 "series"
                               ],
@@ -67047,6 +67326,13 @@
                                     "null"
                                   ]
                                 },
+                                "is_digital": {
+                                  "type": "boolean",
+                                  "description": "Sold only digitally, with no print edition.",
+                                  "examples": [
+                                    false
+                                  ]
+                                },
                                 "publisher": {
                                   "type": [
                                     "string",
@@ -67113,6 +67399,7 @@
                                 "foc_date",
                                 "image_url",
                                 "is_nsfw",
+                                "is_digital",
                                 "publisher",
                                 "series"
                               ],
@@ -67922,6 +68209,13 @@
                                       "null"
                                     ]
                                   },
+                                  "is_digital": {
+                                    "type": "boolean",
+                                    "description": "Sold only digitally, with no print edition.",
+                                    "examples": [
+                                      false
+                                    ]
+                                  },
                                   "publisher": {
                                     "type": [
                                       "string",
@@ -67988,6 +68282,7 @@
                                   "foc_date",
                                   "image_url",
                                   "is_nsfw",
+                                  "is_digital",
                                   "publisher",
                                   "series"
                                 ],
@@ -69208,6 +69503,10 @@
                               "is_reprint": {
                                 "type": "boolean"
                               },
+                              "is_digital": {
+                                "type": "boolean",
+                                "description": "Sold only digitally, with no print edition. The digital edition of a book that also has a print one is a variant with the `variant_type` `digital`."
+                              },
                               "content_rating_label": {
                                 "type": [
                                   "string",
@@ -69430,6 +69729,7 @@
                               "cover_url",
                               "images",
                               "is_reprint",
+                              "is_digital",
                               "content_rating_label",
                               "min_age",
                               "is_nsfw",

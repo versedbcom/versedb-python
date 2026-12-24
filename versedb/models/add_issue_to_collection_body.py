@@ -27,7 +27,8 @@ class AddIssueToCollectionBody:
             999999.99.
         format_ (None | str | Unset): Physical format of the copy. One of: `standard`, `trade_paperback`, `hardcover`,
             `omnibus`, `deluxe_edition`, `annual`, `graphic_novel`, `digital`, `treasury`, `magazine`, `prestige`, `digest`,
-            `other`.
+            `other`. A copy added without one is saved as `digital` when its issue is sold only digitally or its cover is a
+            digital edition.
         purchase_source (None | str | Unset): Where the comic was purchased. One of: `comic_shop`, `online_retailer`,
             `auction`, `convention`, `private_seller`, `subscription`, `digital_platform`, `second_hand_store`,
             `inheritance`, `gift`, `trade`, `other`.
@@ -58,7 +59,7 @@ class AddIssueToCollectionBody:
             incentive_variant, ratio_variant, virgin_variant, etc.). One of: `standard`, `cover_variant`,
             `retailer_exclusive`, `convention_exclusive`, `incentive_variant`, `ratio_variant`, `foil_variant`,
             `sketch_variant`, `virgin_variant`, `blank_variant`, `artist_variant`, `hologram_variant`,
-            `glow_in_dark_variant`, `facsimile`, `reprint`, `other`.
+            `glow_in_dark_variant`, `facsimile`, `reprint`, `digital`, `other`.
         graded (bool | Unset): Whether the comic is professionally graded.
         grade_score (None | str | Unset): Numeric grade score (e.g. 9.8). Must not be greater than 10 characters.
         grading_company (None | str | Unset): Grading company (CGC, CBCS, PGX, other, self_graded). One of: `CGC`,

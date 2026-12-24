@@ -28,6 +28,7 @@ class ReorderItemsResponse200ItemsItemEntityType0:
         foc_date (None | str):
         image_url (None | str):
         is_nsfw (bool | None):
+        is_digital (bool): Sold only digitally, with no print edition.
         publisher (None | str):
         series (None | ReorderItemsResponse200ItemsItemEntityType0SeriesType0):
     """
@@ -40,6 +41,7 @@ class ReorderItemsResponse200ItemsItemEntityType0:
     foc_date: None | str
     image_url: None | str
     is_nsfw: bool | None
+    is_digital: bool
     publisher: None | str
     series: None | ReorderItemsResponse200ItemsItemEntityType0SeriesType0
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
@@ -72,6 +74,8 @@ class ReorderItemsResponse200ItemsItemEntityType0:
         is_nsfw: bool | None
         is_nsfw = self.is_nsfw
 
+        is_digital = self.is_digital
+
         publisher: None | str
         publisher = self.publisher
 
@@ -93,6 +97,7 @@ class ReorderItemsResponse200ItemsItemEntityType0:
                 "foc_date": foc_date,
                 "image_url": image_url,
                 "is_nsfw": is_nsfw,
+                "is_digital": is_digital,
                 "publisher": publisher,
                 "series": series,
             }
@@ -158,6 +163,8 @@ class ReorderItemsResponse200ItemsItemEntityType0:
 
         is_nsfw = _parse_is_nsfw(d.pop("is_nsfw"))
 
+        is_digital = d.pop("is_digital")
+
         def _parse_publisher(data: object) -> None | str:
             if data is None:
                 return data
@@ -189,6 +196,7 @@ class ReorderItemsResponse200ItemsItemEntityType0:
             foc_date=foc_date,
             image_url=image_url,
             is_nsfw=is_nsfw,
+            is_digital=is_digital,
             publisher=publisher,
             series=series,
         )

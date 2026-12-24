@@ -25,6 +25,7 @@ class LookupByUpcResponse409MatchesItem:
         issue_number (None | str):
         cover_url (None | str):
         is_nsfw (bool): The issue's own cover is flagged NSFW.
+        is_digital (bool): Sold only digitally, with no print edition.
         variant_name (None):
         suggested_variant_id (int | None):
         variants (list[LookupByUpcResponse409MatchesItemVariantsItem]):
@@ -39,6 +40,7 @@ class LookupByUpcResponse409MatchesItem:
     issue_number: None | str
     cover_url: None | str
     is_nsfw: bool
+    is_digital: bool
     variant_name: None
     suggested_variant_id: int | None
     variants: list[LookupByUpcResponse409MatchesItemVariantsItem]
@@ -63,6 +65,8 @@ class LookupByUpcResponse409MatchesItem:
         cover_url = self.cover_url
 
         is_nsfw = self.is_nsfw
+
+        is_digital = self.is_digital
 
         variant_name = self.variant_name
 
@@ -93,6 +97,7 @@ class LookupByUpcResponse409MatchesItem:
                 "issue_number": issue_number,
                 "cover_url": cover_url,
                 "is_nsfw": is_nsfw,
+                "is_digital": is_digital,
                 "variant_name": variant_name,
                 "suggested_variant_id": suggested_variant_id,
                 "variants": variants,
@@ -143,6 +148,8 @@ class LookupByUpcResponse409MatchesItem:
 
         is_nsfw = d.pop("is_nsfw")
 
+        is_digital = d.pop("is_digital")
+
         variant_name = d.pop("variant_name")
 
         def _parse_suggested_variant_id(data: object) -> int | None:
@@ -187,6 +194,7 @@ class LookupByUpcResponse409MatchesItem:
             issue_number=issue_number,
             cover_url=cover_url,
             is_nsfw=is_nsfw,
+            is_digital=is_digital,
             variant_name=variant_name,
             suggested_variant_id=suggested_variant_id,
             variants=variants,

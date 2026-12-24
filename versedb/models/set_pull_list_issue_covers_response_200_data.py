@@ -58,6 +58,8 @@ class SetPullListIssueCoversResponse200Data:
             choice.
         standing (SetPullListIssueCoversResponse200DataStanding): The series' standing cover choice
             (`updatePullListItem`'s `preferred_cover_type`).
+        pending (bool): The series is on `per_issue` and the user hasn't picked covers of this issue yet, so no option
+            is `selected`.
     """
 
     issue_id: int
@@ -74,6 +76,7 @@ class SetPullListIssueCoversResponse200Data:
     options: list[SetPullListIssueCoversResponse200DataOptionsItem]
     follows_series: bool
     standing: SetPullListIssueCoversResponse200DataStanding
+    pending: bool
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -111,6 +114,8 @@ class SetPullListIssueCoversResponse200Data:
 
         standing: str = self.standing
 
+        pending = self.pending
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
@@ -124,6 +129,7 @@ class SetPullListIssueCoversResponse200Data:
                 "options": options,
                 "follows_series": follows_series,
                 "standing": standing,
+                "pending": pending,
             }
         )
 
@@ -223,6 +229,8 @@ class SetPullListIssueCoversResponse200Data:
 
         standing = check_set_pull_list_issue_covers_response_200_data_standing(d.pop("standing"))
 
+        pending = d.pop("pending")
+
         set_pull_list_issue_covers_response_200_data = cls(
             issue_id=issue_id,
             series_id=series_id,
@@ -233,6 +241,7 @@ class SetPullListIssueCoversResponse200Data:
             options=options,
             follows_series=follows_series,
             standing=standing,
+            pending=pending,
         )
 
         set_pull_list_issue_covers_response_200_data.additional_properties = d

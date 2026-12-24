@@ -18,6 +18,7 @@ def _get_kwargs(
     page: int | Unset = UNSET,
     search: str | Unset = UNSET,
     format_: str | Unset = UNSET,
+    copy_type: str | Unset = UNSET,
     graded: bool | Unset = UNSET,
     is_signed: bool | Unset = UNSET,
     condition: str | Unset = UNSET,
@@ -43,6 +44,8 @@ def _get_kwargs(
     params["search"] = search
 
     params["format"] = format_
+
+    params["copy_type"] = copy_type
 
     params["graded"] = graded
 
@@ -130,6 +133,7 @@ def sync_detailed(
     page: int | Unset = UNSET,
     search: str | Unset = UNSET,
     format_: str | Unset = UNSET,
+    copy_type: str | Unset = UNSET,
     graded: bool | Unset = UNSET,
     is_signed: bool | Unset = UNSET,
     condition: str | Unset = UNSET,
@@ -162,6 +166,8 @@ def sync_detailed(
         page (int | Unset): Page number; meta.last_page says where the list ends.
         search (str | Unset): Filter by issue name, issue number, or series name.
         format_ (str | Unset): Filter by stored format.
+        copy_type (str | Unset): Filter to print or digital copies. One of: print, digital. A copy
+            with no stored format is print.
         graded (bool | Unset): Filter to graded (true) or raw (false) copies.
         is_signed (bool | Unset): Filter to signed (true) or unsigned (false) copies. PRO; ignored
             for other members.
@@ -196,6 +202,7 @@ def sync_detailed(
         page=page,
         search=search,
         format_=format_,
+        copy_type=copy_type,
         graded=graded,
         is_signed=is_signed,
         condition=condition,
@@ -226,6 +233,7 @@ def sync(
     page: int | Unset = UNSET,
     search: str | Unset = UNSET,
     format_: str | Unset = UNSET,
+    copy_type: str | Unset = UNSET,
     graded: bool | Unset = UNSET,
     is_signed: bool | Unset = UNSET,
     condition: str | Unset = UNSET,
@@ -258,6 +266,8 @@ def sync(
         page (int | Unset): Page number; meta.last_page says where the list ends.
         search (str | Unset): Filter by issue name, issue number, or series name.
         format_ (str | Unset): Filter by stored format.
+        copy_type (str | Unset): Filter to print or digital copies. One of: print, digital. A copy
+            with no stored format is print.
         graded (bool | Unset): Filter to graded (true) or raw (false) copies.
         is_signed (bool | Unset): Filter to signed (true) or unsigned (false) copies. PRO; ignored
             for other members.
@@ -293,6 +303,7 @@ def sync(
         page=page,
         search=search,
         format_=format_,
+        copy_type=copy_type,
         graded=graded,
         is_signed=is_signed,
         condition=condition,
@@ -317,6 +328,7 @@ async def asyncio_detailed(
     page: int | Unset = UNSET,
     search: str | Unset = UNSET,
     format_: str | Unset = UNSET,
+    copy_type: str | Unset = UNSET,
     graded: bool | Unset = UNSET,
     is_signed: bool | Unset = UNSET,
     condition: str | Unset = UNSET,
@@ -349,6 +361,8 @@ async def asyncio_detailed(
         page (int | Unset): Page number; meta.last_page says where the list ends.
         search (str | Unset): Filter by issue name, issue number, or series name.
         format_ (str | Unset): Filter by stored format.
+        copy_type (str | Unset): Filter to print or digital copies. One of: print, digital. A copy
+            with no stored format is print.
         graded (bool | Unset): Filter to graded (true) or raw (false) copies.
         is_signed (bool | Unset): Filter to signed (true) or unsigned (false) copies. PRO; ignored
             for other members.
@@ -383,6 +397,7 @@ async def asyncio_detailed(
         page=page,
         search=search,
         format_=format_,
+        copy_type=copy_type,
         graded=graded,
         is_signed=is_signed,
         condition=condition,
@@ -411,6 +426,7 @@ async def asyncio(
     page: int | Unset = UNSET,
     search: str | Unset = UNSET,
     format_: str | Unset = UNSET,
+    copy_type: str | Unset = UNSET,
     graded: bool | Unset = UNSET,
     is_signed: bool | Unset = UNSET,
     condition: str | Unset = UNSET,
@@ -443,6 +459,8 @@ async def asyncio(
         page (int | Unset): Page number; meta.last_page says where the list ends.
         search (str | Unset): Filter by issue name, issue number, or series name.
         format_ (str | Unset): Filter by stored format.
+        copy_type (str | Unset): Filter to print or digital copies. One of: print, digital. A copy
+            with no stored format is print.
         graded (bool | Unset): Filter to graded (true) or raw (false) copies.
         is_signed (bool | Unset): Filter to signed (true) or unsigned (false) copies. PRO; ignored
             for other members.
@@ -479,6 +497,7 @@ async def asyncio(
             page=page,
             search=search,
             format_=format_,
+            copy_type=copy_type,
             graded=graded,
             is_signed=is_signed,
             condition=condition,

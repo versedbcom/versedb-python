@@ -137,7 +137,8 @@ def sync_detailed(
     Args:
         q (str | Unset): Search by event name, city or venue, tolerating small typos for upcoming
             events. Results are ordered by relevance unless `sort` is set.
-        type_ (str | Unset): Filter by type (convention or store_event).
+        type_ (str | Unset): Filter by type (convention or store_event). Separate several with
+            commas (convention,store_event) to match any.
         upcoming (bool | Unset): Only show upcoming events.
         past (bool | Unset): Only show past events.
         is_online (bool | Unset): Filter online/in-person events.
@@ -146,7 +147,8 @@ def sync_detailed(
         region (str | Unset): Filter by region, matched exactly against the stored value. Use the
             values from /events/regions.
         weekend (bool | Unset): Only events running this Friday to Sunday.
-        month (str | Unset): Only events starting in this month, as YYYY-MM.
+        month (str | Unset): Only events starting in this month, as YYYY-MM. Separate several with
+            commas (2026-07,2026-08) to match any.
         sort (str | Unset): One of date_asc, date_desc, name_asc, name_desc. Defaults to date_desc
             with `past`, date_asc otherwise; a `q` search without `sort` keeps relevance order.
         limit (int | Unset): Number of results per page (max 50).
@@ -212,7 +214,8 @@ def sync(
     Args:
         q (str | Unset): Search by event name, city or venue, tolerating small typos for upcoming
             events. Results are ordered by relevance unless `sort` is set.
-        type_ (str | Unset): Filter by type (convention or store_event).
+        type_ (str | Unset): Filter by type (convention or store_event). Separate several with
+            commas (convention,store_event) to match any.
         upcoming (bool | Unset): Only show upcoming events.
         past (bool | Unset): Only show past events.
         is_online (bool | Unset): Filter online/in-person events.
@@ -221,7 +224,8 @@ def sync(
         region (str | Unset): Filter by region, matched exactly against the stored value. Use the
             values from /events/regions.
         weekend (bool | Unset): Only events running this Friday to Sunday.
-        month (str | Unset): Only events starting in this month, as YYYY-MM.
+        month (str | Unset): Only events starting in this month, as YYYY-MM. Separate several with
+            commas (2026-07,2026-08) to match any.
         sort (str | Unset): One of date_asc, date_desc, name_asc, name_desc. Defaults to date_desc
             with `past`, date_asc otherwise; a `q` search without `sort` keeps relevance order.
         limit (int | Unset): Number of results per page (max 50).
@@ -282,7 +286,8 @@ async def asyncio_detailed(
     Args:
         q (str | Unset): Search by event name, city or venue, tolerating small typos for upcoming
             events. Results are ordered by relevance unless `sort` is set.
-        type_ (str | Unset): Filter by type (convention or store_event).
+        type_ (str | Unset): Filter by type (convention or store_event). Separate several with
+            commas (convention,store_event) to match any.
         upcoming (bool | Unset): Only show upcoming events.
         past (bool | Unset): Only show past events.
         is_online (bool | Unset): Filter online/in-person events.
@@ -291,7 +296,8 @@ async def asyncio_detailed(
         region (str | Unset): Filter by region, matched exactly against the stored value. Use the
             values from /events/regions.
         weekend (bool | Unset): Only events running this Friday to Sunday.
-        month (str | Unset): Only events starting in this month, as YYYY-MM.
+        month (str | Unset): Only events starting in this month, as YYYY-MM. Separate several with
+            commas (2026-07,2026-08) to match any.
         sort (str | Unset): One of date_asc, date_desc, name_asc, name_desc. Defaults to date_desc
             with `past`, date_asc otherwise; a `q` search without `sort` keeps relevance order.
         limit (int | Unset): Number of results per page (max 50).
@@ -355,7 +361,8 @@ async def asyncio(
     Args:
         q (str | Unset): Search by event name, city or venue, tolerating small typos for upcoming
             events. Results are ordered by relevance unless `sort` is set.
-        type_ (str | Unset): Filter by type (convention or store_event).
+        type_ (str | Unset): Filter by type (convention or store_event). Separate several with
+            commas (convention,store_event) to match any.
         upcoming (bool | Unset): Only show upcoming events.
         past (bool | Unset): Only show past events.
         is_online (bool | Unset): Filter online/in-person events.
@@ -364,7 +371,8 @@ async def asyncio(
         region (str | Unset): Filter by region, matched exactly against the stored value. Use the
             values from /events/regions.
         weekend (bool | Unset): Only events running this Friday to Sunday.
-        month (str | Unset): Only events starting in this month, as YYYY-MM.
+        month (str | Unset): Only events starting in this month, as YYYY-MM. Separate several with
+            commas (2026-07,2026-08) to match any.
         sort (str | Unset): One of date_asc, date_desc, name_asc, name_desc. Defaults to date_desc
             with `past`, date_asc otherwise; a `q` search without `sort` keeps relevance order.
         limit (int | Unset): Number of results per page (max 50).

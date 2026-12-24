@@ -16,7 +16,7 @@ class GetKeyIssueReasonsResponse200DataItem:
         id (int):
         name (None | str):
         category (None | str): appearance, story, creator, market or media.
-        description (None | str):
+        description (None | str): Always null for compatibility with v1 clients.
         notes (None | str):
     """
 

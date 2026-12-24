@@ -36,7 +36,7 @@ class GetIssueCharactersResponse200DataItem:
         name (str):
         slug (str):
         real_name (None | str):
-        description (None | str):
+        description (None | str): Always null for compatibility with v1 clients.
         alter_ego (bool | float | GetIssueCharactersResponse200DataItemAlterEgoType4 | list[Any] | None | str): Other
             identities, as stored: a list of strings in production.
         birthday (None | str):
@@ -51,8 +51,8 @@ class GetIssueCharactersResponse200DataItem:
         gender (None | str):
         created_at (None | str):
         updated_at (None | str):
-        deleted_at (None | str):
-        last_edited_by (int | None):
+        deleted_at (None | str): Always null for compatibility with v1 clients.
+        last_edited_by (int | None): Always null for compatibility with v1 clients.
         last_edited_at (None | str):
         public_lists_count (int):
         debut_date (None | str):
