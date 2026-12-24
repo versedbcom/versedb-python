@@ -29,8 +29,8 @@ class GetVariantMarketDataResponse200Data:
     Attributes:
         issue_id (int):
         variant_id (int):
-        market_enabled (bool): Whether the variant's issue has market data. When false, `values` is null and
-            `prices_by_grade` is empty.
+        market_enabled (bool): Whether the variant's issue has market data. When false, its sale figures are null and
+            its prices by grade are empty.
         currency (GetVariantMarketDataResponse200DataCurrency): The currency every computed amount is in.
         values (GetVariantMarketDataResponse200DataValuesType0 | None): The variant's sale figures; null when it has no
             sales.

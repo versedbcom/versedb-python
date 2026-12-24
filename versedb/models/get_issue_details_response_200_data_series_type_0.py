@@ -30,6 +30,7 @@ class GetIssueDetailsResponse200DataSeriesType0:
     Attributes:
         id (int):
         name (None | str):
+        display_name (str):
         slug (None | str):
         start_year (int | None):
         end_year (int | None):
@@ -53,6 +54,7 @@ class GetIssueDetailsResponse200DataSeriesType0:
 
     id: int
     name: None | str
+    display_name: str
     slug: None | str
     start_year: int | None
     end_year: int | None
@@ -83,6 +85,8 @@ class GetIssueDetailsResponse200DataSeriesType0:
 
         name: None | str
         name = self.name
+
+        display_name = self.display_name
 
         slug: None | str
         slug = self.slug
@@ -153,6 +157,7 @@ class GetIssueDetailsResponse200DataSeriesType0:
             {
                 "id": id,
                 "name": name,
+                "display_name": display_name,
                 "slug": slug,
                 "start_year": start_year,
                 "end_year": end_year,
@@ -201,6 +206,8 @@ class GetIssueDetailsResponse200DataSeriesType0:
             return cast(None | str, data)
 
         name = _parse_name(d.pop("name"))
+
+        display_name = d.pop("display_name")
 
         def _parse_slug(data: object) -> None | str:
             if data is None:
@@ -335,6 +342,7 @@ class GetIssueDetailsResponse200DataSeriesType0:
         get_issue_details_response_200_data_series_type_0 = cls(
             id=id,
             name=name,
+            display_name=display_name,
             slug=slug,
             start_year=start_year,
             end_year=end_year,

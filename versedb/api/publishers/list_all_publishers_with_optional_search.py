@@ -128,7 +128,8 @@ def sync_detailed(
     Args:
         q (str | Unset): Search by publisher name.
         medium (str | Unset): Filter by primary medium (comic, manga, manhwa, manhua,
-            bande_dessinee, magazine).
+            bande_dessinee, magazine). Separate several with commas (manga,manhwa) to match any of
+            them.
         sort (str | Unset): Sort field (name, founded_year, cached_titles_count,
             cached_series_count, cached_issues_count). Passing sort replaces the relevance ordering
             applied to q results.
@@ -187,7 +188,8 @@ def sync(
     Args:
         q (str | Unset): Search by publisher name.
         medium (str | Unset): Filter by primary medium (comic, manga, manhwa, manhua,
-            bande_dessinee, magazine).
+            bande_dessinee, magazine). Separate several with commas (manga,manhwa) to match any of
+            them.
         sort (str | Unset): Sort field (name, founded_year, cached_titles_count,
             cached_series_count, cached_issues_count). Passing sort replaces the relevance ordering
             applied to q results.
@@ -240,7 +242,8 @@ async def asyncio_detailed(
     Args:
         q (str | Unset): Search by publisher name.
         medium (str | Unset): Filter by primary medium (comic, manga, manhwa, manhua,
-            bande_dessinee, magazine).
+            bande_dessinee, magazine). Separate several with commas (manga,manhwa) to match any of
+            them.
         sort (str | Unset): Sort field (name, founded_year, cached_titles_count,
             cached_series_count, cached_issues_count). Passing sort replaces the relevance ordering
             applied to q results.
@@ -297,7 +300,8 @@ async def asyncio(
     Args:
         q (str | Unset): Search by publisher name.
         medium (str | Unset): Filter by primary medium (comic, manga, manhwa, manhua,
-            bande_dessinee, magazine).
+            bande_dessinee, magazine). Separate several with commas (manga,manhwa) to match any of
+            them.
         sort (str | Unset): Sort field (name, founded_year, cached_titles_count,
             cached_series_count, cached_issues_count). Passing sort replaces the relevance ordering
             applied to q results.

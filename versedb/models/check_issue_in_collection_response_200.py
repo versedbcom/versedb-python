@@ -18,16 +18,20 @@ T = TypeVar("T", bound="CheckIssueInCollectionResponse200")
 class CheckIssueInCollectionResponse200:
     """
     Attributes:
-        in_collection (bool):
+        in_collection (bool): Whether the user holds a print copy. A copy with no format is print.
+        in_digital_collection (bool): Whether the user holds a digital copy.
         is_unreleased (bool): The issue is more than a day from its release, so it cannot be added yet.
-        copies_count (int):
+        copies_count (int): The number of print copies.
+        digital_copies_count (int): The number of digital copies.
         copies (list[CheckIssueInCollectionResponse200CopiesItem]):
         data (CheckIssueInCollectionResponse200DataType0 | None): The first copy, or null when there is none.
     """
 
     in_collection: bool
+    in_digital_collection: bool
     is_unreleased: bool
     copies_count: int
+    digital_copies_count: int
     copies: list[CheckIssueInCollectionResponse200CopiesItem]
     data: CheckIssueInCollectionResponse200DataType0 | None
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
@@ -39,9 +43,13 @@ class CheckIssueInCollectionResponse200:
 
         in_collection = self.in_collection
 
+        in_digital_collection = self.in_digital_collection
+
         is_unreleased = self.is_unreleased
 
         copies_count = self.copies_count
+
+        digital_copies_count = self.digital_copies_count
 
         copies = []
         for copies_item_data in self.copies:
@@ -59,8 +67,10 @@ class CheckIssueInCollectionResponse200:
         field_dict.update(
             {
                 "in_collection": in_collection,
+                "in_digital_collection": in_digital_collection,
                 "is_unreleased": is_unreleased,
                 "copies_count": copies_count,
+                "digital_copies_count": digital_copies_count,
                 "copies": copies,
                 "data": data,
             }
@@ -80,9 +90,13 @@ class CheckIssueInCollectionResponse200:
         d = dict(src_dict)
         in_collection = d.pop("in_collection")
 
+        in_digital_collection = d.pop("in_digital_collection")
+
         is_unreleased = d.pop("is_unreleased")
 
         copies_count = d.pop("copies_count")
+
+        digital_copies_count = d.pop("digital_copies_count")
 
         copies = []
         _copies = d.pop("copies")
@@ -108,8 +122,10 @@ class CheckIssueInCollectionResponse200:
 
         check_issue_in_collection_response_200 = cls(
             in_collection=in_collection,
+            in_digital_collection=in_digital_collection,
             is_unreleased=is_unreleased,
             copies_count=copies_count,
+            digital_copies_count=digital_copies_count,
             copies=copies,
             data=data,
         )

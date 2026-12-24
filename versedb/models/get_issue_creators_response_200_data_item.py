@@ -32,7 +32,7 @@ class GetIssueCreatorsResponse200DataItem:
         slug (str):
         role_id (int | None):
         profile_photo_path (None | str):
-        biography (None | str):
+        biography (None | str): Always null for compatibility with v1 clients.
         gender (None | str):
         birth (None | str):
         death (None | str):
@@ -41,12 +41,12 @@ class GetIssueCreatorsResponse200DataItem:
         links (GetIssueCreatorsResponse200DataItemLinksType0 | None):
         created_at (None | str):
         updated_at (None | str):
-        deleted_at (None | str):
+        deleted_at (None | str): Always null for compatibility with v1 clients.
         aliases (list[str] | None):
         cached_issues_count (int):
         cached_series_count (int):
         cached_titles_count (int):
-        last_edited_by (int | None):
+        last_edited_by (int | None): Always null for compatibility with v1 clients.
         last_edited_at (None | str):
         public_lists_count (int):
         original_locale (None | str):

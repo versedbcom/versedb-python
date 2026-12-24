@@ -37,6 +37,8 @@ class GetIssuesForASpecificTeamResponse200DataItem:
         cover_url (None | str):
         images (GetIssuesForASpecificTeamResponse200DataItemImagesType0 | None):
         is_reprint (bool):
+        is_digital (bool): Sold only digitally, with no print edition. The digital edition of a book that also has a
+            print one is a variant with the `variant_type` `digital`.
         content_rating_label (None | str):
         min_age (int | None):
         is_nsfw (bool):
@@ -61,6 +63,7 @@ class GetIssuesForASpecificTeamResponse200DataItem:
     cover_url: None | str
     images: GetIssuesForASpecificTeamResponse200DataItemImagesType0 | None
     is_reprint: bool
+    is_digital: bool
     content_rating_label: None | str
     min_age: int | None
     is_nsfw: bool
@@ -117,6 +120,8 @@ class GetIssuesForASpecificTeamResponse200DataItem:
 
         is_reprint = self.is_reprint
 
+        is_digital = self.is_digital
+
         content_rating_label: None | str
         content_rating_label = self.content_rating_label
 
@@ -161,6 +166,7 @@ class GetIssuesForASpecificTeamResponse200DataItem:
                 "cover_url": cover_url,
                 "images": images,
                 "is_reprint": is_reprint,
+                "is_digital": is_digital,
                 "content_rating_label": content_rating_label,
                 "min_age": min_age,
                 "is_nsfw": is_nsfw,
@@ -266,6 +272,8 @@ class GetIssuesForASpecificTeamResponse200DataItem:
 
         is_reprint = d.pop("is_reprint")
 
+        is_digital = d.pop("is_digital")
+
         def _parse_content_rating_label(data: object) -> None | str:
             if data is None:
                 return data
@@ -332,6 +340,7 @@ class GetIssuesForASpecificTeamResponse200DataItem:
             cover_url=cover_url,
             images=images,
             is_reprint=is_reprint,
+            is_digital=is_digital,
             content_rating_label=content_rating_label,
             min_age=min_age,
             is_nsfw=is_nsfw,

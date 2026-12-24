@@ -193,10 +193,10 @@ def sync_detailed(
     """Update collection item.
 
      Updates one of the user's copies of the issue: the copy `collection_item_id` names (query or body),
-    else the oldest copy (of the query's `variant_id` cover when one is sent). Only the fields sent
-    change; `tags` replaces the copy's tags. `is_read`, `read_at` and `read_undated` set the issue's
-    read status too: `is_read` with no `read_at` marks it read with no date (an existing read keeps its
-    date).
+    else the oldest print copy (of the query's `variant_id` cover when one is sent), else the oldest
+    digital one. Only the fields sent change; `tags` replaces the copy's tags. `is_read`, `read_at` and
+    `read_undated` set the issue's read status too: `is_read` with no `read_at` marks it read with no
+    date (an existing read keeps its date).
 
     Args:
         issue_id (int): The issue ID.
@@ -248,10 +248,10 @@ def sync(
     """Update collection item.
 
      Updates one of the user's copies of the issue: the copy `collection_item_id` names (query or body),
-    else the oldest copy (of the query's `variant_id` cover when one is sent). Only the fields sent
-    change; `tags` replaces the copy's tags. `is_read`, `read_at` and `read_undated` set the issue's
-    read status too: `is_read` with no `read_at` marks it read with no date (an existing read keeps its
-    date).
+    else the oldest print copy (of the query's `variant_id` cover when one is sent), else the oldest
+    digital one. Only the fields sent change; `tags` replaces the copy's tags. `is_read`, `read_at` and
+    `read_undated` set the issue's read status too: `is_read` with no `read_at` marks it read with no
+    date (an existing read keeps its date).
 
     Args:
         issue_id (int): The issue ID.
@@ -297,10 +297,10 @@ async def asyncio_detailed(
     """Update collection item.
 
      Updates one of the user's copies of the issue: the copy `collection_item_id` names (query or body),
-    else the oldest copy (of the query's `variant_id` cover when one is sent). Only the fields sent
-    change; `tags` replaces the copy's tags. `is_read`, `read_at` and `read_undated` set the issue's
-    read status too: `is_read` with no `read_at` marks it read with no date (an existing read keeps its
-    date).
+    else the oldest print copy (of the query's `variant_id` cover when one is sent), else the oldest
+    digital one. Only the fields sent change; `tags` replaces the copy's tags. `is_read`, `read_at` and
+    `read_undated` set the issue's read status too: `is_read` with no `read_at` marks it read with no
+    date (an existing read keeps its date).
 
     Args:
         issue_id (int): The issue ID.
@@ -350,10 +350,10 @@ async def asyncio(
     """Update collection item.
 
      Updates one of the user's copies of the issue: the copy `collection_item_id` names (query or body),
-    else the oldest copy (of the query's `variant_id` cover when one is sent). Only the fields sent
-    change; `tags` replaces the copy's tags. `is_read`, `read_at` and `read_undated` set the issue's
-    read status too: `is_read` with no `read_at` marks it read with no date (an existing read keeps its
-    date).
+    else the oldest print copy (of the query's `variant_id` cover when one is sent), else the oldest
+    digital one. Only the fields sent change; `tags` replaces the copy's tags. `is_read`, `read_at` and
+    `read_undated` set the issue's read status too: `is_read` with no `read_at` marks it read with no
+    date (an existing read keeps its date).
 
     Args:
         issue_id (int): The issue ID.
