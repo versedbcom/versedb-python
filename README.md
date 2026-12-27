@@ -46,7 +46,7 @@ Error responses the API documents (401, 404, 422, 429 and so on) come back as ty
 models such as `UnauthorizedError`. Pass `raise_on_unexpected_status=True` to the
 client to raise `versedb.errors.UnexpectedStatus` on anything undocumented.
 
-The full endpoint reference lives at [versedb.com/api/docs](https://versedb.com/api/docs).
+The full endpoint reference lives at [developers.versedb.com/docs/api](https://developers.versedb.com/docs/api).
 
 ## Development
 

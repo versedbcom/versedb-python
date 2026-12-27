@@ -20,7 +20,7 @@ classifiers = [
 
 [project.urls]
 Homepage = "https://versedb.com"
-Documentation = "https://versedb.com/api/docs"
+Documentation = "https://developers.versedb.com/docs/api"
 Repository = "https://github.com/versedbcom/versedb-python"
 
 [dependency-groups]
