@@ -1,6 +1,7 @@
 """Contains all the data models used in inputs/outputs"""
 
 from .add_issue_to_collection_body import AddIssueToCollectionBody
+from .add_issue_to_collection_body_custom_fields_item import AddIssueToCollectionBodyCustomFieldsItem
 from .add_issue_to_collection_response_201 import AddIssueToCollectionResponse201
 from .add_issue_to_collection_response_201_data import AddIssueToCollectionResponse201Data
 from .add_issue_to_collection_response_201_data_collectable_type_0 import (
@@ -20,6 +21,9 @@ from .add_issue_to_collection_response_201_data_collectable_type_0_series_type_0
 )
 from .add_issue_to_collection_response_201_data_comic_shop import AddIssueToCollectionResponse201DataComicShop
 from .add_issue_to_collection_response_201_data_cover_kind import AddIssueToCollectionResponse201DataCoverKind
+from .add_issue_to_collection_response_201_data_custom_fields_item import (
+    AddIssueToCollectionResponse201DataCustomFieldsItem,
+)
 from .add_issue_to_collection_response_201_data_loan_type_0 import AddIssueToCollectionResponse201DataLoanType0
 from .add_issue_to_collection_response_201_data_variant_type_0 import AddIssueToCollectionResponse201DataVariantType0
 from .add_issue_to_collection_response_201_follow_up import AddIssueToCollectionResponse201FollowUp
@@ -120,6 +124,9 @@ from .check_issue_in_collection_response_200_data_type_0_collectable_type_0_seri
 )
 from .check_issue_in_collection_response_200_data_type_0_cover_kind import (
     CheckIssueInCollectionResponse200DataType0CoverKind,
+)
+from .check_issue_in_collection_response_200_data_type_0_custom_fields_item import (
+    CheckIssueInCollectionResponse200DataType0CustomFieldsItem,
 )
 from .check_issue_in_collection_response_200_data_type_0_loan_type_0 import (
     CheckIssueInCollectionResponse200DataType0LoanType0,
@@ -1047,6 +1054,7 @@ from .lend_a_copy_out_response_200_data_collectable_type_0_series_type_0_images_
 )
 from .lend_a_copy_out_response_200_data_comic_shop import LendACopyOutResponse200DataComicShop
 from .lend_a_copy_out_response_200_data_cover_kind import LendACopyOutResponse200DataCoverKind
+from .lend_a_copy_out_response_200_data_custom_fields_item import LendACopyOutResponse200DataCustomFieldsItem
 from .lend_a_copy_out_response_200_data_loan_type_0 import LendACopyOutResponse200DataLoanType0
 from .lend_a_copy_out_response_200_data_variant_type_0 import LendACopyOutResponse200DataVariantType0
 from .lend_a_copy_out_response_403 import LendACopyOutResponse403
@@ -1181,6 +1189,12 @@ from .list_characters_response_200_links import ListCharactersResponse200Links
 from .list_characters_response_200_meta import ListCharactersResponse200Meta
 from .list_characters_response_200_meta_links_item import ListCharactersResponse200MetaLinksItem
 from .list_characters_response_403 import ListCharactersResponse403
+from .list_collection_fields_response_200 import ListCollectionFieldsResponse200
+from .list_collection_fields_response_200_data_item import ListCollectionFieldsResponse200DataItem
+from .list_collection_fields_response_200_data_item_choices_type_0_item import (
+    ListCollectionFieldsResponse200DataItemChoicesType0Item,
+)
+from .list_collection_fields_response_403 import ListCollectionFieldsResponse403
 from .list_collection_response_200 import ListCollectionResponse200
 from .list_collection_response_200_data_item import ListCollectionResponse200DataItem
 from .list_collection_response_200_data_item_collectable_type_0 import ListCollectionResponse200DataItemCollectableType0
@@ -1204,6 +1218,7 @@ from .list_collection_response_200_data_item_collectable_type_0_series_type_0_im
 )
 from .list_collection_response_200_data_item_comic_shop import ListCollectionResponse200DataItemComicShop
 from .list_collection_response_200_data_item_cover_kind import ListCollectionResponse200DataItemCoverKind
+from .list_collection_response_200_data_item_custom_fields_item import ListCollectionResponse200DataItemCustomFieldsItem
 from .list_collection_response_200_data_item_loan_type_0 import ListCollectionResponse200DataItemLoanType0
 from .list_collection_response_200_data_item_variant_type_0 import ListCollectionResponse200DataItemVariantType0
 from .list_collection_response_200_links import ListCollectionResponse200Links
@@ -1635,6 +1650,9 @@ from .mark_the_copys_open_loan_returned_response_200_data_comic_shop import (
 from .mark_the_copys_open_loan_returned_response_200_data_cover_kind import (
     MarkTheCopysOpenLoanReturnedResponse200DataCoverKind,
 )
+from .mark_the_copys_open_loan_returned_response_200_data_custom_fields_item import (
+    MarkTheCopysOpenLoanReturnedResponse200DataCustomFieldsItem,
+)
 from .mark_the_copys_open_loan_returned_response_200_data_loan_type_0 import (
     MarkTheCopysOpenLoanReturnedResponse200DataLoanType0,
 )
@@ -1857,6 +1875,7 @@ from .upcoming_1_issues_response_403 import Upcoming1IssuesResponse403
 from .upcoming_1_issues_response_422 import Upcoming1IssuesResponse422
 from .upcoming_1_issues_response_422_errors import Upcoming1IssuesResponse422Errors
 from .update_collection_item_body import UpdateCollectionItemBody
+from .update_collection_item_body_custom_fields_item import UpdateCollectionItemBodyCustomFieldsItem
 from .update_collection_item_response_200 import UpdateCollectionItemResponse200
 from .update_collection_item_response_200_data import UpdateCollectionItemResponse200Data
 from .update_collection_item_response_200_data_collectable_type_0 import (
@@ -1876,6 +1895,9 @@ from .update_collection_item_response_200_data_collectable_type_0_series_type_0_
 )
 from .update_collection_item_response_200_data_comic_shop import UpdateCollectionItemResponse200DataComicShop
 from .update_collection_item_response_200_data_cover_kind import UpdateCollectionItemResponse200DataCoverKind
+from .update_collection_item_response_200_data_custom_fields_item import (
+    UpdateCollectionItemResponse200DataCustomFieldsItem,
+)
 from .update_collection_item_response_200_data_loan_type_0 import UpdateCollectionItemResponse200DataLoanType0
 from .update_collection_item_response_200_data_variant_type_0 import UpdateCollectionItemResponse200DataVariantType0
 from .update_collection_item_response_403 import UpdateCollectionItemResponse403
@@ -1994,6 +2016,7 @@ from .view_your_unfinished_comics_from_the_verse_db_reader_response_403 import (
 
 __all__ = (
     "AddIssueToCollectionBody",
+    "AddIssueToCollectionBodyCustomFieldsItem",
     "AddIssueToCollectionResponse201",
     "AddIssueToCollectionResponse201Data",
     "AddIssueToCollectionResponse201DataCollectableType0",
@@ -2003,6 +2026,7 @@ __all__ = (
     "AddIssueToCollectionResponse201DataCollectableType0SeriesType0ImagesType0",
     "AddIssueToCollectionResponse201DataComicShop",
     "AddIssueToCollectionResponse201DataCoverKind",
+    "AddIssueToCollectionResponse201DataCustomFieldsItem",
     "AddIssueToCollectionResponse201DataLoanType0",
     "AddIssueToCollectionResponse201DataVariantType0",
     "AddIssueToCollectionResponse201FollowUp",
@@ -2082,6 +2106,7 @@ __all__ = (
     "CheckIssueInCollectionResponse200DataType0CollectableType0SeriesType0",
     "CheckIssueInCollectionResponse200DataType0CollectableType0SeriesType0ImagesType0",
     "CheckIssueInCollectionResponse200DataType0CoverKind",
+    "CheckIssueInCollectionResponse200DataType0CustomFieldsItem",
     "CheckIssueInCollectionResponse200DataType0LoanType0",
     "CheckIssueInCollectionResponse200DataType0VariantType0",
     "CheckIssueInCollectionResponse403",
@@ -2656,6 +2681,7 @@ __all__ = (
     "LendACopyOutResponse200DataCollectableType0SeriesType0ImagesType0",
     "LendACopyOutResponse200DataComicShop",
     "LendACopyOutResponse200DataCoverKind",
+    "LendACopyOutResponse200DataCustomFieldsItem",
     "LendACopyOutResponse200DataLoanType0",
     "LendACopyOutResponse200DataVariantType0",
     "LendACopyOutResponse403",
@@ -2726,6 +2752,10 @@ __all__ = (
     "ListCharactersResponse200Meta",
     "ListCharactersResponse200MetaLinksItem",
     "ListCharactersResponse403",
+    "ListCollectionFieldsResponse200",
+    "ListCollectionFieldsResponse200DataItem",
+    "ListCollectionFieldsResponse200DataItemChoicesType0Item",
+    "ListCollectionFieldsResponse403",
     "ListCollectionResponse200",
     "ListCollectionResponse200DataItem",
     "ListCollectionResponse200DataItemCollectableType0",
@@ -2737,6 +2767,7 @@ __all__ = (
     "ListCollectionResponse200DataItemCollectableType0SeriesType0ImagesType0",
     "ListCollectionResponse200DataItemComicShop",
     "ListCollectionResponse200DataItemCoverKind",
+    "ListCollectionResponse200DataItemCustomFieldsItem",
     "ListCollectionResponse200DataItemLoanType0",
     "ListCollectionResponse200DataItemVariantType0",
     "ListCollectionResponse200Links",
@@ -3016,6 +3047,7 @@ __all__ = (
     "MarkTheCopysOpenLoanReturnedResponse200DataCollectableType0SeriesType0ImagesType0",
     "MarkTheCopysOpenLoanReturnedResponse200DataComicShop",
     "MarkTheCopysOpenLoanReturnedResponse200DataCoverKind",
+    "MarkTheCopysOpenLoanReturnedResponse200DataCustomFieldsItem",
     "MarkTheCopysOpenLoanReturnedResponse200DataLoanType0",
     "MarkTheCopysOpenLoanReturnedResponse200DataVariantType0",
     "MarkTheCopysOpenLoanReturnedResponse403",
@@ -3156,6 +3188,7 @@ __all__ = (
     "Upcoming1IssuesResponse422",
     "Upcoming1IssuesResponse422Errors",
     "UpdateCollectionItemBody",
+    "UpdateCollectionItemBodyCustomFieldsItem",
     "UpdateCollectionItemResponse200",
     "UpdateCollectionItemResponse200Data",
     "UpdateCollectionItemResponse200DataCollectableType0",
@@ -3165,6 +3198,7 @@ __all__ = (
     "UpdateCollectionItemResponse200DataCollectableType0SeriesType0ImagesType0",
     "UpdateCollectionItemResponse200DataComicShop",
     "UpdateCollectionItemResponse200DataCoverKind",
+    "UpdateCollectionItemResponse200DataCustomFieldsItem",
     "UpdateCollectionItemResponse200DataLoanType0",
     "UpdateCollectionItemResponse200DataVariantType0",
     "UpdateCollectionItemResponse403",

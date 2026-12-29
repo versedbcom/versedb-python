@@ -1,12 +1,16 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar, cast
+from typing import TYPE_CHECKING, Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
 from ..types import UNSET, Unset
+
+if TYPE_CHECKING:
+    from ..models.update_collection_item_body_custom_fields_item import UpdateCollectionItemBodyCustomFieldsItem
+
 
 T = TypeVar("T", bound="UpdateCollectionItemBody")
 
@@ -22,7 +26,7 @@ class UpdateCollectionItemBody:
             `is_variant`.
         condition (None | str | Unset): Comic condition grade (CGC scale). One of: `MT`, `NM/MT`, `NM+`, `NM`, `NM-`,
             `VF/NM`, `VF+`, `VF`, `VF-`, `F/VF`, `F+`, `F`, `F-`, `VG/F`, `VG+`, `VG`, `VG-`, `G/VG`, `G`, `FR`, `PR`.
-        notes (None | str | Unset): User notes about this copy. Must not be greater than 1000 characters.
+        notes (None | str | Unset): User notes about this copy. Must not be greater than 5000 characters.
         price_paid (float | None | Unset): Purchase price in dollars. Must be at least 0. Must not be greater than
             999999.99.
         format_ (None | str | Unset): Physical format of the copy. One of: `standard`, `trade_paperback`, `hardcover`,
@@ -41,13 +45,15 @@ class UpdateCollectionItemBody:
             Private to the copy: it is not a review and feeds no community average. One of: 0.5, 1, 1.5, 2, 2.5, 3, 3.5, 4,
             4.5, 5.
         tags (list[str] | Unset): The collector's own labels for this copy. Private to the account — one user's tags are
-            never visible to another. Must not be greater than 100 characters.
+            never visible to another. At most 20 tags, each at most 100 characters.
         comic_shop_id (int | None | Unset): ID of the specific comic shop the copy was purchased from. Self-reported;
             independent of purchase_source. Must match an existing stored value.
         acquisition_method (None | str | Unset): How the comic was acquired. One of: `purchase`, `trade`, `gift`,
             `inheritance`, `subscription`, `found`, `other`.
         purchased_at (None | str | Unset): Date of purchase (YYYY-MM-DD). Must be a valid date.
         storage_location (None | str | Unset): Where the comic is stored. Must not be greater than 255 characters.
+        belongs_to (None | str | Unset): Whose book this copy is, such as someone in your household. A name you type; it
+            links to no account and only you see it. Must not be greater than 255 characters.
         is_signed (bool | Unset): Whether the comic is signed.
         signed_by (None | str | Unset): Name(s) of the creator(s) who signed the comic. Free-text. Comma-separate
             multiple signers. Must not be greater than 255 characters.
@@ -62,12 +68,12 @@ class UpdateCollectionItemBody:
             `glow_in_dark_variant`, `facsimile`, `reprint`, `digital`, `other`.
         graded (bool | Unset): Whether the comic is professionally graded.
         grade_score (None | str | Unset): Numeric grade score (e.g. 9.8). Must not be greater than 10 characters.
-        grading_company (None | str | Unset): Grading company (CGC, CBCS, PGX, other, self_graded). One of: `CGC`,
-            `CBCS`, `PGX`, `other`, `self_graded`.
+        grading_company (None | str | Unset): Grading company (CGC, CBCS, PSA, PGX, other, self_graded). One of: `CGC`,
+            `CBCS`, `PSA`, `PGX`, `other`, `self_graded`.
         grading_number (None | str | Unset): Grading certification number. Must not be greater than 50 characters.
         label_type (None | str | Unset): Slab label tier (e.g. universal, signature_series, restored, qualified). One
             of: `universal`, `signature_series`, `qualified`, `restored`, `cgcxjsa`, `standard`, `verified_signature`,
-            `signed`, `conserved`.
+            `signed`, `conserved`, `pedigree`.
         page_quality (None | str | Unset): Interior page color quality from the slab label. One of: `white`,
             `off_white_to_white`, `off_white`, `cream_to_off_white`, `light_tan`, `tan`, `brittle`.
         grader_notes (None | str | Unset): Free-text notes printed on the slab label. Must not be greater than 2000
@@ -91,6 +97,12 @@ class UpdateCollectionItemBody:
             date. Must be a date before or equal to <code>today</code>.
         read_undated (bool | Unset): True to clear the date of the issue's read and keep it read. Cannot be sent with
             `read_at`.
+        custom_fields (list[UpdateCollectionItemBodyCustomFieldsItem] | Unset): Values for the user's own custom fields,
+            read from the body alone. Unlike `tags`, these merge: a field left out keeps its value, and `null` or blank text
+            clears it. Any other key in an entry is ignored. Setting a value needs PRO; clearing one, or sending back the
+            value the copy holds, does not. A refused entry is a 422 on `custom_fields.N.id` (not one of the user's fields,
+            or listed twice) or `custom_fields.N.value` (no `value`, or one that does not fit the field's type), N being its
+            place in the list from 0.
     """
 
     variant_id: int | None | Unset = UNSET
@@ -108,6 +120,7 @@ class UpdateCollectionItemBody:
     acquisition_method: None | str | Unset = UNSET
     purchased_at: None | str | Unset = UNSET
     storage_location: None | str | Unset = UNSET
+    belongs_to: None | str | Unset = UNSET
     is_signed: bool | Unset = UNSET
     signed_by: None | str | Unset = UNSET
     is_variant: bool | Unset = UNSET
@@ -131,6 +144,7 @@ class UpdateCollectionItemBody:
     is_read: bool | Unset = UNSET
     read_at: None | str | Unset = UNSET
     read_undated: bool | Unset = UNSET
+    custom_fields: list[UpdateCollectionItemBodyCustomFieldsItem] | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -221,6 +235,12 @@ class UpdateCollectionItemBody:
             storage_location = UNSET
         else:
             storage_location = self.storage_location
+
+        belongs_to: None | str | Unset
+        if isinstance(self.belongs_to, Unset):
+            belongs_to = UNSET
+        else:
+            belongs_to = self.belongs_to
 
         is_signed = self.is_signed
 
@@ -328,6 +348,13 @@ class UpdateCollectionItemBody:
 
         read_undated = self.read_undated
 
+        custom_fields: list[dict[str, Any]] | Unset = UNSET
+        if not isinstance(self.custom_fields, Unset):
+            custom_fields = []
+            for custom_fields_item_data in self.custom_fields:
+                custom_fields_item = custom_fields_item_data.to_dict()
+                custom_fields.append(custom_fields_item)
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
@@ -361,6 +388,8 @@ class UpdateCollectionItemBody:
             field_dict["purchased_at"] = purchased_at
         if storage_location is not UNSET:
             field_dict["storage_location"] = storage_location
+        if belongs_to is not UNSET:
+            field_dict["belongs_to"] = belongs_to
         if is_signed is not UNSET:
             field_dict["is_signed"] = is_signed
         if signed_by is not UNSET:
@@ -407,11 +436,15 @@ class UpdateCollectionItemBody:
             field_dict["read_at"] = read_at
         if read_undated is not UNSET:
             field_dict["read_undated"] = read_undated
+        if custom_fields is not UNSET:
+            field_dict["custom_fields"] = custom_fields
 
         return field_dict
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+        from ..models.update_collection_item_body_custom_fields_item import UpdateCollectionItemBodyCustomFieldsItem  # noqa: PLC0415
+
         d = dict(src_dict)
 
         def _parse_variant_id(data: object) -> int | None | Unset:
@@ -541,6 +574,15 @@ class UpdateCollectionItemBody:
             return cast(None | str | Unset, data)
 
         storage_location = _parse_storage_location(d.pop("storage_location", UNSET))
+
+        def _parse_belongs_to(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        belongs_to = _parse_belongs_to(d.pop("belongs_to", UNSET))
 
         is_signed = d.pop("is_signed", UNSET)
 
@@ -693,6 +735,15 @@ class UpdateCollectionItemBody:
 
         read_undated = d.pop("read_undated", UNSET)
 
+        _custom_fields = d.pop("custom_fields", UNSET)
+        custom_fields: list[UpdateCollectionItemBodyCustomFieldsItem] | Unset = UNSET
+        if _custom_fields is not UNSET:
+            custom_fields = []
+            for custom_fields_item_data in _custom_fields:
+                custom_fields_item = UpdateCollectionItemBodyCustomFieldsItem.from_dict(custom_fields_item_data)
+
+                custom_fields.append(custom_fields_item)
+
         update_collection_item_body = cls(
             variant_id=variant_id,
             condition=condition,
@@ -709,6 +760,7 @@ class UpdateCollectionItemBody:
             acquisition_method=acquisition_method,
             purchased_at=purchased_at,
             storage_location=storage_location,
+            belongs_to=belongs_to,
             is_signed=is_signed,
             signed_by=signed_by,
             is_variant=is_variant,
@@ -732,6 +784,7 @@ class UpdateCollectionItemBody:
             is_read=is_read,
             read_at=read_at,
             read_undated=read_undated,
+            custom_fields=custom_fields,
         )
 
         update_collection_item_body.additional_properties = d

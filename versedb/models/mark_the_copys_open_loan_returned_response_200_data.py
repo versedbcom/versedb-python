@@ -19,6 +19,9 @@ if TYPE_CHECKING:
     from ..models.mark_the_copys_open_loan_returned_response_200_data_comic_shop import (
         MarkTheCopysOpenLoanReturnedResponse200DataComicShop,
     )
+    from ..models.mark_the_copys_open_loan_returned_response_200_data_custom_fields_item import (
+        MarkTheCopysOpenLoanReturnedResponse200DataCustomFieldsItem,
+    )
     from ..models.mark_the_copys_open_loan_returned_response_200_data_loan_type_0 import (
         MarkTheCopysOpenLoanReturnedResponse200DataLoanType0,
     )
@@ -75,6 +78,7 @@ class MarkTheCopysOpenLoanReturnedResponse200Data:
         purchased_at (None | str | Unset): Left out for a `read:showcase` token.
         notes (None | str | Unset): Left out for a `read:showcase` token.
         storage_location (None | str | Unset): Left out for a `read:showcase` token.
+        belongs_to (None | str | Unset): Left out for a `read:showcase` token.
         price_paid (None | str | Unset): Left out for a `read:showcase` token.
         grader_notes (None | str | Unset): Left out for a `read:showcase` token.
         purchase_source (None | str | Unset): Left out for a `read:showcase` token.
@@ -91,6 +95,10 @@ class MarkTheCopysOpenLoanReturnedResponse200Data:
         value_last_updated (None | str | Unset): Left out for a `read:showcase` token.
         sold_at (None | str | Unset): Left out for a `read:showcase` token.
         price_sold (None | str | Unset): Left out for a `read:showcase` token.
+        custom_fields (list[MarkTheCopysOpenLoanReturnedResponse200DataCustomFieldsItem] | Unset): The user's own custom
+            fields that hold a value on this copy, in the user's order; empty when none does. Left out for a token without
+            `read:user`. Renaming a field or a choice does not change the copy's `updated_at`: `GET /user/collection-fields`
+            has the current names, and the IDs never change.
     """
 
     id: int
@@ -131,6 +139,7 @@ class MarkTheCopysOpenLoanReturnedResponse200Data:
     purchased_at: None | str | Unset = UNSET
     notes: None | str | Unset = UNSET
     storage_location: None | str | Unset = UNSET
+    belongs_to: None | str | Unset = UNSET
     price_paid: None | str | Unset = UNSET
     grader_notes: None | str | Unset = UNSET
     purchase_source: None | str | Unset = UNSET
@@ -145,6 +154,7 @@ class MarkTheCopysOpenLoanReturnedResponse200Data:
     value_last_updated: None | str | Unset = UNSET
     sold_at: None | str | Unset = UNSET
     price_sold: None | str | Unset = UNSET
+    custom_fields: list[MarkTheCopysOpenLoanReturnedResponse200DataCustomFieldsItem] | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -280,6 +290,12 @@ class MarkTheCopysOpenLoanReturnedResponse200Data:
         else:
             storage_location = self.storage_location
 
+        belongs_to: None | str | Unset
+        if isinstance(self.belongs_to, Unset):
+            belongs_to = UNSET
+        else:
+            belongs_to = self.belongs_to
+
         price_paid: None | str | Unset
         if isinstance(self.price_paid, Unset):
             price_paid = UNSET
@@ -362,6 +378,13 @@ class MarkTheCopysOpenLoanReturnedResponse200Data:
         else:
             price_sold = self.price_sold
 
+        custom_fields: list[dict[str, Any]] | Unset = UNSET
+        if not isinstance(self.custom_fields, Unset):
+            custom_fields = []
+            for custom_fields_item_data in self.custom_fields:
+                custom_fields_item = custom_fields_item_data.to_dict()
+                custom_fields.append(custom_fields_item)
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
@@ -409,6 +432,8 @@ class MarkTheCopysOpenLoanReturnedResponse200Data:
             field_dict["notes"] = notes
         if storage_location is not UNSET:
             field_dict["storage_location"] = storage_location
+        if belongs_to is not UNSET:
+            field_dict["belongs_to"] = belongs_to
         if price_paid is not UNSET:
             field_dict["price_paid"] = price_paid
         if grader_notes is not UNSET:
@@ -437,6 +462,8 @@ class MarkTheCopysOpenLoanReturnedResponse200Data:
             field_dict["sold_at"] = sold_at
         if price_sold is not UNSET:
             field_dict["price_sold"] = price_sold
+        if custom_fields is not UNSET:
+            field_dict["custom_fields"] = custom_fields
 
         return field_dict
 
@@ -447,6 +474,9 @@ class MarkTheCopysOpenLoanReturnedResponse200Data:
         )
         from ..models.mark_the_copys_open_loan_returned_response_200_data_comic_shop import (
             MarkTheCopysOpenLoanReturnedResponse200DataComicShop,  # noqa: PLC0415
+        )
+        from ..models.mark_the_copys_open_loan_returned_response_200_data_custom_fields_item import (
+            MarkTheCopysOpenLoanReturnedResponse200DataCustomFieldsItem,  # noqa: PLC0415
         )
         from ..models.mark_the_copys_open_loan_returned_response_200_data_loan_type_0 import (
             MarkTheCopysOpenLoanReturnedResponse200DataLoanType0,  # noqa: PLC0415
@@ -709,6 +739,15 @@ class MarkTheCopysOpenLoanReturnedResponse200Data:
 
         storage_location = _parse_storage_location(d.pop("storage_location", UNSET))
 
+        def _parse_belongs_to(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        belongs_to = _parse_belongs_to(d.pop("belongs_to", UNSET))
+
         def _parse_price_paid(data: object) -> None | str | Unset:
             if data is None:
                 return data
@@ -834,6 +873,17 @@ class MarkTheCopysOpenLoanReturnedResponse200Data:
 
         price_sold = _parse_price_sold(d.pop("price_sold", UNSET))
 
+        _custom_fields = d.pop("custom_fields", UNSET)
+        custom_fields: list[MarkTheCopysOpenLoanReturnedResponse200DataCustomFieldsItem] | Unset = UNSET
+        if _custom_fields is not UNSET:
+            custom_fields = []
+            for custom_fields_item_data in _custom_fields:
+                custom_fields_item = MarkTheCopysOpenLoanReturnedResponse200DataCustomFieldsItem.from_dict(
+                    custom_fields_item_data
+                )
+
+                custom_fields.append(custom_fields_item)
+
         mark_the_copys_open_loan_returned_response_200_data = cls(
             id=id,
             user_id=user_id,
@@ -873,6 +923,7 @@ class MarkTheCopysOpenLoanReturnedResponse200Data:
             purchased_at=purchased_at,
             notes=notes,
             storage_location=storage_location,
+            belongs_to=belongs_to,
             price_paid=price_paid,
             grader_notes=grader_notes,
             purchase_source=purchase_source,
@@ -887,6 +938,7 @@ class MarkTheCopysOpenLoanReturnedResponse200Data:
             value_last_updated=value_last_updated,
             sold_at=sold_at,
             price_sold=price_sold,
+            custom_fields=custom_fields,
         )
 
         mark_the_copys_open_loan_returned_response_200_data.additional_properties = d

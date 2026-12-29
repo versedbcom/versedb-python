@@ -17,6 +17,9 @@ if TYPE_CHECKING:
         ListCollectionResponse200DataItemCollectableType0,
     )
     from ..models.list_collection_response_200_data_item_comic_shop import ListCollectionResponse200DataItemComicShop
+    from ..models.list_collection_response_200_data_item_custom_fields_item import (
+        ListCollectionResponse200DataItemCustomFieldsItem,
+    )
     from ..models.list_collection_response_200_data_item_loan_type_0 import ListCollectionResponse200DataItemLoanType0
     from ..models.list_collection_response_200_data_item_variant_type_0 import (
         ListCollectionResponse200DataItemVariantType0,
@@ -69,6 +72,7 @@ class ListCollectionResponse200DataItem:
         purchased_at (None | str | Unset): Left out for a `read:showcase` token.
         notes (None | str | Unset): Left out for a `read:showcase` token.
         storage_location (None | str | Unset): Left out for a `read:showcase` token.
+        belongs_to (None | str | Unset): Left out for a `read:showcase` token.
         price_paid (None | str | Unset): Left out for a `read:showcase` token.
         grader_notes (None | str | Unset): Left out for a `read:showcase` token.
         purchase_source (None | str | Unset): Left out for a `read:showcase` token.
@@ -86,6 +90,10 @@ class ListCollectionResponse200DataItem:
         value_last_updated (None | str | Unset): Left out for a `read:showcase` token.
         sold_at (None | str | Unset): Left out for a `read:showcase` token.
         price_sold (None | str | Unset): Left out for a `read:showcase` token.
+        custom_fields (list[ListCollectionResponse200DataItemCustomFieldsItem] | Unset): The user's own custom fields
+            that hold a value on this copy, in the user's order; empty when none does. Left out for a token without
+            `read:user`. Renaming a field or a choice does not change the copy's `updated_at`: `GET /user/collection-fields`
+            has the current names, and the IDs never change.
     """
 
     id: int
@@ -124,6 +132,7 @@ class ListCollectionResponse200DataItem:
     purchased_at: None | str | Unset = UNSET
     notes: None | str | Unset = UNSET
     storage_location: None | str | Unset = UNSET
+    belongs_to: None | str | Unset = UNSET
     price_paid: None | str | Unset = UNSET
     grader_notes: None | str | Unset = UNSET
     purchase_source: None | str | Unset = UNSET
@@ -140,6 +149,7 @@ class ListCollectionResponse200DataItem:
     value_last_updated: None | str | Unset = UNSET
     sold_at: None | str | Unset = UNSET
     price_sold: None | str | Unset = UNSET
+    custom_fields: list[ListCollectionResponse200DataItemCustomFieldsItem] | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -269,6 +279,12 @@ class ListCollectionResponse200DataItem:
         else:
             storage_location = self.storage_location
 
+        belongs_to: None | str | Unset
+        if isinstance(self.belongs_to, Unset):
+            belongs_to = UNSET
+        else:
+            belongs_to = self.belongs_to
+
         price_paid: None | str | Unset
         if isinstance(self.price_paid, Unset):
             price_paid = UNSET
@@ -363,6 +379,13 @@ class ListCollectionResponse200DataItem:
         else:
             price_sold = self.price_sold
 
+        custom_fields: list[dict[str, Any]] | Unset = UNSET
+        if not isinstance(self.custom_fields, Unset):
+            custom_fields = []
+            for custom_fields_item_data in self.custom_fields:
+                custom_fields_item = custom_fields_item_data.to_dict()
+                custom_fields.append(custom_fields_item)
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
@@ -408,6 +431,8 @@ class ListCollectionResponse200DataItem:
             field_dict["notes"] = notes
         if storage_location is not UNSET:
             field_dict["storage_location"] = storage_location
+        if belongs_to is not UNSET:
+            field_dict["belongs_to"] = belongs_to
         if price_paid is not UNSET:
             field_dict["price_paid"] = price_paid
         if grader_notes is not UNSET:
@@ -440,6 +465,8 @@ class ListCollectionResponse200DataItem:
             field_dict["sold_at"] = sold_at
         if price_sold is not UNSET:
             field_dict["price_sold"] = price_sold
+        if custom_fields is not UNSET:
+            field_dict["custom_fields"] = custom_fields
 
         return field_dict
 
@@ -450,6 +477,9 @@ class ListCollectionResponse200DataItem:
         )
         from ..models.list_collection_response_200_data_item_comic_shop import (
             ListCollectionResponse200DataItemComicShop,  # noqa: PLC0415
+        )
+        from ..models.list_collection_response_200_data_item_custom_fields_item import (
+            ListCollectionResponse200DataItemCustomFieldsItem,  # noqa: PLC0415
         )
         from ..models.list_collection_response_200_data_item_loan_type_0 import (
             ListCollectionResponse200DataItemLoanType0,  # noqa: PLC0415
@@ -698,6 +728,15 @@ class ListCollectionResponse200DataItem:
 
         storage_location = _parse_storage_location(d.pop("storage_location", UNSET))
 
+        def _parse_belongs_to(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        belongs_to = _parse_belongs_to(d.pop("belongs_to", UNSET))
+
         def _parse_price_paid(data: object) -> None | str | Unset:
             if data is None:
                 return data
@@ -841,6 +880,17 @@ class ListCollectionResponse200DataItem:
 
         price_sold = _parse_price_sold(d.pop("price_sold", UNSET))
 
+        _custom_fields = d.pop("custom_fields", UNSET)
+        custom_fields: list[ListCollectionResponse200DataItemCustomFieldsItem] | Unset = UNSET
+        if _custom_fields is not UNSET:
+            custom_fields = []
+            for custom_fields_item_data in _custom_fields:
+                custom_fields_item = ListCollectionResponse200DataItemCustomFieldsItem.from_dict(
+                    custom_fields_item_data
+                )
+
+                custom_fields.append(custom_fields_item)
+
         list_collection_response_200_data_item = cls(
             id=id,
             user_id=user_id,
@@ -878,6 +928,7 @@ class ListCollectionResponse200DataItem:
             purchased_at=purchased_at,
             notes=notes,
             storage_location=storage_location,
+            belongs_to=belongs_to,
             price_paid=price_paid,
             grader_notes=grader_notes,
             purchase_source=purchase_source,
@@ -894,6 +945,7 @@ class ListCollectionResponse200DataItem:
             value_last_updated=value_last_updated,
             sold_at=sold_at,
             price_sold=price_sold,
+            custom_fields=custom_fields,
         )
 
         list_collection_response_200_data_item.additional_properties = d
