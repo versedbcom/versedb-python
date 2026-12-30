@@ -99,7 +99,7 @@ def sync_detailed(
 ]:
     """Get an issue's market data.
 
-     Available only to VerseDB Developers plans ([see plans](https://versedb.com/developers)).
+     Available only to VerseDB Developers plans ([see plans](https://developers.versedb.com/#plans)).
 
     Returns the aggregate market figures the issue page's Market tab shows: the estimated value range
     with its trend and the sales behind it, prices by grade for the standard edition, the sale figures
@@ -144,7 +144,7 @@ def sync(
 ):
     """Get an issue's market data.
 
-     Available only to VerseDB Developers plans ([see plans](https://versedb.com/developers)).
+     Available only to VerseDB Developers plans ([see plans](https://developers.versedb.com/#plans)).
 
     Returns the aggregate market figures the issue page's Market tab shows: the estimated value range
     with its trend and the sales behind it, prices by grade for the standard edition, the sale figures
@@ -183,7 +183,7 @@ async def asyncio_detailed(
 ]:
     """Get an issue's market data.
 
-     Available only to VerseDB Developers plans ([see plans](https://versedb.com/developers)).
+     Available only to VerseDB Developers plans ([see plans](https://developers.versedb.com/#plans)).
 
     Returns the aggregate market figures the issue page's Market tab shows: the estimated value range
     with its trend and the sales behind it, prices by grade for the standard edition, the sale figures
@@ -226,7 +226,7 @@ async def asyncio(
 ):
     """Get an issue's market data.
 
-     Available only to VerseDB Developers plans ([see plans](https://versedb.com/developers)).
+     Available only to VerseDB Developers plans ([see plans](https://developers.versedb.com/#plans)).
 
     Returns the aggregate market figures the issue page's Market tab shows: the estimated value range
     with its trend and the sales behind it, prices by grade for the standard edition, the sale figures

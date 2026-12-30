@@ -99,7 +99,7 @@ def sync_detailed(
 ]:
     """Get a variant's market data.
 
-     Available only to VerseDB Developers plans ([see plans](https://versedb.com/developers)).
+     Available only to VerseDB Developers plans ([see plans](https://developers.versedb.com/#plans)).
 
     Returns one variant's aggregate market figures: its sale figures and prices by grade for its own
     sales. Only aggregates: no individual sale or marketplace listing is returned. Amounts are in USD,
@@ -144,7 +144,7 @@ def sync(
 ):
     """Get a variant's market data.
 
-     Available only to VerseDB Developers plans ([see plans](https://versedb.com/developers)).
+     Available only to VerseDB Developers plans ([see plans](https://developers.versedb.com/#plans)).
 
     Returns one variant's aggregate market figures: its sale figures and prices by grade for its own
     sales. Only aggregates: no individual sale or marketplace listing is returned. Amounts are in USD,
@@ -183,7 +183,7 @@ async def asyncio_detailed(
 ]:
     """Get a variant's market data.
 
-     Available only to VerseDB Developers plans ([see plans](https://versedb.com/developers)).
+     Available only to VerseDB Developers plans ([see plans](https://developers.versedb.com/#plans)).
 
     Returns one variant's aggregate market figures: its sale figures and prices by grade for its own
     sales. Only aggregates: no individual sale or marketplace listing is returned. Amounts are in USD,
@@ -226,7 +226,7 @@ async def asyncio(
 ):
     """Get a variant's market data.
 
-     Available only to VerseDB Developers plans ([see plans](https://versedb.com/developers)).
+     Available only to VerseDB Developers plans ([see plans](https://developers.versedb.com/#plans)).
 
     Returns one variant's aggregate market figures: its sale figures and prices by grade for its own
     sales. Only aggregates: no individual sale or marketplace listing is returned. Amounts are in USD,

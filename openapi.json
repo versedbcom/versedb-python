@@ -85,7 +85,7 @@
     },
     {
       "name": "Market Data",
-      "description": "\nAvailable only to VerseDB Developers plans ([see plans](https://versedb.com/developers)).\n\nThe aggregate market figures of an issue or a variant, as the issue page's Market tab shows them: estimated values, prices by grade, sale figures by variant, census counts and price history. Amounts are in USD. No individual sale or marketplace listing is returned."
+      "description": "\nAvailable only to VerseDB Developers plans ([see plans](https://developers.versedb.com/#plans)).\n\nThe aggregate market figures of an issue or a variant, as the issue page's Market tab shows them: estimated values, prices by grade, sale figures by variant, census counts and price history. Amounts are in USD. No individual sale or marketplace listing is returned."
     },
     {
       "name": "Cover Lookup",
@@ -4607,7 +4607,7 @@
       "get": {
         "operationId": "listCollection",
         "summary": "List collection.",
-        "description": "Returns the issues in the user's collection, newest added first, each with its issue, series and publisher.\n\nNeeds `read:user` or `read:showcase`. A `read:showcase` token gets each copy without\n`price_paid`, `estimated_value`, `value_last_updated`, `price_sold`, `sold_at`,\n`purchased_at`, `purchase_source`, `purchase_store`, `acquisition_method`,\n`comic_shop_id`, `comic_shop`, `notes`, `grader_notes`, `storage_location`,\n`custom_label`, `bagged_at`, `personal_rating`, `tags` or `loan`, and the `estimated_value`\nand `price_paid` sorts fall back to `date_added`.",
+        "description": "Returns the issues in the user's collection, newest added first, each with its issue, series and publisher.\n\nNeeds `read:user` or `read:showcase`. A `read:showcase` token gets each copy without\n`price_paid`, `estimated_value`, `value_last_updated`, `price_sold`, `sold_at`,\n`purchased_at`, `purchase_source`, `purchase_store`, `acquisition_method`,\n`comic_shop_id`, `comic_shop`, `notes`, `grader_notes`, `storage_location`, `belongs_to`,\n`custom_label`, `bagged_at`, `personal_rating`, `tags`, `loan` or `custom_fields`, and the `estimated_value`\nand `price_paid` sorts fall back to `date_added`.",
         "tags": [
           "User"
         ],
@@ -4792,6 +4792,32 @@
             "required": false,
             "description": "Filter to copies of issues in a series.",
             "name": "series_id",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "examples": [
+                "yes"
+              ],
+              "description": "Filter to key issues (yes) or every other issue (no). A key issue has at least one key reason."
+            },
+            "required": false,
+            "description": "Filter to key issues (yes) or every other issue (no). A key issue has at least one key reason.",
+            "name": "key_issues",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "examples": [
+                "first,death"
+              ],
+              "description": "Filter to key issues of any of these kinds, comma-separated. One or more of: appearance, first, first_cameo, first_full, first_team, story, origin, death, creator, market, media."
+            },
+            "required": false,
+            "description": "Filter to key issues of any of these kinds, comma-separated. One or more of: appearance, first, first_cameo, first_full, first_team, story, origin, death, creator, market, media.",
+            "name": "key_kinds",
             "in": "query"
           },
           {
@@ -5067,6 +5093,16 @@
                             ],
                             "examples": [
                               "Long box 3"
+                            ],
+                            "description": "Left out for a `read:showcase` token."
+                          },
+                          "belongs_to": {
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "examples": [
+                              "Alex"
                             ],
                             "description": "Left out for a `read:showcase` token."
                           },
@@ -5921,6 +5957,68 @@
                               "key_issue_reasons"
                             ],
                             "description": "Null once the issue is gone."
+                          },
+                          "custom_fields": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "id": {
+                                  "type": "integer",
+                                  "examples": [
+                                    12
+                                  ]
+                                },
+                                "name": {
+                                  "type": "string",
+                                  "examples": [
+                                    "Submission Status"
+                                  ]
+                                },
+                                "type": {
+                                  "type": "string",
+                                  "description": "`text`, `long_text`, `number`, `date`, `boolean` or `choice`. More may be added: skip a field whose type you don't know.",
+                                  "examples": [
+                                    "choice"
+                                  ]
+                                },
+                                "value": {
+                                  "anyOf": [
+                                    {
+                                      "type": "string"
+                                    },
+                                    {
+                                      "type": "number"
+                                    },
+                                    {
+                                      "type": "boolean"
+                                    }
+                                  ],
+                                  "description": "A number for `number`, true or false for `boolean`, YYYY-MM-DD for `date`, the choice's name for `choice`, else text. Always text, a number or a boolean, whatever type is added.",
+                                  "examples": [
+                                    "Sent"
+                                  ]
+                                },
+                                "choice_id": {
+                                  "type": [
+                                    "string",
+                                    "null"
+                                  ],
+                                  "examples": [
+                                    "c_8f3k2m1q"
+                                  ],
+                                  "description": "The ID of the choice, which outlasts a rename; null for every other type."
+                                }
+                              },
+                              "required": [
+                                "id",
+                                "name",
+                                "type",
+                                "value",
+                                "choice_id"
+                              ]
+                            },
+                            "description": "The user's own custom fields that hold a value on this copy, in the user's order; empty when none does. Left out for a token without `read:user`. Renaming a field or a choice does not change the copy's `updated_at`: `GET /user/collection-fields` has the current names, and the IDs never change."
                           }
                         },
                         "required": [
@@ -6609,6 +6707,16 @@
                           ],
                           "examples": [
                             "Long box 3"
+                          ],
+                          "description": "Left out for a `read:showcase` token."
+                        },
+                        "belongs_to": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "examples": [
+                            "Alex"
                           ],
                           "description": "Left out for a `read:showcase` token."
                         },
@@ -7353,6 +7461,68 @@
                             "name_i18n"
                           ],
                           "description": "The issue with its series."
+                        },
+                        "custom_fields": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "id": {
+                                "type": "integer",
+                                "examples": [
+                                  12
+                                ]
+                              },
+                              "name": {
+                                "type": "string",
+                                "examples": [
+                                  "Submission Status"
+                                ]
+                              },
+                              "type": {
+                                "type": "string",
+                                "description": "`text`, `long_text`, `number`, `date`, `boolean` or `choice`. More may be added: skip a field whose type you don't know.",
+                                "examples": [
+                                  "choice"
+                                ]
+                              },
+                              "value": {
+                                "anyOf": [
+                                  {
+                                    "type": "string"
+                                  },
+                                  {
+                                    "type": "number"
+                                  },
+                                  {
+                                    "type": "boolean"
+                                  }
+                                ],
+                                "description": "A number for `number`, true or false for `boolean`, YYYY-MM-DD for `date`, the choice's name for `choice`, else text. Always text, a number or a boolean, whatever type is added.",
+                                "examples": [
+                                  "Sent"
+                                ]
+                              },
+                              "choice_id": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ],
+                                "examples": [
+                                  "c_8f3k2m1q"
+                                ],
+                                "description": "The ID of the choice, which outlasts a rename; null for every other type."
+                              }
+                            },
+                            "required": [
+                              "id",
+                              "name",
+                              "type",
+                              "value",
+                              "choice_id"
+                            ]
+                          },
+                          "description": "The user's own custom fields that hold a value on this copy, in the user's order; empty when none does. Left out for a token without `read:user`. Renaming a field or a choice does not change the copy's `updated_at`: `GET /user/collection-fields` has the current names, and the IDs never change."
                         }
                       },
                       "required": [
@@ -52415,7 +52585,7 @@
       "get": {
         "operationId": "getIssueMarketData",
         "summary": "Get an issue's market data.",
-        "description": "Available only to VerseDB Developers plans ([see plans](https://versedb.com/developers)).\n\nReturns the aggregate market figures the issue page's Market tab shows: the estimated value range with its trend and the sales behind it, prices by grade for the standard edition, the sale figures of each variant, the grading companies' census and the last year of price snapshots. Only aggregates: no individual sale or marketplace listing is returned. Amounts are in USD, rounded to the cent. A figure nothing prices is null, and a part with nothing in it is an empty list. An issue without market data returns `market_enabled: false` with `estimate` null and every list empty.",
+        "description": "Available only to VerseDB Developers plans ([see plans](https://developers.versedb.com/#plans)).\n\nReturns the aggregate market figures the issue page's Market tab shows: the estimated value range with its trend and the sales behind it, prices by grade for the standard edition, the sale figures of each variant, the grading companies' census and the last year of price snapshots. Only aggregates: no individual sale or marketplace listing is returned. Amounts are in USD, rounded to the cent. A figure nothing prices is null, and a part with nothing in it is an empty list. An issue without market data returns `market_enabled: false` with `estimate` null and every list empty.",
         "tags": [
           "Market Data"
         ],
@@ -53026,7 +53196,7 @@
             }
           },
           "403": {
-            "description": "Available only to VerseDB Developers plans ([see plans](https://versedb.com/developers)). The token is not a VerseDB Developers key.",
+            "description": "Available only to VerseDB Developers plans ([see plans](https://developers.versedb.com/#plans)). The token is not a VerseDB Developers key.",
             "content": {
               "application/json": {
                 "schema": {
@@ -53113,7 +53283,7 @@
       "get": {
         "operationId": "getVariantMarketData",
         "summary": "Get a variant's market data.",
-        "description": "Available only to VerseDB Developers plans ([see plans](https://versedb.com/developers)).\n\nReturns one variant's aggregate market figures: its sale figures and prices by grade for its own sales. Only aggregates: no individual sale or marketplace listing is returned. Amounts are in USD, rounded to the cent. `values` is null for a variant with no sales, and `prices_by_grade` is empty when nothing prices it. The estimated value, census and price history belong to the issue: read them from the issue's market data with `issue_id`. A variant whose issue has no market data returns `market_enabled: false`.",
+        "description": "Available only to VerseDB Developers plans ([see plans](https://developers.versedb.com/#plans)).\n\nReturns one variant's aggregate market figures: its sale figures and prices by grade for its own sales. Only aggregates: no individual sale or marketplace listing is returned. Amounts are in USD, rounded to the cent. `values` is null for a variant with no sales, and `prices_by_grade` is empty when nothing prices it. The estimated value, census and price history belong to the issue: read them from the issue's market data with `issue_id`. A variant whose issue has no market data returns `market_enabled: false`.",
         "tags": [
           "Market Data"
         ],
@@ -53504,7 +53674,7 @@
             }
           },
           "403": {
-            "description": "Available only to VerseDB Developers plans ([see plans](https://versedb.com/developers)). The token is not a VerseDB Developers key.",
+            "description": "Available only to VerseDB Developers plans ([see plans](https://developers.versedb.com/#plans)). The token is not a VerseDB Developers key.",
             "content": {
               "application/json": {
                 "schema": {
@@ -53547,6 +53717,200 @@
           },
           "429": {
             "description": "Rate limit exceeded. Market reads count against the organization's read allowance: 10,000/hour and 100,000/day on Developers Business, 100,000/hour and 1,000,000/day on Developers Scale. Wait for the number of seconds in the `Retry-After` header before retrying.",
+            "headers": {
+              "Retry-After": {
+                "description": "Seconds to wait before retrying.",
+                "schema": {
+                  "type": "integer",
+                  "examples": [
+                    3600
+                  ]
+                }
+              },
+              "X-RateLimit-Limit": {
+                "description": "Request quota per hour for your tier.",
+                "schema": {
+                  "type": "integer",
+                  "examples": [
+                    300
+                  ]
+                }
+              },
+              "X-RateLimit-Remaining": {
+                "description": "Requests remaining in the current window.",
+                "schema": {
+                  "type": "integer",
+                  "examples": [
+                    0
+                  ]
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TooManyRequestsError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/user/collection-fields": {
+      "get": {
+        "operationId": "listCollectionFields",
+        "summary": "List custom fields.",
+        "description": "Returns the user's own custom fields for the copies in their collection, in the user's order. This list is the authority for the names: renaming a field or a choice does not change a copy's `updated_at`. Fields are made and changed on versedb.com and in the app, not here.\n\nNeeds `read:user`.",
+        "tags": [
+          "User"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "headers": {
+              "X-RateLimit-Limit": {
+                "description": "Request quota per hour for your tier.",
+                "schema": {
+                  "type": "integer",
+                  "examples": [
+                    300
+                  ]
+                }
+              },
+              "X-RateLimit-Remaining": {
+                "description": "Requests remaining in the current window.",
+                "schema": {
+                  "type": "integer",
+                  "examples": [
+                    299
+                  ]
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "integer",
+                            "examples": [
+                              12
+                            ]
+                          },
+                          "name": {
+                            "type": "string",
+                            "examples": [
+                              "Submission Status"
+                            ]
+                          },
+                          "type": {
+                            "type": "string",
+                            "description": "`text`, `long_text`, `number`, `date`, `boolean` or `choice`. More may be added: skip a field whose type you don't know.",
+                            "examples": [
+                              "choice"
+                            ]
+                          },
+                          "position": {
+                            "type": "integer",
+                            "description": "The field's place in the user's order, from 1.",
+                            "examples": [
+                              1
+                            ]
+                          },
+                          "choices": {
+                            "type": [
+                              "array",
+                              "null"
+                            ],
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "id": {
+                                  "type": "string",
+                                  "examples": [
+                                    "c_8f3k2m1q"
+                                  ]
+                                },
+                                "name": {
+                                  "type": "string",
+                                  "examples": [
+                                    "Sent"
+                                  ]
+                                },
+                                "archived": {
+                                  "type": "boolean",
+                                  "description": "Kept only because copies still hold it; no other copy can be given it.",
+                                  "examples": [
+                                    false
+                                  ]
+                                }
+                              },
+                              "required": [
+                                "id",
+                                "name",
+                                "archived"
+                              ]
+                            },
+                            "description": "The choices of a `choice` field; null for every other type."
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "name",
+                          "type",
+                          "position",
+                          "choices"
+                        ]
+                      }
+                    }
+                  },
+                  "required": [
+                    "data"
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthenticated. The bearer token is missing, invalid, or revoked.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UnauthorizedError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The token does not hold read:user.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "message": {
+                      "type": "string",
+                      "examples": [
+                        "Insufficient token scope."
+                      ]
+                    }
+                  },
+                  "required": [
+                    "message"
+                  ]
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limit exceeded. This endpoint allows 300/hour (free) or 1,000/hour (PRO). Wait for the number of seconds in the `Retry-After` header before retrying.",
             "headers": {
               "Retry-After": {
                 "description": "Seconds to wait before retrying.",
@@ -55731,7 +56095,7 @@
                       "string",
                       "null"
                     ],
-                    "description": "User notes about this copy. Must not be greater than 1000 characters.",
+                    "description": "User notes about this copy. Must not be greater than 5000 characters.",
                     "examples": [
                       "First print, great condition"
                     ]
@@ -55811,7 +56175,7 @@
                     "items": {
                       "type": "string"
                     },
-                    "description": "The collector's own labels for this copy. Private to the account — one user's tags are never visible to another. Must not be greater than 100 characters.",
+                    "description": "The collector's own labels for this copy. Private to the account — one user's tags are never visible to another. At most 20 tags, each at most 100 characters.",
                     "examples": [
                       [
                         "key"
@@ -55856,6 +56220,16 @@
                     "description": "Where the comic is stored. Must not be greater than 255 characters.",
                     "examples": [
                       "Long box #3"
+                    ]
+                  },
+                  "belongs_to": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "description": "Whose book this copy is, such as someone in your household. A name you type; it links to no account and only you see it. Must not be greater than 255 characters.",
+                    "examples": [
+                      "Alex"
                     ]
                   },
                   "is_signed": {
@@ -55924,7 +56298,7 @@
                       "string",
                       "null"
                     ],
-                    "description": "Grading company (CGC, CBCS, PGX, other, self_graded). One of: `CGC`, `CBCS`, `PGX`, `other`, `self_graded`.",
+                    "description": "Grading company (CGC, CBCS, PSA, PGX, other, self_graded). One of: `CGC`, `CBCS`, `PSA`, `PGX`, `other`, `self_graded`.",
                     "examples": [
                       "CGC"
                     ]
@@ -55944,7 +56318,7 @@
                       "string",
                       "null"
                     ],
-                    "description": "Slab label tier (e.g. universal, signature_series, restored, qualified). One of: `universal`, `signature_series`, `qualified`, `restored`, `cgcxjsa`, `standard`, `verified_signature`, `signed`, `conserved`.",
+                    "description": "Slab label tier (e.g. universal, signature_series, restored, qualified). One of: `universal`, `signature_series`, `qualified`, `restored`, `cgcxjsa`, `standard`, `verified_signature`, `signed`, `conserved`, `pedigree`.",
                     "examples": [
                       "universal"
                     ]
@@ -56039,6 +56413,46 @@
                     "examples": [
                       false
                     ]
+                  },
+                  "custom_fields": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "integer",
+                          "description": "The field's ID, from `GET /user/collection-fields`.",
+                          "examples": [
+                            12
+                          ]
+                        },
+                        "value": {
+                          "anyOf": [
+                            {
+                              "type": "string"
+                            },
+                            {
+                              "type": "number"
+                            },
+                            {
+                              "type": "boolean"
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ],
+                          "description": "The value, or null to clear it. A choice takes its ID, or its name whatever the capitals, as text; an archived choice is taken only where the copy holds it.",
+                          "examples": [
+                            "Sent"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "value"
+                      ]
+                    },
+                    "description": "Values for the user's own custom fields, read from the body alone. Unlike `tags`, these merge: a field left out keeps its value, and `null` or blank text clears it. Any other key in an entry is ignored. Setting a value needs PRO; clearing one, or sending back the value the copy holds, does not. A refused entry is a 422 on `custom_fields.N.id` (not one of the user's fields, or listed twice) or `custom_fields.N.value` (no `value`, or one that does not fit the field's type), N being its place in the list from 0."
                   }
                 }
               }
@@ -56258,6 +56672,16 @@
                           ],
                           "examples": [
                             "Long box 3"
+                          ],
+                          "description": "Left out for a `read:showcase` token."
+                        },
+                        "belongs_to": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "examples": [
+                            "Alex"
                           ],
                           "description": "Left out for a `read:showcase` token."
                         },
@@ -57049,6 +57473,68 @@
                             "name_i18n"
                           ],
                           "description": "The issue."
+                        },
+                        "custom_fields": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "id": {
+                                "type": "integer",
+                                "examples": [
+                                  12
+                                ]
+                              },
+                              "name": {
+                                "type": "string",
+                                "examples": [
+                                  "Submission Status"
+                                ]
+                              },
+                              "type": {
+                                "type": "string",
+                                "description": "`text`, `long_text`, `number`, `date`, `boolean` or `choice`. More may be added: skip a field whose type you don't know.",
+                                "examples": [
+                                  "choice"
+                                ]
+                              },
+                              "value": {
+                                "anyOf": [
+                                  {
+                                    "type": "string"
+                                  },
+                                  {
+                                    "type": "number"
+                                  },
+                                  {
+                                    "type": "boolean"
+                                  }
+                                ],
+                                "description": "A number for `number`, true or false for `boolean`, YYYY-MM-DD for `date`, the choice's name for `choice`, else text. Always text, a number or a boolean, whatever type is added.",
+                                "examples": [
+                                  "Sent"
+                                ]
+                              },
+                              "choice_id": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ],
+                                "examples": [
+                                  "c_8f3k2m1q"
+                                ],
+                                "description": "The ID of the choice, which outlasts a rename; null for every other type."
+                              }
+                            },
+                            "required": [
+                              "id",
+                              "name",
+                              "type",
+                              "value",
+                              "choice_id"
+                            ]
+                          },
+                          "description": "The user's own custom fields that hold a value on this copy, in the user's order; empty when none does. Left out for a token without `read:user`. Renaming a field or a choice does not change the copy's `updated_at`: `GET /user/collection-fields` has the current names, and the IDs never change."
                         }
                       },
                       "required": [
@@ -57193,7 +57679,7 @@
             }
           },
           "403": {
-            "description": "The token holds neither write:collection nor write:lists.",
+            "description": "The token holds neither write:collection nor write:lists, or `custom_fields` sets a value and the user has no PRO (`pro_required`).",
             "content": {
               "application/json": {
                 "schema": {
@@ -57203,6 +57689,13 @@
                       "type": "string",
                       "examples": [
                         "Insufficient token scope."
+                      ]
+                    },
+                    "error": {
+                      "type": "string",
+                      "description": "`pro_required` when the write needs PRO; left out when the token lacks the ability.",
+                      "examples": [
+                        "pro_required"
                       ]
                     }
                   },
@@ -57504,7 +57997,7 @@
                       "string",
                       "null"
                     ],
-                    "description": "User notes about this copy. Must not be greater than 1000 characters.",
+                    "description": "User notes about this copy. Must not be greater than 5000 characters.",
                     "examples": [
                       "First print, great condition"
                     ]
@@ -57584,7 +58077,7 @@
                     "items": {
                       "type": "string"
                     },
-                    "description": "The collector's own labels for this copy. Private to the account — one user's tags are never visible to another. Must not be greater than 100 characters.",
+                    "description": "The collector's own labels for this copy. Private to the account — one user's tags are never visible to another. At most 20 tags, each at most 100 characters.",
                     "examples": [
                       [
                         "key"
@@ -57629,6 +58122,16 @@
                     "description": "Where the comic is stored. Must not be greater than 255 characters.",
                     "examples": [
                       "Long box #3"
+                    ]
+                  },
+                  "belongs_to": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "description": "Whose book this copy is, such as someone in your household. A name you type; it links to no account and only you see it. Must not be greater than 255 characters.",
+                    "examples": [
+                      "Alex"
                     ]
                   },
                   "is_signed": {
@@ -57697,7 +58200,7 @@
                       "string",
                       "null"
                     ],
-                    "description": "Grading company (CGC, CBCS, PGX, other, self_graded). One of: `CGC`, `CBCS`, `PGX`, `other`, `self_graded`.",
+                    "description": "Grading company (CGC, CBCS, PSA, PGX, other, self_graded). One of: `CGC`, `CBCS`, `PSA`, `PGX`, `other`, `self_graded`.",
                     "examples": [
                       "CGC"
                     ]
@@ -57717,7 +58220,7 @@
                       "string",
                       "null"
                     ],
-                    "description": "Slab label tier (e.g. universal, signature_series, restored, qualified). One of: `universal`, `signature_series`, `qualified`, `restored`, `cgcxjsa`, `standard`, `verified_signature`, `signed`, `conserved`.",
+                    "description": "Slab label tier (e.g. universal, signature_series, restored, qualified). One of: `universal`, `signature_series`, `qualified`, `restored`, `cgcxjsa`, `standard`, `verified_signature`, `signed`, `conserved`, `pedigree`.",
                     "examples": [
                       "universal"
                     ]
@@ -57836,6 +58339,46 @@
                     "examples": [
                       true
                     ]
+                  },
+                  "custom_fields": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "integer",
+                          "description": "The field's ID, from `GET /user/collection-fields`.",
+                          "examples": [
+                            12
+                          ]
+                        },
+                        "value": {
+                          "anyOf": [
+                            {
+                              "type": "string"
+                            },
+                            {
+                              "type": "number"
+                            },
+                            {
+                              "type": "boolean"
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ],
+                          "description": "The value, or null to clear it. A choice takes its ID, or its name whatever the capitals, as text; an archived choice is taken only where the copy holds it.",
+                          "examples": [
+                            "Sent"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "value"
+                      ]
+                    },
+                    "description": "Values for the user's own custom fields, read from the body alone. Unlike `tags`, these merge: a field left out keeps its value, and `null` or blank text clears it. Any other key in an entry is ignored. Setting a value needs PRO; clearing one, or sending back the value the copy holds, does not. A refused entry is a 422 on `custom_fields.N.id` (not one of the user's fields, or listed twice) or `custom_fields.N.value` (no `value`, or one that does not fit the field's type), N being its place in the list from 0."
                   }
                 }
               }
@@ -58055,6 +58598,16 @@
                           ],
                           "examples": [
                             "Long box 3"
+                          ],
+                          "description": "Left out for a `read:showcase` token."
+                        },
+                        "belongs_to": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "examples": [
+                            "Alex"
                           ],
                           "description": "Left out for a `read:showcase` token."
                         },
@@ -58846,6 +59399,68 @@
                             "name_i18n"
                           ],
                           "description": "The issue."
+                        },
+                        "custom_fields": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "id": {
+                                "type": "integer",
+                                "examples": [
+                                  12
+                                ]
+                              },
+                              "name": {
+                                "type": "string",
+                                "examples": [
+                                  "Submission Status"
+                                ]
+                              },
+                              "type": {
+                                "type": "string",
+                                "description": "`text`, `long_text`, `number`, `date`, `boolean` or `choice`. More may be added: skip a field whose type you don't know.",
+                                "examples": [
+                                  "choice"
+                                ]
+                              },
+                              "value": {
+                                "anyOf": [
+                                  {
+                                    "type": "string"
+                                  },
+                                  {
+                                    "type": "number"
+                                  },
+                                  {
+                                    "type": "boolean"
+                                  }
+                                ],
+                                "description": "A number for `number`, true or false for `boolean`, YYYY-MM-DD for `date`, the choice's name for `choice`, else text. Always text, a number or a boolean, whatever type is added.",
+                                "examples": [
+                                  "Sent"
+                                ]
+                              },
+                              "choice_id": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ],
+                                "examples": [
+                                  "c_8f3k2m1q"
+                                ],
+                                "description": "The ID of the choice, which outlasts a rename; null for every other type."
+                              }
+                            },
+                            "required": [
+                              "id",
+                              "name",
+                              "type",
+                              "value",
+                              "choice_id"
+                            ]
+                          },
+                          "description": "The user's own custom fields that hold a value on this copy, in the user's order; empty when none does. Left out for a token without `read:user`. Renaming a field or a choice does not change the copy's `updated_at`: `GET /user/collection-fields` has the current names, and the IDs never change."
                         }
                       },
                       "required": [
@@ -58905,7 +59520,7 @@
             }
           },
           "403": {
-            "description": "The token holds neither write:collection nor write:lists.",
+            "description": "The token holds neither write:collection nor write:lists, or `custom_fields` sets a value and the user has no PRO (`pro_required`).",
             "content": {
               "application/json": {
                 "schema": {
@@ -58915,6 +59530,13 @@
                       "type": "string",
                       "examples": [
                         "Insufficient token scope."
+                      ]
+                    },
+                    "error": {
+                      "type": "string",
+                      "description": "`pro_required` when the write needs PRO; left out when the token lacks the ability.",
+                      "examples": [
+                        "pro_required"
                       ]
                     }
                   },
@@ -59637,6 +60259,16 @@
                           ],
                           "description": "Left out for a `read:showcase` token."
                         },
+                        "belongs_to": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "examples": [
+                            "Alex"
+                          ],
+                          "description": "Left out for a `read:showcase` token."
+                        },
                         "price_paid": {
                           "type": [
                             "string",
@@ -60425,6 +61057,68 @@
                             "name_i18n"
                           ],
                           "description": "The issue."
+                        },
+                        "custom_fields": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "id": {
+                                "type": "integer",
+                                "examples": [
+                                  12
+                                ]
+                              },
+                              "name": {
+                                "type": "string",
+                                "examples": [
+                                  "Submission Status"
+                                ]
+                              },
+                              "type": {
+                                "type": "string",
+                                "description": "`text`, `long_text`, `number`, `date`, `boolean` or `choice`. More may be added: skip a field whose type you don't know.",
+                                "examples": [
+                                  "choice"
+                                ]
+                              },
+                              "value": {
+                                "anyOf": [
+                                  {
+                                    "type": "string"
+                                  },
+                                  {
+                                    "type": "number"
+                                  },
+                                  {
+                                    "type": "boolean"
+                                  }
+                                ],
+                                "description": "A number for `number`, true or false for `boolean`, YYYY-MM-DD for `date`, the choice's name for `choice`, else text. Always text, a number or a boolean, whatever type is added.",
+                                "examples": [
+                                  "Sent"
+                                ]
+                              },
+                              "choice_id": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ],
+                                "examples": [
+                                  "c_8f3k2m1q"
+                                ],
+                                "description": "The ID of the choice, which outlasts a rename; null for every other type."
+                              }
+                            },
+                            "required": [
+                              "id",
+                              "name",
+                              "type",
+                              "value",
+                              "choice_id"
+                            ]
+                          },
+                          "description": "The user's own custom fields that hold a value on this copy, in the user's order; empty when none does. Left out for a token without `read:user`. Renaming a field or a choice does not change the copy's `updated_at`: `GET /user/collection-fields` has the current names, and the IDs never change."
                         }
                       },
                       "required": [
@@ -60925,6 +61619,16 @@
                           ],
                           "description": "Left out for a `read:showcase` token."
                         },
+                        "belongs_to": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "examples": [
+                            "Alex"
+                          ],
+                          "description": "Left out for a `read:showcase` token."
+                        },
                         "price_paid": {
                           "type": [
                             "string",
@@ -61713,6 +62417,68 @@
                             "name_i18n"
                           ],
                           "description": "The issue."
+                        },
+                        "custom_fields": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "id": {
+                                "type": "integer",
+                                "examples": [
+                                  12
+                                ]
+                              },
+                              "name": {
+                                "type": "string",
+                                "examples": [
+                                  "Submission Status"
+                                ]
+                              },
+                              "type": {
+                                "type": "string",
+                                "description": "`text`, `long_text`, `number`, `date`, `boolean` or `choice`. More may be added: skip a field whose type you don't know.",
+                                "examples": [
+                                  "choice"
+                                ]
+                              },
+                              "value": {
+                                "anyOf": [
+                                  {
+                                    "type": "string"
+                                  },
+                                  {
+                                    "type": "number"
+                                  },
+                                  {
+                                    "type": "boolean"
+                                  }
+                                ],
+                                "description": "A number for `number`, true or false for `boolean`, YYYY-MM-DD for `date`, the choice's name for `choice`, else text. Always text, a number or a boolean, whatever type is added.",
+                                "examples": [
+                                  "Sent"
+                                ]
+                              },
+                              "choice_id": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ],
+                                "examples": [
+                                  "c_8f3k2m1q"
+                                ],
+                                "description": "The ID of the choice, which outlasts a rename; null for every other type."
+                              }
+                            },
+                            "required": [
+                              "id",
+                              "name",
+                              "type",
+                              "value",
+                              "choice_id"
+                            ]
+                          },
+                          "description": "The user's own custom fields that hold a value on this copy, in the user's order; empty when none does. Left out for a token without `read:user`. Renaming a field or a choice does not change the copy's `updated_at`: `GET /user/collection-fields` has the current names, and the IDs never change."
                         }
                       },
                       "required": [

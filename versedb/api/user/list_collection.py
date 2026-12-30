@@ -28,6 +28,8 @@ def _get_kwargs(
     read_status: str | Unset = UNSET,
     publisher_id: int | Unset = UNSET,
     series_id: int | Unset = UNSET,
+    key_issues: str | Unset = UNSET,
+    key_kinds: str | Unset = UNSET,
     grade_min: float | Unset = UNSET,
     grade_max: float | Unset = UNSET,
     sort_by: str | Unset = UNSET,
@@ -64,6 +66,10 @@ def _get_kwargs(
     params["publisher_id"] = publisher_id
 
     params["series_id"] = series_id
+
+    params["key_issues"] = key_issues
+
+    params["key_kinds"] = key_kinds
 
     params["grade_min"] = grade_min
 
@@ -143,6 +149,8 @@ def sync_detailed(
     read_status: str | Unset = UNSET,
     publisher_id: int | Unset = UNSET,
     series_id: int | Unset = UNSET,
+    key_issues: str | Unset = UNSET,
+    key_kinds: str | Unset = UNSET,
     grade_min: float | Unset = UNSET,
     grade_max: float | Unset = UNSET,
     sort_by: str | Unset = UNSET,
@@ -157,8 +165,9 @@ def sync_detailed(
     Needs `read:user` or `read:showcase`. A `read:showcase` token gets each copy without
     `price_paid`, `estimated_value`, `value_last_updated`, `price_sold`, `sold_at`,
     `purchased_at`, `purchase_source`, `purchase_store`, `acquisition_method`,
-    `comic_shop_id`, `comic_shop`, `notes`, `grader_notes`, `storage_location`,
-    `custom_label`, `bagged_at`, `personal_rating`, `tags` or `loan`, and the `estimated_value`
+    `comic_shop_id`, `comic_shop`, `notes`, `grader_notes`, `storage_location`, `belongs_to`,
+    `custom_label`, `bagged_at`, `personal_rating`, `tags`, `loan` or `custom_fields`, and the
+    `estimated_value`
     and `price_paid` sorts fall back to `date_added`.
 
     Args:
@@ -179,6 +188,11 @@ def sync_detailed(
         read_status (str | Unset): Filter by read state. One of: read, unread.
         publisher_id (int | Unset): Filter to issues from a publisher.
         series_id (int | Unset): Filter to copies of issues in a series.
+        key_issues (str | Unset): Filter to key issues (yes) or every other issue (no). A key
+            issue has at least one key reason.
+        key_kinds (str | Unset): Filter to key issues of any of these kinds, comma-separated. One
+            or more of: appearance, first, first_cameo, first_full, first_team, story, origin, death,
+            creator, market, media.
         grade_min (float | Unset): Filter to copies with a numeric grade at or above this value.
             PRO; ignored for other members.
         grade_max (float | Unset): Filter to copies with a numeric grade at or below this value.
@@ -212,6 +226,8 @@ def sync_detailed(
         read_status=read_status,
         publisher_id=publisher_id,
         series_id=series_id,
+        key_issues=key_issues,
+        key_kinds=key_kinds,
         grade_min=grade_min,
         grade_max=grade_max,
         sort_by=sort_by,
@@ -243,6 +259,8 @@ def sync(
     read_status: str | Unset = UNSET,
     publisher_id: int | Unset = UNSET,
     series_id: int | Unset = UNSET,
+    key_issues: str | Unset = UNSET,
+    key_kinds: str | Unset = UNSET,
     grade_min: float | Unset = UNSET,
     grade_max: float | Unset = UNSET,
     sort_by: str | Unset = UNSET,
@@ -257,8 +275,9 @@ def sync(
     Needs `read:user` or `read:showcase`. A `read:showcase` token gets each copy without
     `price_paid`, `estimated_value`, `value_last_updated`, `price_sold`, `sold_at`,
     `purchased_at`, `purchase_source`, `purchase_store`, `acquisition_method`,
-    `comic_shop_id`, `comic_shop`, `notes`, `grader_notes`, `storage_location`,
-    `custom_label`, `bagged_at`, `personal_rating`, `tags` or `loan`, and the `estimated_value`
+    `comic_shop_id`, `comic_shop`, `notes`, `grader_notes`, `storage_location`, `belongs_to`,
+    `custom_label`, `bagged_at`, `personal_rating`, `tags`, `loan` or `custom_fields`, and the
+    `estimated_value`
     and `price_paid` sorts fall back to `date_added`.
 
     Args:
@@ -279,6 +298,11 @@ def sync(
         read_status (str | Unset): Filter by read state. One of: read, unread.
         publisher_id (int | Unset): Filter to issues from a publisher.
         series_id (int | Unset): Filter to copies of issues in a series.
+        key_issues (str | Unset): Filter to key issues (yes) or every other issue (no). A key
+            issue has at least one key reason.
+        key_kinds (str | Unset): Filter to key issues of any of these kinds, comma-separated. One
+            or more of: appearance, first, first_cameo, first_full, first_team, story, origin, death,
+            creator, market, media.
         grade_min (float | Unset): Filter to copies with a numeric grade at or above this value.
             PRO; ignored for other members.
         grade_max (float | Unset): Filter to copies with a numeric grade at or below this value.
@@ -313,6 +337,8 @@ def sync(
         read_status=read_status,
         publisher_id=publisher_id,
         series_id=series_id,
+        key_issues=key_issues,
+        key_kinds=key_kinds,
         grade_min=grade_min,
         grade_max=grade_max,
         sort_by=sort_by,
@@ -338,6 +364,8 @@ async def asyncio_detailed(
     read_status: str | Unset = UNSET,
     publisher_id: int | Unset = UNSET,
     series_id: int | Unset = UNSET,
+    key_issues: str | Unset = UNSET,
+    key_kinds: str | Unset = UNSET,
     grade_min: float | Unset = UNSET,
     grade_max: float | Unset = UNSET,
     sort_by: str | Unset = UNSET,
@@ -352,8 +380,9 @@ async def asyncio_detailed(
     Needs `read:user` or `read:showcase`. A `read:showcase` token gets each copy without
     `price_paid`, `estimated_value`, `value_last_updated`, `price_sold`, `sold_at`,
     `purchased_at`, `purchase_source`, `purchase_store`, `acquisition_method`,
-    `comic_shop_id`, `comic_shop`, `notes`, `grader_notes`, `storage_location`,
-    `custom_label`, `bagged_at`, `personal_rating`, `tags` or `loan`, and the `estimated_value`
+    `comic_shop_id`, `comic_shop`, `notes`, `grader_notes`, `storage_location`, `belongs_to`,
+    `custom_label`, `bagged_at`, `personal_rating`, `tags`, `loan` or `custom_fields`, and the
+    `estimated_value`
     and `price_paid` sorts fall back to `date_added`.
 
     Args:
@@ -374,6 +403,11 @@ async def asyncio_detailed(
         read_status (str | Unset): Filter by read state. One of: read, unread.
         publisher_id (int | Unset): Filter to issues from a publisher.
         series_id (int | Unset): Filter to copies of issues in a series.
+        key_issues (str | Unset): Filter to key issues (yes) or every other issue (no). A key
+            issue has at least one key reason.
+        key_kinds (str | Unset): Filter to key issues of any of these kinds, comma-separated. One
+            or more of: appearance, first, first_cameo, first_full, first_team, story, origin, death,
+            creator, market, media.
         grade_min (float | Unset): Filter to copies with a numeric grade at or above this value.
             PRO; ignored for other members.
         grade_max (float | Unset): Filter to copies with a numeric grade at or below this value.
@@ -407,6 +441,8 @@ async def asyncio_detailed(
         read_status=read_status,
         publisher_id=publisher_id,
         series_id=series_id,
+        key_issues=key_issues,
+        key_kinds=key_kinds,
         grade_min=grade_min,
         grade_max=grade_max,
         sort_by=sort_by,
@@ -436,6 +472,8 @@ async def asyncio(
     read_status: str | Unset = UNSET,
     publisher_id: int | Unset = UNSET,
     series_id: int | Unset = UNSET,
+    key_issues: str | Unset = UNSET,
+    key_kinds: str | Unset = UNSET,
     grade_min: float | Unset = UNSET,
     grade_max: float | Unset = UNSET,
     sort_by: str | Unset = UNSET,
@@ -450,8 +488,9 @@ async def asyncio(
     Needs `read:user` or `read:showcase`. A `read:showcase` token gets each copy without
     `price_paid`, `estimated_value`, `value_last_updated`, `price_sold`, `sold_at`,
     `purchased_at`, `purchase_source`, `purchase_store`, `acquisition_method`,
-    `comic_shop_id`, `comic_shop`, `notes`, `grader_notes`, `storage_location`,
-    `custom_label`, `bagged_at`, `personal_rating`, `tags` or `loan`, and the `estimated_value`
+    `comic_shop_id`, `comic_shop`, `notes`, `grader_notes`, `storage_location`, `belongs_to`,
+    `custom_label`, `bagged_at`, `personal_rating`, `tags`, `loan` or `custom_fields`, and the
+    `estimated_value`
     and `price_paid` sorts fall back to `date_added`.
 
     Args:
@@ -472,6 +511,11 @@ async def asyncio(
         read_status (str | Unset): Filter by read state. One of: read, unread.
         publisher_id (int | Unset): Filter to issues from a publisher.
         series_id (int | Unset): Filter to copies of issues in a series.
+        key_issues (str | Unset): Filter to key issues (yes) or every other issue (no). A key
+            issue has at least one key reason.
+        key_kinds (str | Unset): Filter to key issues of any of these kinds, comma-separated. One
+            or more of: appearance, first, first_cameo, first_full, first_team, story, origin, death,
+            creator, market, media.
         grade_min (float | Unset): Filter to copies with a numeric grade at or above this value.
             PRO; ignored for other members.
         grade_max (float | Unset): Filter to copies with a numeric grade at or below this value.
@@ -507,6 +551,8 @@ async def asyncio(
             read_status=read_status,
             publisher_id=publisher_id,
             series_id=series_id,
+            key_issues=key_issues,
+            key_kinds=key_kinds,
             grade_min=grade_min,
             grade_max=grade_max,
             sort_by=sort_by,

@@ -6,6 +6,8 @@ from typing import Any, TypeVar
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
+from ..types import UNSET, Unset
+
 T = TypeVar("T", bound="UpdateCollectionItemResponse403")
 
 
@@ -14,13 +16,17 @@ class UpdateCollectionItemResponse403:
     """
     Attributes:
         message (str):
+        error (str | Unset): `pro_required` when the write needs PRO; left out when the token lacks the ability.
     """
 
     message: str
+    error: str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
         message = self.message
+
+        error = self.error
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -29,6 +35,8 @@ class UpdateCollectionItemResponse403:
                 "message": message,
             }
         )
+        if error is not UNSET:
+            field_dict["error"] = error
 
         return field_dict
 
@@ -37,8 +45,11 @@ class UpdateCollectionItemResponse403:
         d = dict(src_dict)
         message = d.pop("message")
 
+        error = d.pop("error", UNSET)
+
         update_collection_item_response_403 = cls(
             message=message,
+            error=error,
         )
 
         update_collection_item_response_403.additional_properties = d
