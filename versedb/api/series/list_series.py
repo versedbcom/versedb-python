@@ -24,6 +24,7 @@ def _get_kwargs(
     character_ids: str | Unset = UNSET,
     languages: str | Unset = UNSET,
     medium: str | Unset = UNSET,
+    is_webtoon: bool | Unset = UNSET,
     publication_type: str | Unset = UNSET,
     format_: str | Unset = UNSET,
     start_year: int | Unset = UNSET,
@@ -57,6 +58,8 @@ def _get_kwargs(
     params["languages"] = languages
 
     params["medium"] = medium
+
+    params["is_webtoon"] = is_webtoon
 
     params["publication_type"] = publication_type
 
@@ -142,6 +145,7 @@ def sync_detailed(
     character_ids: str | Unset = UNSET,
     languages: str | Unset = UNSET,
     medium: str | Unset = UNSET,
+    is_webtoon: bool | Unset = UNSET,
     publication_type: str | Unset = UNSET,
     format_: str | Unset = UNSET,
     start_year: int | Unset = UNSET,
@@ -174,6 +178,8 @@ def sync_detailed(
             published in any one of them.
         medium (str | Unset): Filter by medium (comic, manga, manhwa, manhua, bande_dessinee,
             magazine).
+        is_webtoon (bool | Unset): Return only webtoons, whose issues are episodes (true), or only
+            the series that are not (false).
         publication_type (str | Unset): Filter by publication type (regular_series,
             limited_series, one_shot, graphic_novel, graphic_novel_series, collected_edition,
             special).
@@ -210,6 +216,7 @@ def sync_detailed(
         character_ids=character_ids,
         languages=languages,
         medium=medium,
+        is_webtoon=is_webtoon,
         publication_type=publication_type,
         format_=format_,
         start_year=start_year,
@@ -242,6 +249,7 @@ def sync(
     character_ids: str | Unset = UNSET,
     languages: str | Unset = UNSET,
     medium: str | Unset = UNSET,
+    is_webtoon: bool | Unset = UNSET,
     publication_type: str | Unset = UNSET,
     format_: str | Unset = UNSET,
     start_year: int | Unset = UNSET,
@@ -274,6 +282,8 @@ def sync(
             published in any one of them.
         medium (str | Unset): Filter by medium (comic, manga, manhwa, manhua, bande_dessinee,
             magazine).
+        is_webtoon (bool | Unset): Return only webtoons, whose issues are episodes (true), or only
+            the series that are not (false).
         publication_type (str | Unset): Filter by publication type (regular_series,
             limited_series, one_shot, graphic_novel, graphic_novel_series, collected_edition,
             special).
@@ -311,6 +321,7 @@ def sync(
         character_ids=character_ids,
         languages=languages,
         medium=medium,
+        is_webtoon=is_webtoon,
         publication_type=publication_type,
         format_=format_,
         start_year=start_year,
@@ -337,6 +348,7 @@ async def asyncio_detailed(
     character_ids: str | Unset = UNSET,
     languages: str | Unset = UNSET,
     medium: str | Unset = UNSET,
+    is_webtoon: bool | Unset = UNSET,
     publication_type: str | Unset = UNSET,
     format_: str | Unset = UNSET,
     start_year: int | Unset = UNSET,
@@ -369,6 +381,8 @@ async def asyncio_detailed(
             published in any one of them.
         medium (str | Unset): Filter by medium (comic, manga, manhwa, manhua, bande_dessinee,
             magazine).
+        is_webtoon (bool | Unset): Return only webtoons, whose issues are episodes (true), or only
+            the series that are not (false).
         publication_type (str | Unset): Filter by publication type (regular_series,
             limited_series, one_shot, graphic_novel, graphic_novel_series, collected_edition,
             special).
@@ -405,6 +419,7 @@ async def asyncio_detailed(
         character_ids=character_ids,
         languages=languages,
         medium=medium,
+        is_webtoon=is_webtoon,
         publication_type=publication_type,
         format_=format_,
         start_year=start_year,
@@ -435,6 +450,7 @@ async def asyncio(
     character_ids: str | Unset = UNSET,
     languages: str | Unset = UNSET,
     medium: str | Unset = UNSET,
+    is_webtoon: bool | Unset = UNSET,
     publication_type: str | Unset = UNSET,
     format_: str | Unset = UNSET,
     start_year: int | Unset = UNSET,
@@ -467,6 +483,8 @@ async def asyncio(
             published in any one of them.
         medium (str | Unset): Filter by medium (comic, manga, manhwa, manhua, bande_dessinee,
             magazine).
+        is_webtoon (bool | Unset): Return only webtoons, whose issues are episodes (true), or only
+            the series that are not (false).
         publication_type (str | Unset): Filter by publication type (regular_series,
             limited_series, one_shot, graphic_novel, graphic_novel_series, collected_edition,
             special).
@@ -505,6 +523,7 @@ async def asyncio(
             character_ids=character_ids,
             languages=languages,
             medium=medium,
+            is_webtoon=is_webtoon,
             publication_type=publication_type,
             format_=format_,
             start_year=start_year,

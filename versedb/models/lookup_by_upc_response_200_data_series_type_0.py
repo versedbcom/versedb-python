@@ -38,6 +38,9 @@ class LookupByUpcResponse200DataSeriesType0:
         publication_type (None | str):
         cached_issues_count (int | None):
         medium (str):
+        is_webtoon (bool): Whether the series was originally published as vertical-scroll episodes, regardless of
+            platform, current digital or print status, or later collections. Its issues are episodes. False on a print
+            edition that collects those episodes: its issues are volumes.
         format_ (None | str):
         content_rating_label (None | str):
         min_age (int | None):
@@ -61,6 +64,7 @@ class LookupByUpcResponse200DataSeriesType0:
     publication_type: None | str
     cached_issues_count: int | None
     medium: str
+    is_webtoon: bool
     format_: None | str
     content_rating_label: None | str
     min_age: int | None
@@ -106,6 +110,8 @@ class LookupByUpcResponse200DataSeriesType0:
         cached_issues_count = self.cached_issues_count
 
         medium = self.medium
+
+        is_webtoon = self.is_webtoon
 
         format_: None | str
         format_ = self.format_
@@ -161,6 +167,7 @@ class LookupByUpcResponse200DataSeriesType0:
                 "publication_type": publication_type,
                 "cached_issues_count": cached_issues_count,
                 "medium": medium,
+                "is_webtoon": is_webtoon,
                 "format": format_,
                 "content_rating_label": content_rating_label,
                 "min_age": min_age,
@@ -253,6 +260,8 @@ class LookupByUpcResponse200DataSeriesType0:
 
         medium = d.pop("medium")
 
+        is_webtoon = d.pop("is_webtoon")
+
         def _parse_format_(data: object) -> None | str:
             if data is None:
                 return data
@@ -343,6 +352,7 @@ class LookupByUpcResponse200DataSeriesType0:
             publication_type=publication_type,
             cached_issues_count=cached_issues_count,
             medium=medium,
+            is_webtoon=is_webtoon,
             format_=format_,
             content_rating_label=content_rating_label,
             min_age=min_age,
