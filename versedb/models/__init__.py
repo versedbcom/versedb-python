@@ -558,6 +558,9 @@ from .get_issue_creators_response_403 import GetIssueCreatorsResponse403
 from .get_issue_details_response_200 import GetIssueDetailsResponse200
 from .get_issue_details_response_200_data import GetIssueDetailsResponse200Data
 from .get_issue_details_response_200_data_availabilities_item import GetIssueDetailsResponse200DataAvailabilitiesItem
+from .get_issue_details_response_200_data_availabilities_item_target_type import (
+    GetIssueDetailsResponse200DataAvailabilitiesItemTargetType,
+)
 from .get_issue_details_response_200_data_awards_item import GetIssueDetailsResponse200DataAwardsItem
 from .get_issue_details_response_200_data_characters_item import GetIssueDetailsResponse200DataCharactersItem
 from .get_issue_details_response_200_data_characters_item_images_type_0 import (
@@ -707,6 +710,18 @@ from .get_issues_for_a_specific_team_response_200_meta_links_item import (
     GetIssuesForASpecificTeamResponse200MetaLinksItem,
 )
 from .get_issues_for_a_specific_team_response_403 import GetIssuesForASpecificTeamResponse403
+from .get_issues_for_a_story_arc_response_200 import GetIssuesForAStoryArcResponse200
+from .get_issues_for_a_story_arc_response_200_data_item import GetIssuesForAStoryArcResponse200DataItem
+from .get_issues_for_a_story_arc_response_200_data_item_series_type_0 import (
+    GetIssuesForAStoryArcResponse200DataItemSeriesType0,
+)
+from .get_issues_for_a_story_arc_response_200_links import GetIssuesForAStoryArcResponse200Links
+from .get_issues_for_a_story_arc_response_200_meta import GetIssuesForAStoryArcResponse200Meta
+from .get_issues_for_a_story_arc_response_200_meta_links_item import GetIssuesForAStoryArcResponse200MetaLinksItem
+from .get_issues_for_a_story_arc_response_403 import GetIssuesForAStoryArcResponse403
+from .get_issues_for_a_story_arc_response_404 import GetIssuesForAStoryArcResponse404
+from .get_issues_for_a_story_arc_response_422 import GetIssuesForAStoryArcResponse422
+from .get_issues_for_a_story_arc_response_422_errors import GetIssuesForAStoryArcResponse422Errors
 from .get_key_issue_reasons_response_200 import GetKeyIssueReasonsResponse200
 from .get_key_issue_reasons_response_200_data_item import GetKeyIssueReasonsResponse200DataItem
 from .get_key_issue_reasons_response_403 import GetKeyIssueReasonsResponse403
@@ -818,6 +833,9 @@ from .get_series_details_response_200 import GetSeriesDetailsResponse200
 from .get_series_details_response_200_data import GetSeriesDetailsResponse200Data
 from .get_series_details_response_200_data_aliases_i18n import GetSeriesDetailsResponse200DataAliasesI18N
 from .get_series_details_response_200_data_availabilities_item import GetSeriesDetailsResponse200DataAvailabilitiesItem
+from .get_series_details_response_200_data_availabilities_item_target_type import (
+    GetSeriesDetailsResponse200DataAvailabilitiesItemTargetType,
+)
 from .get_series_details_response_200_data_awards_item import GetSeriesDetailsResponse200DataAwardsItem
 from .get_series_details_response_200_data_characters_item import GetSeriesDetailsResponse200DataCharactersItem
 from .get_series_details_response_200_data_creators_item import GetSeriesDetailsResponse200DataCreatorsItem
@@ -1454,6 +1472,9 @@ from .lookup_by_distributor_code_response_200_data import LookupByDistributorCod
 from .lookup_by_distributor_code_response_200_data_availabilities_item import (
     LookupByDistributorCodeResponse200DataAvailabilitiesItem,
 )
+from .lookup_by_distributor_code_response_200_data_availabilities_item_target_type import (
+    LookupByDistributorCodeResponse200DataAvailabilitiesItemTargetType,
+)
 from .lookup_by_distributor_code_response_200_data_awards_item import LookupByDistributorCodeResponse200DataAwardsItem
 from .lookup_by_distributor_code_response_200_data_characters_item import (
     LookupByDistributorCodeResponse200DataCharactersItem,
@@ -1525,6 +1546,9 @@ from .lookup_by_distributor_code_response_422 import LookupByDistributorCodeResp
 from .lookup_by_isbn_response_200 import LookupByIsbnResponse200
 from .lookup_by_isbn_response_200_data import LookupByIsbnResponse200Data
 from .lookup_by_isbn_response_200_data_availabilities_item import LookupByIsbnResponse200DataAvailabilitiesItem
+from .lookup_by_isbn_response_200_data_availabilities_item_target_type import (
+    LookupByIsbnResponse200DataAvailabilitiesItemTargetType,
+)
 from .lookup_by_isbn_response_200_data_awards_item import LookupByIsbnResponse200DataAwardsItem
 from .lookup_by_isbn_response_200_data_characters_item import LookupByIsbnResponse200DataCharactersItem
 from .lookup_by_isbn_response_200_data_characters_item_images_type_0 import (
@@ -1568,6 +1592,9 @@ from .lookup_by_isbn_response_422 import LookupByIsbnResponse422
 from .lookup_by_upc_response_200 import LookupByUpcResponse200
 from .lookup_by_upc_response_200_data import LookupByUpcResponse200Data
 from .lookup_by_upc_response_200_data_availabilities_item import LookupByUpcResponse200DataAvailabilitiesItem
+from .lookup_by_upc_response_200_data_availabilities_item_target_type import (
+    LookupByUpcResponse200DataAvailabilitiesItemTargetType,
+)
 from .lookup_by_upc_response_200_data_awards_item import LookupByUpcResponse200DataAwardsItem
 from .lookup_by_upc_response_200_data_characters_item import LookupByUpcResponse200DataCharactersItem
 from .lookup_by_upc_response_200_data_characters_item_images_type_0 import (
@@ -2401,6 +2428,7 @@ __all__ = (
     "GetIssueDetailsResponse200",
     "GetIssueDetailsResponse200Data",
     "GetIssueDetailsResponse200DataAvailabilitiesItem",
+    "GetIssueDetailsResponse200DataAvailabilitiesItemTargetType",
     "GetIssueDetailsResponse200DataAwardsItem",
     "GetIssueDetailsResponse200DataCharactersItem",
     "GetIssueDetailsResponse200DataCharactersItemImagesType0",
@@ -2465,6 +2493,16 @@ __all__ = (
     "GetIssuesForASpecificTeamResponse200Meta",
     "GetIssuesForASpecificTeamResponse200MetaLinksItem",
     "GetIssuesForASpecificTeamResponse403",
+    "GetIssuesForAStoryArcResponse200",
+    "GetIssuesForAStoryArcResponse200DataItem",
+    "GetIssuesForAStoryArcResponse200DataItemSeriesType0",
+    "GetIssuesForAStoryArcResponse200Links",
+    "GetIssuesForAStoryArcResponse200Meta",
+    "GetIssuesForAStoryArcResponse200MetaLinksItem",
+    "GetIssuesForAStoryArcResponse403",
+    "GetIssuesForAStoryArcResponse404",
+    "GetIssuesForAStoryArcResponse422",
+    "GetIssuesForAStoryArcResponse422Errors",
     "GetIssueVariantsResponse200",
     "GetIssueVariantsResponse200DataItem",
     "GetIssueVariantsResponse200DataItemComicEventsItem",
@@ -2547,6 +2585,7 @@ __all__ = (
     "GetSeriesDetailsResponse200Data",
     "GetSeriesDetailsResponse200DataAliasesI18N",
     "GetSeriesDetailsResponse200DataAvailabilitiesItem",
+    "GetSeriesDetailsResponse200DataAvailabilitiesItemTargetType",
     "GetSeriesDetailsResponse200DataAwardsItem",
     "GetSeriesDetailsResponse200DataCharactersItem",
     "GetSeriesDetailsResponse200DataCreatorsItem",
@@ -2931,6 +2970,7 @@ __all__ = (
     "LookupByDistributorCodeResponse200",
     "LookupByDistributorCodeResponse200Data",
     "LookupByDistributorCodeResponse200DataAvailabilitiesItem",
+    "LookupByDistributorCodeResponse200DataAvailabilitiesItemTargetType",
     "LookupByDistributorCodeResponse200DataAwardsItem",
     "LookupByDistributorCodeResponse200DataCharactersItem",
     "LookupByDistributorCodeResponse200DataCharactersItemImagesType0",
@@ -2964,6 +3004,7 @@ __all__ = (
     "LookupByIsbnResponse200",
     "LookupByIsbnResponse200Data",
     "LookupByIsbnResponse200DataAvailabilitiesItem",
+    "LookupByIsbnResponse200DataAvailabilitiesItemTargetType",
     "LookupByIsbnResponse200DataAwardsItem",
     "LookupByIsbnResponse200DataCharactersItem",
     "LookupByIsbnResponse200DataCharactersItemImagesType0",
@@ -2993,6 +3034,7 @@ __all__ = (
     "LookupByUpcResponse200",
     "LookupByUpcResponse200Data",
     "LookupByUpcResponse200DataAvailabilitiesItem",
+    "LookupByUpcResponse200DataAvailabilitiesItemTargetType",
     "LookupByUpcResponse200DataAwardsItem",
     "LookupByUpcResponse200DataCharactersItem",
     "LookupByUpcResponse200DataCharactersItemImagesType0",

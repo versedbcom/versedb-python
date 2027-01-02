@@ -6,6 +6,12 @@ from typing import Any, TypeVar, cast
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
+from ..models.lookup_by_isbn_response_200_data_availabilities_item_target_type import (
+    LookupByIsbnResponse200DataAvailabilitiesItemTargetType,
+    check_lookup_by_isbn_response_200_data_availabilities_item_target_type,
+)
+from ..types import UNSET, Unset
+
 T = TypeVar("T", bound="LookupByIsbnResponse200DataAvailabilitiesItem")
 
 
@@ -30,6 +36,9 @@ class LookupByIsbnResponse200DataAvailabilitiesItem:
         is_affiliate (bool):
         is_synthesized (bool):
         verified_at (None | str):
+        target_type (LookupByIsbnResponse200DataAvailabilitiesItemTargetType | Unset):
+        target_id (str | Unset):
+        edition_label (str | Unset):
     """
 
     id: int | None
@@ -49,6 +58,9 @@ class LookupByIsbnResponse200DataAvailabilitiesItem:
     is_affiliate: bool
     is_synthesized: bool
     verified_at: None | str
+    target_type: LookupByIsbnResponse200DataAvailabilitiesItemTargetType | Unset = UNSET
+    target_id: str | Unset = UNSET
+    edition_label: str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -96,6 +108,14 @@ class LookupByIsbnResponse200DataAvailabilitiesItem:
         verified_at: None | str
         verified_at = self.verified_at
 
+        target_type: str | Unset = UNSET
+        if not isinstance(self.target_type, Unset):
+            target_type = self.target_type
+
+        target_id = self.target_id
+
+        edition_label = self.edition_label
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
@@ -119,6 +139,12 @@ class LookupByIsbnResponse200DataAvailabilitiesItem:
                 "verified_at": verified_at,
             }
         )
+        if target_type is not UNSET:
+            field_dict["target_type"] = target_type
+        if target_id is not UNSET:
+            field_dict["target_id"] = target_id
+        if edition_label is not UNSET:
+            field_dict["edition_label"] = edition_label
 
         return field_dict
 
@@ -210,6 +236,17 @@ class LookupByIsbnResponse200DataAvailabilitiesItem:
 
         verified_at = _parse_verified_at(d.pop("verified_at"))
 
+        _target_type = d.pop("target_type", UNSET)
+        target_type: LookupByIsbnResponse200DataAvailabilitiesItemTargetType | Unset
+        if isinstance(_target_type, Unset):
+            target_type = UNSET
+        else:
+            target_type = check_lookup_by_isbn_response_200_data_availabilities_item_target_type(_target_type)
+
+        target_id = d.pop("target_id", UNSET)
+
+        edition_label = d.pop("edition_label", UNSET)
+
         lookup_by_isbn_response_200_data_availabilities_item = cls(
             id=id,
             provider=provider,
@@ -228,6 +265,9 @@ class LookupByIsbnResponse200DataAvailabilitiesItem:
             is_affiliate=is_affiliate,
             is_synthesized=is_synthesized,
             verified_at=verified_at,
+            target_type=target_type,
+            target_id=target_id,
+            edition_label=edition_label,
         )
 
         lookup_by_isbn_response_200_data_availabilities_item.additional_properties = d

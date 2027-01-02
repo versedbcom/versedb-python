@@ -65,6 +65,9 @@ class GetSeriesDetailsResponse200Data:
         images (GetSeriesDetailsResponse200DataImagesType0 | None):
         publisher_description (None | str):
         medium (None | str):
+        is_webtoon (bool): Whether the series was originally published as vertical-scroll episodes, regardless of
+            platform, current digital or print status, or later collections. Its issues are episodes. False on a print
+            edition that collects those episodes: its issues are volumes.
         adapted_from (None | str):
         publication_type (None | str):
         format_ (None | str):
@@ -118,6 +121,7 @@ class GetSeriesDetailsResponse200Data:
     images: GetSeriesDetailsResponse200DataImagesType0 | None
     publisher_description: None | str
     medium: None | str
+    is_webtoon: bool
     adapted_from: None | str
     publication_type: None | str
     format_: None | str
@@ -209,6 +213,8 @@ class GetSeriesDetailsResponse200Data:
 
         medium: None | str
         medium = self.medium
+
+        is_webtoon = self.is_webtoon
 
         adapted_from: None | str
         adapted_from = self.adapted_from
@@ -375,6 +381,7 @@ class GetSeriesDetailsResponse200Data:
                 "images": images,
                 "publisher_description": publisher_description,
                 "medium": medium,
+                "is_webtoon": is_webtoon,
                 "adapted_from": adapted_from,
                 "publication_type": publication_type,
                 "format": format_,
@@ -555,6 +562,8 @@ class GetSeriesDetailsResponse200Data:
             return cast(None | str, data)
 
         medium = _parse_medium(d.pop("medium"))
+
+        is_webtoon = d.pop("is_webtoon")
 
         def _parse_adapted_from(data: object) -> None | str:
             if data is None:
@@ -848,6 +857,7 @@ class GetSeriesDetailsResponse200Data:
             images=images,
             publisher_description=publisher_description,
             medium=medium,
+            is_webtoon=is_webtoon,
             adapted_from=adapted_from,
             publication_type=publication_type,
             format_=format_,

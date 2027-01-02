@@ -8706,6 +8706,13 @@
                                   "comic"
                                 ]
                               },
+                              "is_webtoon": {
+                                "type": "boolean",
+                                "description": "Whether the series was originally published as vertical-scroll episodes, regardless of platform, current digital or print status, or later collections. Its issues are episodes. False on a print edition that collects those episodes: its issues are volumes.",
+                                "examples": [
+                                  false
+                                ]
+                              },
                               "publication_type": {
                                 "type": [
                                   "string",
@@ -8912,6 +8919,7 @@
                               "cover_url",
                               "images",
                               "medium",
+                              "is_webtoon",
                               "publication_type",
                               "format",
                               "status",
@@ -9957,7 +9965,7 @@
                     "message": {
                       "type": "string",
                       "examples": [
-                        "No query results for model [App\\Models\\Issue] 5432"
+                        "Issue 5432 not found."
                       ]
                     }
                   },
@@ -11119,7 +11127,7 @@
                     "message": {
                       "type": "string",
                       "examples": [
-                        "No query results for model [App\\Models\\Issue] 5432"
+                        "Issue 5432 not found."
                       ]
                     }
                   },
@@ -14395,7 +14403,7 @@
                     "message": {
                       "type": "string",
                       "examples": [
-                        "No query results for model [App\\Models\\UserList] 101"
+                        "List 101 not found."
                       ]
                     }
                   },
@@ -14592,7 +14600,7 @@
                     "message": {
                       "type": "string",
                       "examples": [
-                        "No query results for model [App\\Models\\UserList] 101"
+                        "List 101 not found."
                       ]
                     }
                   },
@@ -16850,7 +16858,7 @@
                     "message": {
                       "type": "string",
                       "examples": [
-                        "No query results for model [App\\Models\\Creator] 789"
+                        "Creator 789 not found."
                       ]
                     }
                   },
@@ -17809,6 +17817,13 @@
                               "comic"
                             ]
                           },
+                          "is_webtoon": {
+                            "type": "boolean",
+                            "description": "Whether the series was originally published as vertical-scroll episodes, regardless of platform, current digital or print status, or later collections. Its issues are episodes. False on a print edition that collects those episodes: its issues are volumes.",
+                            "examples": [
+                              false
+                            ]
+                          },
                           "publication_type": {
                             "type": [
                               "string",
@@ -18022,6 +18037,7 @@
                           "cover_url",
                           "images",
                           "medium",
+                          "is_webtoon",
                           "publication_type",
                           "format",
                           "status",
@@ -22849,7 +22865,7 @@
                     "message": {
                       "type": "string",
                       "examples": [
-                        "No query results for model [App\\Models\\Podcast] 1"
+                        "Podcast 1 not found."
                       ]
                     }
                   },
@@ -23836,7 +23852,7 @@
                     "message": {
                       "type": "string",
                       "examples": [
-                        "No query results for model [App\\Models\\Title] 12"
+                        "Title 12 not found."
                       ]
                     }
                   },
@@ -24219,7 +24235,7 @@
                     "message": {
                       "type": "string",
                       "examples": [
-                        "No query results for model [App\\Models\\Publisher] 1"
+                        "Publisher 1 not found."
                       ]
                     }
                   },
@@ -24409,6 +24425,19 @@
             "required": false,
             "description": "Filter by medium (comic, manga, manhwa, manhua, bande_dessinee, magazine).",
             "name": "medium",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "boolean",
+              "examples": [
+                true
+              ],
+              "description": "Return only webtoons, whose issues are episodes (true), or only the series that are not (false)."
+            },
+            "required": false,
+            "description": "Return only webtoons, whose issues are episodes (true), or only the series that are not (false).",
+            "name": "is_webtoon",
             "in": "query"
           },
           {
@@ -24685,6 +24714,13 @@
                               "comic"
                             ]
                           },
+                          "is_webtoon": {
+                            "type": "boolean",
+                            "description": "Whether the series was originally published as vertical-scroll episodes, regardless of platform, current digital or print status, or later collections. Its issues are episodes. False on a print edition that collects those episodes: its issues are volumes.",
+                            "examples": [
+                              false
+                            ]
+                          },
                           "publication_type": {
                             "type": [
                               "string",
@@ -24891,6 +24927,7 @@
                           "cover_url",
                           "images",
                           "medium",
+                          "is_webtoon",
                           "publication_type",
                           "format",
                           "status",
@@ -26763,6 +26800,13 @@
                                 "comic"
                               ]
                             },
+                            "is_webtoon": {
+                              "type": "boolean",
+                              "description": "Whether the series was originally published as vertical-scroll episodes, regardless of platform, current digital or print status, or later collections. Its issues are episodes. False on a print edition that collects those episodes: its issues are volumes.",
+                              "examples": [
+                                false
+                              ]
+                            },
                             "format": {
                               "type": [
                                 "string",
@@ -26964,6 +27008,7 @@
                             "publication_type",
                             "cached_issues_count",
                             "medium",
+                            "is_webtoon",
                             "format",
                             "content_rating_label",
                             "min_age",
@@ -27591,6 +27636,19 @@
                           "items": {
                             "type": "object",
                             "properties": {
+                              "target_type": {
+                                "type": "string",
+                                "enum": [
+                                  "Issue",
+                                  "IssueVariant"
+                                ]
+                              },
+                              "target_id": {
+                                "type": "string"
+                              },
+                              "edition_label": {
+                                "type": "string"
+                              },
                               "id": {
                                 "type": [
                                   "integer",
@@ -27649,7 +27707,7 @@
                                   "null"
                                 ],
                                 "examples": [
-                                  "/images/brands/midtown.png"
+                                  "/images/brands/midtown-comics.png"
                                 ]
                               },
                               "url": {
@@ -28587,7 +28645,7 @@
                     "message": {
                       "type": "string",
                       "examples": [
-                        "No query results for model [App\\Models\\Issue] 5432"
+                        "Issue 5432 not found."
                       ]
                     }
                   },
@@ -29155,6 +29213,13 @@
                                 "comic"
                               ]
                             },
+                            "is_webtoon": {
+                              "type": "boolean",
+                              "description": "Whether the series was originally published as vertical-scroll episodes, regardless of platform, current digital or print status, or later collections. Its issues are episodes. False on a print edition that collects those episodes: its issues are volumes.",
+                              "examples": [
+                                false
+                              ]
+                            },
                             "format": {
                               "type": [
                                 "string",
@@ -29355,6 +29420,7 @@
                             "publication_type",
                             "cached_issues_count",
                             "medium",
+                            "is_webtoon",
                             "format",
                             "content_rating_label",
                             "min_age",
@@ -29982,6 +30048,19 @@
                           "items": {
                             "type": "object",
                             "properties": {
+                              "target_type": {
+                                "type": "string",
+                                "enum": [
+                                  "Issue",
+                                  "IssueVariant"
+                                ]
+                              },
+                              "target_id": {
+                                "type": "string"
+                              },
+                              "edition_label": {
+                                "type": "string"
+                              },
                               "id": {
                                 "type": [
                                   "integer",
@@ -30040,7 +30119,7 @@
                                   "null"
                                 ],
                                 "examples": [
-                                  "/images/brands/midtown.png"
+                                  "/images/brands/midtown-comics.png"
                                 ]
                               },
                               "url": {
@@ -31178,6 +31257,13 @@
                                 "comic"
                               ]
                             },
+                            "is_webtoon": {
+                              "type": "boolean",
+                              "description": "Whether the series was originally published as vertical-scroll episodes, regardless of platform, current digital or print status, or later collections. Its issues are episodes. False on a print edition that collects those episodes: its issues are volumes.",
+                              "examples": [
+                                false
+                              ]
+                            },
                             "format": {
                               "type": [
                                 "string",
@@ -31378,6 +31464,7 @@
                             "publication_type",
                             "cached_issues_count",
                             "medium",
+                            "is_webtoon",
                             "format",
                             "content_rating_label",
                             "min_age",
@@ -32005,6 +32092,19 @@
                           "items": {
                             "type": "object",
                             "properties": {
+                              "target_type": {
+                                "type": "string",
+                                "enum": [
+                                  "Issue",
+                                  "IssueVariant"
+                                ]
+                              },
+                              "target_id": {
+                                "type": "string"
+                              },
+                              "edition_label": {
+                                "type": "string"
+                              },
                               "id": {
                                 "type": [
                                   "integer",
@@ -32063,7 +32163,7 @@
                                   "null"
                                 ],
                                 "examples": [
-                                  "/images/brands/midtown.png"
+                                  "/images/brands/midtown-comics.png"
                                 ]
                               },
                               "url": {
@@ -32866,6 +32966,13 @@
                                 "comic"
                               ]
                             },
+                            "is_webtoon": {
+                              "type": "boolean",
+                              "description": "Whether the series was originally published as vertical-scroll episodes, regardless of platform, current digital or print status, or later collections. Its issues are episodes. False on a print edition that collects those episodes: its issues are volumes.",
+                              "examples": [
+                                false
+                              ]
+                            },
                             "format": {
                               "type": [
                                 "string",
@@ -33066,6 +33173,7 @@
                             "publication_type",
                             "cached_issues_count",
                             "medium",
+                            "is_webtoon",
                             "format",
                             "content_rating_label",
                             "min_age",
@@ -33693,6 +33801,19 @@
                           "items": {
                             "type": "object",
                             "properties": {
+                              "target_type": {
+                                "type": "string",
+                                "enum": [
+                                  "Issue",
+                                  "IssueVariant"
+                                ]
+                              },
+                              "target_id": {
+                                "type": "string"
+                              },
+                              "edition_label": {
+                                "type": "string"
+                              },
                               "id": {
                                 "type": [
                                   "integer",
@@ -33751,7 +33872,7 @@
                                   "null"
                                 ],
                                 "examples": [
-                                  "/images/brands/midtown.png"
+                                  "/images/brands/midtown-comics.png"
                                 ]
                               },
                               "url": {
@@ -35452,6 +35573,13 @@
                             "comic"
                           ]
                         },
+                        "is_webtoon": {
+                          "type": "boolean",
+                          "description": "Whether the series was originally published as vertical-scroll episodes, regardless of platform, current digital or print status, or later collections. Its issues are episodes. False on a print edition that collects those episodes: its issues are volumes.",
+                          "examples": [
+                            false
+                          ]
+                        },
                         "adapted_from": {
                           "type": [
                             "string",
@@ -35944,6 +36072,19 @@
                           "items": {
                             "type": "object",
                             "properties": {
+                              "target_type": {
+                                "type": "string",
+                                "enum": [
+                                  "Issue",
+                                  "IssueVariant"
+                                ]
+                              },
+                              "target_id": {
+                                "type": "string"
+                              },
+                              "edition_label": {
+                                "type": "string"
+                              },
                               "id": {
                                 "type": [
                                   "integer",
@@ -36002,7 +36143,7 @@
                                   "null"
                                 ],
                                 "examples": [
-                                  "/images/brands/midtown.png"
+                                  "/images/brands/midtown-comics.png"
                                 ]
                               },
                               "url": {
@@ -36800,6 +36941,7 @@
                         "images",
                         "publisher_description",
                         "medium",
+                        "is_webtoon",
                         "adapted_from",
                         "publication_type",
                         "format",
@@ -36886,7 +37028,7 @@
                     "message": {
                       "type": "string",
                       "examples": [
-                        "No query results for model [App\\Models\\Series] 123"
+                        "Series 123 not found."
                       ]
                     }
                   },
@@ -37368,6 +37510,433 @@
                   },
                   "required": [
                     "message"
+                  ]
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limit exceeded. This endpoint allows 300/hour (free) or 1,000/hour (PRO). Wait for the number of seconds in the `Retry-After` header before retrying.",
+            "headers": {
+              "Retry-After": {
+                "description": "Seconds to wait before retrying.",
+                "schema": {
+                  "type": "integer",
+                  "examples": [
+                    3600
+                  ]
+                }
+              },
+              "X-RateLimit-Limit": {
+                "description": "Request quota per hour for your tier.",
+                "schema": {
+                  "type": "integer",
+                  "examples": [
+                    300
+                  ]
+                }
+              },
+              "X-RateLimit-Remaining": {
+                "description": "Requests remaining in the current window.",
+                "schema": {
+                  "type": "integer",
+                  "examples": [
+                    0
+                  ]
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TooManyRequestsError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/story-arcs/{storyArc_id}/issues": {
+      "get": {
+        "operationId": "getIssuesForAStoryArc",
+        "summary": "Get issues in story arc reading order",
+        "description": "Returns live issues in reading order. Ties in issue_order are sorted by release date, then issue ID. Missing positions and dates sort last. meta.ordered_count is the number of live issues with a stored position across all pages. It is zero for an unnumbered arc. meta.has_reading_order is true when the positions run from 1 through the total without gaps or duplicates. Requires read:public.",
+        "tags": [
+          "Story Arcs"
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "integer",
+              "examples": [
+                16
+              ],
+              "description": "The story arc ID."
+            },
+            "required": true,
+            "description": "The story arc ID.",
+            "name": "storyArc_id",
+            "in": "path"
+          },
+          {
+            "schema": {
+              "type": "integer",
+              "examples": [
+                20
+              ],
+              "description": "Issues per page (default 20, maximum 50)."
+            },
+            "required": false,
+            "description": "Issues per page (default 20, maximum 50).",
+            "name": "limit",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "integer",
+              "examples": [
+                1
+              ],
+              "description": "Page number; meta.last_page says where the list ends."
+            },
+            "required": false,
+            "description": "Page number; meta.last_page says where the list ends.",
+            "name": "page",
+            "in": "query"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "headers": {
+              "X-RateLimit-Limit": {
+                "description": "Request quota per hour for your tier.",
+                "schema": {
+                  "type": "integer",
+                  "examples": [
+                    300
+                  ]
+                }
+              },
+              "X-RateLimit-Remaining": {
+                "description": "Requests remaining in the current window.",
+                "schema": {
+                  "type": "integer",
+                  "examples": [
+                    299
+                  ]
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "integer",
+                            "examples": [
+                              1
+                            ]
+                          },
+                          "issue_number": {
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          },
+                          "release_date": {
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          },
+                          "image_url": {
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          },
+                          "cover_nsfw": {
+                            "type": "boolean"
+                          },
+                          "series": {
+                            "type": [
+                              "object",
+                              "null"
+                            ],
+                            "properties": {
+                              "id": {
+                                "type": "integer",
+                                "examples": [
+                                  1
+                                ]
+                              },
+                              "name": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              },
+                              "start_year": {
+                                "type": [
+                                  "integer",
+                                  "null"
+                                ]
+                              }
+                            },
+                            "required": [
+                              "id",
+                              "name",
+                              "start_year"
+                            ]
+                          },
+                          "issue_order": {
+                            "type": [
+                              "integer",
+                              "null"
+                            ]
+                          },
+                          "is_prologue": {
+                            "type": "boolean"
+                          },
+                          "is_epilogue": {
+                            "type": "boolean"
+                          },
+                          "is_tie_in": {
+                            "type": "boolean"
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "issue_number",
+                          "release_date",
+                          "image_url",
+                          "cover_nsfw",
+                          "series",
+                          "issue_order",
+                          "is_prologue",
+                          "is_epilogue",
+                          "is_tie_in"
+                        ]
+                      }
+                    },
+                    "links": {
+                      "type": "object",
+                      "properties": {
+                        "first": {
+                          "type": "string"
+                        },
+                        "last": {
+                          "type": "string"
+                        },
+                        "prev": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "next": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "first",
+                        "last",
+                        "prev",
+                        "next"
+                      ]
+                    },
+                    "meta": {
+                      "type": "object",
+                      "properties": {
+                        "current_page": {
+                          "type": "integer",
+                          "examples": [
+                            1
+                          ]
+                        },
+                        "from": {
+                          "type": [
+                            "integer",
+                            "null"
+                          ],
+                          "examples": [
+                            1
+                          ]
+                        },
+                        "last_page": {
+                          "type": "integer",
+                          "examples": [
+                            25
+                          ]
+                        },
+                        "links": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "url": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              },
+                              "label": {
+                                "type": "string"
+                              },
+                              "page": {
+                                "type": [
+                                  "integer",
+                                  "null"
+                                ]
+                              },
+                              "active": {
+                                "type": "boolean"
+                              }
+                            },
+                            "required": [
+                              "url",
+                              "label",
+                              "active"
+                            ]
+                          }
+                        },
+                        "path": {
+                          "type": "string"
+                        },
+                        "per_page": {
+                          "type": "integer",
+                          "examples": [
+                            20
+                          ]
+                        },
+                        "to": {
+                          "type": [
+                            "integer",
+                            "null"
+                          ],
+                          "examples": [
+                            20
+                          ]
+                        },
+                        "total": {
+                          "type": "integer",
+                          "examples": [
+                            500
+                          ]
+                        },
+                        "has_reading_order": {
+                          "type": "boolean"
+                        },
+                        "ordered_count": {
+                          "type": "integer"
+                        }
+                      },
+                      "required": [
+                        "current_page",
+                        "from",
+                        "last_page",
+                        "links",
+                        "path",
+                        "per_page",
+                        "to",
+                        "total",
+                        "has_reading_order",
+                        "ordered_count"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "data",
+                    "links",
+                    "meta"
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthenticated. The bearer token is missing, invalid, or revoked.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UnauthorizedError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The token lacks the read:public ability.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "message": {
+                      "type": "string",
+                      "examples": [
+                        "Insufficient token scope."
+                      ]
+                    }
+                  },
+                  "required": [
+                    "message"
+                  ]
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "message": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "message"
+                  ]
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Invalid pagination query.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "message": {
+                      "type": "string"
+                    },
+                    "errors": {
+                      "type": "object",
+                      "additionalProperties": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      }
+                    }
+                  },
+                  "required": [
+                    "message",
+                    "errors"
                   ]
                 }
               }
@@ -38686,7 +39255,7 @@
                     "message": {
                       "type": "string",
                       "examples": [
-                        "No query results for model [App\\Models\\Character] 456"
+                        "Character 456 not found."
                       ]
                     }
                   },
@@ -38970,6 +39539,13 @@
                               "comic"
                             ]
                           },
+                          "is_webtoon": {
+                            "type": "boolean",
+                            "description": "Whether the series was originally published as vertical-scroll episodes, regardless of platform, current digital or print status, or later collections. Its issues are episodes. False on a print edition that collects those episodes: its issues are volumes.",
+                            "examples": [
+                              false
+                            ]
+                          },
                           "publication_type": {
                             "type": [
                               "string",
@@ -39176,6 +39752,7 @@
                           "cover_url",
                           "images",
                           "medium",
+                          "is_webtoon",
                           "publication_type",
                           "format",
                           "status",
@@ -39368,7 +39945,7 @@
                     "message": {
                       "type": "string",
                       "examples": [
-                        "No query results for model [App\\Models\\Character] 456"
+                        "Character 456 not found."
                       ]
                     }
                   },
@@ -40064,7 +40641,7 @@
                     "message": {
                       "type": "string",
                       "examples": [
-                        "No query results for model [App\\Models\\Character] 456"
+                        "Character 456 not found."
                       ]
                     }
                   },
@@ -40565,7 +41142,7 @@
                     "message": {
                       "type": "string",
                       "examples": [
-                        "No query results for model [App\\Models\\Character] 456"
+                        "Character 456 not found."
                       ]
                     }
                   },
@@ -41062,7 +41639,7 @@
                     "message": {
                       "type": "string",
                       "examples": [
-                        "No query results for model [App\\Models\\Character] 456"
+                        "Character 456 not found."
                       ]
                     }
                   },
@@ -41433,7 +42010,7 @@
                     "message": {
                       "type": "string",
                       "examples": [
-                        "No query results for model [App\\Models\\Team] 78"
+                        "Team 78 not found."
                       ]
                     }
                   },
@@ -42344,6 +42921,13 @@
                               "comic"
                             ]
                           },
+                          "is_webtoon": {
+                            "type": "boolean",
+                            "description": "Whether the series was originally published as vertical-scroll episodes, regardless of platform, current digital or print status, or later collections. Its issues are episodes. False on a print edition that collects those episodes: its issues are volumes.",
+                            "examples": [
+                              false
+                            ]
+                          },
                           "publication_type": {
                             "type": [
                               "string",
@@ -42550,6 +43134,7 @@
                           "cover_url",
                           "images",
                           "medium",
+                          "is_webtoon",
                           "publication_type",
                           "format",
                           "status",
@@ -49118,7 +49703,7 @@
                     "message": {
                       "type": "string",
                       "examples": [
-                        "No query results for model [App\\Models\\ComicShop] 1"
+                        "Comic shop 1 not found."
                       ]
                     }
                   },
@@ -53226,7 +53811,7 @@
                     "message": {
                       "type": "string",
                       "examples": [
-                        "No query results for model [App\\Models\\Issue] 5432"
+                        "Issue 5432 not found."
                       ]
                     }
                   },
@@ -53704,7 +54289,7 @@
                     "message": {
                       "type": "string",
                       "examples": [
-                        "No query results for model [App\\Models\\IssueVariant] 991"
+                        "Issue variant 991 not found."
                       ]
                     }
                   },
@@ -54115,7 +54700,7 @@
                     "message": {
                       "type": "string",
                       "examples": [
-                        "No query results for model [App\\Models\\Issue] 5432"
+                        "Issue 5432 not found."
                       ]
                     }
                   },
@@ -54435,7 +55020,7 @@
                     "message": {
                       "type": "string",
                       "examples": [
-                        "No query results for model [App\\Models\\Issue] 5432"
+                        "Issue 5432 not found."
                       ]
                     }
                   },
@@ -54693,7 +55278,7 @@
                     "message": {
                       "type": "string",
                       "examples": [
-                        "No query results for model [App\\Models\\Issue] 5432"
+                        "Issue 5432 not found."
                       ]
                     }
                   },
@@ -54993,7 +55578,7 @@
                     "message": {
                       "type": "string",
                       "examples": [
-                        "No query results for model [App\\Models\\Issue] 5432"
+                        "Issue 5432 not found."
                       ]
                     }
                   },
@@ -55221,7 +55806,7 @@
                     "message": {
                       "type": "string",
                       "examples": [
-                        "No query results for model [App\\Models\\Issue] 5432"
+                        "Issue 5432 not found."
                       ]
                     }
                   },
@@ -55439,7 +56024,7 @@
                     "message": {
                       "type": "string",
                       "examples": [
-                        "No query results for model [App\\Models\\Series] 456"
+                        "Series 456 not found."
                       ]
                     }
                   },
@@ -55638,7 +56223,7 @@
                     "message": {
                       "type": "string",
                       "examples": [
-                        "No query results for model [App\\Models\\Series] 456"
+                        "Series 456 not found."
                       ]
                     }
                   },
@@ -55915,7 +56500,7 @@
                     "message": {
                       "type": "string",
                       "examples": [
-                        "No query results for model [App\\Models\\Series] 456"
+                        "Series 456 not found."
                       ]
                     }
                   },
@@ -57716,7 +58301,7 @@
                     "message": {
                       "type": "string",
                       "examples": [
-                        "No query results for model [App\\Models\\Issue] 5432"
+                        "Issue 5432 not found."
                       ]
                     }
                   },
@@ -59559,7 +60144,7 @@
                         "message": {
                           "type": "string",
                           "examples": [
-                            "No query results for model [App\\Models\\Issue] 5432"
+                            "Issue 5432 not found."
                           ]
                         }
                       },
@@ -59839,7 +60424,7 @@
                         "message": {
                           "type": "string",
                           "examples": [
-                            "No query results for model [App\\Models\\Issue] 5432"
+                            "Issue 5432 not found."
                           ]
                         }
                       },
@@ -61208,7 +61793,7 @@
                     "message": {
                       "type": "string",
                       "examples": [
-                        "No query results for model [App\\Models\\UserCollection] 1001"
+                        "Collection item 1001 not found."
                       ]
                     }
                   },
@@ -62847,7 +63432,7 @@
                     "message": {
                       "type": "string",
                       "examples": [
-                        "No query results for model [App\\Models\\UserList] 101"
+                        "List 101 not found."
                       ]
                     }
                   },
@@ -63045,7 +63630,7 @@
                     "message": {
                       "type": "string",
                       "examples": [
-                        "No query results for model [App\\Models\\UserList] 101"
+                        "List 101 not found."
                       ]
                     }
                   },
@@ -63421,7 +64006,7 @@
                     "message": {
                       "type": "string",
                       "examples": [
-                        "No query results for model [App\\Models\\UserList] 101"
+                        "List 101 not found."
                       ]
                     }
                   },
@@ -63806,7 +64391,7 @@
                     "message": {
                       "type": "string",
                       "examples": [
-                        "No query results for model [App\\Models\\UserList] 101"
+                        "List 101 not found."
                       ]
                     }
                   },
@@ -64851,7 +65436,7 @@
                     "message": {
                       "type": "string",
                       "examples": [
-                        "No query results for model [App\\Models\\UserList] 101"
+                        "List 101 not found."
                       ]
                     }
                   },
@@ -65937,7 +66522,7 @@
                     "message": {
                       "type": "string",
                       "examples": [
-                        "No query results for model [App\\Models\\UserList] 101"
+                        "List 101 not found."
                       ]
                     }
                   },
@@ -67088,7 +67673,7 @@
                     "message": {
                       "type": "string",
                       "examples": [
-                        "No query results for model [App\\Models\\UserList] 101"
+                        "List 101 not found."
                       ]
                     }
                   },
@@ -67876,7 +68461,7 @@
                     "message": {
                       "type": "string",
                       "examples": [
-                        "No query results for model [App\\Models\\UserList] 101"
+                        "List 101 not found."
                       ]
                     }
                   },
@@ -68662,7 +69247,7 @@
                     "message": {
                       "type": "string",
                       "examples": [
-                        "No query results for model [App\\Models\\UserList] 101"
+                        "List 101 not found."
                       ]
                     }
                   },
@@ -69386,7 +69971,7 @@
                     "message": {
                       "type": "string",
                       "examples": [
-                        "No query results for model [App\\Models\\UserList] 101"
+                        "List 101 not found."
                       ]
                     }
                   },

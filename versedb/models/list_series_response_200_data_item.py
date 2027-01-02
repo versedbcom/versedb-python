@@ -30,6 +30,9 @@ class ListSeriesResponse200DataItem:
         cover_url (None | str):
         images (ListSeriesResponse200DataItemImagesType0 | None):
         medium (None | str):
+        is_webtoon (bool): Whether the series was originally published as vertical-scroll episodes, regardless of
+            platform, current digital or print status, or later collections. Its issues are episodes. False on a print
+            edition that collects those episodes: its issues are volumes.
         publication_type (None | str):
         format_ (None | str):
         status (None | str):
@@ -61,6 +64,7 @@ class ListSeriesResponse200DataItem:
     cover_url: None | str
     images: ListSeriesResponse200DataItemImagesType0 | None
     medium: None | str
+    is_webtoon: bool
     publication_type: None | str
     format_: None | str
     status: None | str
@@ -117,6 +121,8 @@ class ListSeriesResponse200DataItem:
 
         medium: None | str
         medium = self.medium
+
+        is_webtoon = self.is_webtoon
 
         publication_type: None | str
         publication_type = self.publication_type
@@ -185,6 +191,7 @@ class ListSeriesResponse200DataItem:
                 "cover_url": cover_url,
                 "images": images,
                 "medium": medium,
+                "is_webtoon": is_webtoon,
                 "publication_type": publication_type,
                 "format": format_,
                 "status": status,
@@ -289,6 +296,8 @@ class ListSeriesResponse200DataItem:
             return cast(None | str, data)
 
         medium = _parse_medium(d.pop("medium"))
+
+        is_webtoon = d.pop("is_webtoon")
 
         def _parse_publication_type(data: object) -> None | str:
             if data is None:
@@ -418,6 +427,7 @@ class ListSeriesResponse200DataItem:
             cover_url=cover_url,
             images=images,
             medium=medium,
+            is_webtoon=is_webtoon,
             publication_type=publication_type,
             format_=format_,
             status=status,
